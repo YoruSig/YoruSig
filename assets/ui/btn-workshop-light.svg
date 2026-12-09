@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" width="220" height="60" role="img" aria-labelledby="t780847 d780847">
-  <title id="t780847">See the Workshop button</title>
-  <desc id="d780847">Link button: See the Workshop</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 60" width="256" height="60" role="img" aria-labelledby="t103654 d103654">
+  <title id="t103654">See What I'm Building button</title>
+  <desc id="d103654">Link button: See What I'm Building</desc>
   <style>
 
 
@@ -10,6 +10,6 @@
     .vert { writing-mode: vertical-rl; text-orientation: upright; }
   </style>
   
-  <rect x="4" y="6" width="212" height="48" rx="6" fill="#74428A" stroke="#74428A" stroke-width="1.5"/>
-  <text x="110" y="36" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#FFF6F7">See the Workshop</text>
+  <rect x="4" y="6" width="248" height="48" rx="6" fill="#74428A" stroke="#74428A" stroke-width="1.5"/>
+  <text x="128" y="36" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#FFF6F7">See What I'm Building</text>
 </svg>

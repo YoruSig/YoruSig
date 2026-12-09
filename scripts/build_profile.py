@@ -307,7 +307,7 @@ def hero(p: dict, prof: dict) -> Svg:
             f'fill="{p["seal_ink"]}">{svg.m("夜")}</text>')
     svg.add(f'  <text x="90" y="38" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{x(prof["handle"])}</text>')
     svg.add(f'  <text x="90" y="56" class="sans" font-size="12" letter-spacing="2" fill="{p["text2"]}">ヨルシグ</text>')
-    nav = ["Overview", "Workshop", "Stack", "Focus", "Connect"]
+    nav = ["Overview", "Projects", "Stack", "Focus", "Connect"]
     nx = 470
     for i, item in enumerate(nav):
         color = p["accent1"] if i == 1 else p["text"]
@@ -428,10 +428,12 @@ def section_sheet(p: dict, sec: dict, height: int, title: str, desc: str) -> Svg
 
 def overview(p: dict, prof: dict) -> Svg:
     sec = prof["sections"]["overview"]
-    svg = section_sheet(p, sec, 500, f"{sec['title']}",
+    prose_h = 44 + sum(31 if line else 16 for line in prof["about"])
+    height = 156 + max(prose_h, 3 * 104 - 12) + 44
+    svg = section_sheet(p, sec, height, f"{sec['title']}",
                         " ".join(l for l in prof["about"] if l) + " Principles: "
                         + "; ".join(f"{q['title']} — {' '.join(q['lines'])}" for q in prof["principles"]), )
-    card(svg, 48, 156, 560, 300)
+    card(svg, 48, 156, 560, prose_h)
     y = 200
     for line in prof["about"]:
         if line:
@@ -446,15 +448,65 @@ def overview(p: dict, prof: dict) -> Svg:
     return svg
 
 
+MOTIFS = {
+    # faint terminal window with a prompt chevron
+    "terminal": ('<rect x="0" y="0" width="120" height="86" rx="10" fill="none" stroke-width="3"/>'
+                 '<path d="M0 18 H120" stroke-width="3"/><path d="M22 40 L40 54 L22 68" fill="none" stroke-width="5" '
+                 'stroke-linecap="round" stroke-linejoin="round"/><path d="M50 68 H78" stroke-width="5" stroke-linecap="round"/>'),
+    # hitogata paper charm (a shikigami's paper body)
+    "charm": ('<circle cx="60" cy="16" r="13" stroke-width="3" fill="none"/>'
+              '<path d="M38 36 H82 L104 58 L84 62 L80 116 H40 L36 62 L16 58 Z" fill="none" stroke-width="3" stroke-linejoin="round"/>'
+              '<path d="M52 56 V100 M68 56 V100" stroke-width="2"/>'),
+}
+
+
+def flagship(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["flagship"]
+    items = prof["flagship"]
+    cw, ch = 544, 440
+    desc = " ".join(
+        f"{f['name']} ({f['jp']}): {f['tagline']} {f['status']}. "
+        + "; ".join(f"{a} — {b}" for a, b in f["features"]) + "." for f in items)
+    svg = section_sheet(p, sec, 156 + ch + 44, sec["title"], desc)
+    for i, f in enumerate(items):
+        cx, cy = 48 + i * (cw + 16), 156
+        card(svg, cx, cy, cw, ch, rx=14)
+        svg.add(f'  <g stroke="{p["accent2"]}" fill="{p["accent2"]}" fill-opacity="0" stroke-opacity="0.13" '
+                f'transform="translate({cx + cw - 150} {cy + ch - 150})">{MOTIFS[f["motif"]]}</g>')
+        seal_box(svg, cx + 28, cy + 28, 72, f["kanji"])
+        svg.add(f'  <text x="{cx + 120}" y="{cy + 68}" class="min" font-weight="700" font-size="40" fill="{p["text"]}">{svg.m(f["name"])}</text>')
+        if f["jp"] != f["name"]:
+            jx = cx + 120 + text_width(f["name"], 40, bold=True) * 1.1 + 16
+            svg.add(f'  <text x="{jx:.0f}" y="{cy + 66}" class="min" font-weight="400" font-size="20" fill="{p["text2"]}">{svg.m(f["jp"], 400)}</text>')
+        svg.add(f'  <text x="{cx + 120}" y="{cy + 98}" class="sans" font-size="17" font-weight="600" fill="{p["accent1"]}">{x(f["tagline"])}</text>')
+        label = f["status"].upper()
+        pw = text_width(label, 11, "mono") + len(label) + 20
+        svg.add(f'  <rect x="{cx + cw - 24 - pw:.0f}" y="{cy + 24}" width="{pw:.0f}" height="24" rx="12" fill="{p["canvas"]}" '
+                f'stroke="{p["accent2"]}" stroke-width="1.2"/>')
+        svg.add(f'  <text x="{cx + cw - 24 - pw / 2:.0f}" y="{cy + 40}" text-anchor="middle" class="mono" font-size="11" '
+                f'font-weight="700" letter-spacing="1" fill="{p["accent2"]}">{x(label)}</text>')
+        svg.add(f'  <rect x="{cx + 28}" y="{cy + 126}" width="{cw - 56}" height="1" fill="{p["hairline"]}"/>')
+        for j, (title, body) in enumerate(f["features"]):
+            fy = cy + 166 + j * 54
+            svg.add(f'  <circle cx="{cx + 38}" cy="{fy - 6}" r="5" fill="{p["accent1"]}"/>')
+            svg.add(f'  <text x="{cx + 56}" y="{fy}" class="sans" font-size="18" font-weight="700" fill="{p["text"]}">{x(title)}</text>')
+            svg.add(f'  <text x="{cx + 56}" y="{fy + 24}" class="sans" font-size="15.5" fill="{p["text2"]}">{x(body)}</text>')
+        tx = cx + 28
+        for tag in f["tags"]:
+            tx += chip(svg, tx, cy + ch - 52, tag) + 8
+    return svg
+
+
 def workshop(p: dict, prof: dict) -> Svg:
     sec = prof["sections"]["workshop"]
     items = prof["workshop"]
-    svg = section_sheet(p, sec, 712, sec["title"],
+    cw, ch = 544, 232
+    rows = (len(items) + 1) // 2
+    svg = section_sheet(p, sec, 192 + rows * (ch + 18) + 26, sec["title"],
                         "Research themes being built in the open: " + "; ".join(
                             f"{c['name']} ({c['status']}) — {' '.join(c['lines'])}" for c in items))
-    svg.add(f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">Research themes being built in the open. '
+    svg.add(f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">Quant research themes being built in the open. '
             f'Repositories will appear here as each one is ready to share.</text>')
-    cw, ch = 530, 232
     for i, c in enumerate(items):
         cx, cy = 48 + (i % 2) * (cw + 16), 192 + (i // 2) * (ch + 18)
         card(svg, cx, cy, cw, ch)
@@ -474,19 +526,38 @@ def workshop(p: dict, prof: dict) -> Svg:
 
 def stack(p: dict, prof: dict) -> Svg:
     sec = prof["sections"]["stack"]
-    svg = section_sheet(p, sec, 352, sec["title"],
-                        "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in prof["stack"]))
-    cw = (W - 96 - 2 * 16) / 3
-    for i, g in enumerate(prof["stack"]):
-        cx = 48 + i * (cw + 16)
-        card(svg, cx, 156, cw, 150)
-        svg.add(f'  <text x="{cx + 24:.0f}" y="{196}" class="sans" font-size="19" font-weight="700" fill="{p["accent1"]}">{x(g["title"])}</text>')
-        tx, ty = cx + 24, 216
-        for tag in g["tags"]:
+    groups = prof["stack"]
+    cols, gap = 3, 16
+    cw = (W - 96 - (cols - 1) * gap) / cols
+
+    def layout(tags: list[str]) -> list[tuple[str, float, int]]:
+        placed, tx, row = [], 0.0, 0
+        for tag in tags:
             w = text_width(tag, 14, "mono") + 22
-            if tx + w > cx + cw - 20:
-                tx, ty = cx + 24, ty + 38
-            tx += chip(svg, tx, ty, tag) + 8
+            if tx and tx + w > cw - 44:
+                tx, row = 0.0, row + 1
+            placed.append((tag, tx, row))
+            tx += w + 8
+        return placed
+
+    layouts = [layout(g["tags"]) for g in groups]
+    heights = [70 + (max(r for _, _, r in lay) + 1) * 38 + 14 for lay in layouts]
+    row_h = [max(heights[i:i + cols]) for i in range(0, len(groups), cols)]
+    total = 156 + sum(row_h) + gap * (len(row_h) - 1) + 44
+    svg = section_sheet(p, sec, total, sec["title"],
+                        "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in groups))
+    y0 = 156
+    for r, h in enumerate(row_h):
+        for c in range(cols):
+            i = r * cols + c
+            if i >= len(groups):
+                break
+            cx = 48 + c * (cw + gap)
+            card(svg, cx, y0, cw, h)
+            svg.add(f'  <text x="{cx + 24:.0f}" y="{y0 + 40}" class="sans" font-size="19" font-weight="700" fill="{p["accent1"]}">{x(groups[i]["title"])}</text>')
+            for tag, tx, row in layouts[i]:
+                chip(svg, cx + 24 + tx, y0 + 60 + row * 38, tag)
+        y0 += h + gap
     return svg
 
 
@@ -717,11 +788,12 @@ def write(svg: Svg, out: pathlib.Path) -> None:
 def build_static() -> list[pathlib.Path]:
     prof, now = load("profile.json"), load("now.json")
     written = []
-    buttons = {"btn-workshop": ("See the Workshop", "primary"), "btn-github": ("GitHub Profile", "secondary"),
+    buttons = {"btn-workshop": ("See What I'm Building", "primary"), "btn-github": ("GitHub Profile", "secondary"),
                "btn-site": ("Visit the Website", "ghost")}
     for mode, p in PALETTES.items():
         comps = {
-            "hero": hero(p, prof), "overview": overview(p, prof), "workshop": workshop(p, prof),
+            "hero": hero(p, prof), "overview": overview(p, prof), "flagship": flagship(p, prof),
+            "workshop": workshop(p, prof),
             "stack": stack(p, prof), "now": now_card(p, prof, now), "focus": focus(p, prof),
             "connect": connect(p, prof), "footer": footer(p, prof), "divider": divider(p),
         }
@@ -781,7 +853,7 @@ def build_readme() -> pathlib.Path:
 
     about = " ".join(line for line in prof["about"] if line)
     buttons = "\n".join([
-        ui("btn-workshop", "See the Workshop", f"{site}/#projects", height=46),
+        ui("btn-workshop", "See What I'm Building", f"{site}/#projects", height=46),
         ui("btn-github", "GitHub Profile", gh, height=46),
         ui("btn-site", "Visit the Website", site, height=46),
     ])
@@ -796,12 +868,15 @@ def build_readme() -> pathlib.Path:
     text_version = "\n".join([
         "<details>",
         "<summary><strong>Text version</strong> (plain text of everything above)</summary>",
-        f"<h3>{x(prof['name'])} ({x(prof['handle'])}): {x(h['phrases'][0])}</h3>",
+        f"<h3>{x(prof['name'])} ({x(prof['handle'])}): {x(' · '.join(h['phrases'][:2]))}</h3>",
         f"<p>{x(' '.join(h['pitch']))} {x(h['availability'])}.</p>",
         f"<p><strong>Overview.</strong> {x(about)}</p>",
         "<p><strong>Principles.</strong></p>",
         li([f"<strong>{x(q['title'])}</strong>: {x(' '.join(q['lines']))}" for q in prof["principles"]]),
-        "<p><strong>In the Workshop.</strong></p>",
+        "<p><strong>Flagship projects.</strong></p>",
+        li([f"<strong>{x(f['name'])} ({x(f['jp'])})</strong>: {x(f['tagline'])} <em>{x(f['status'])}</em>. "
+            + "; ".join(f"{x(a)}: {x(b)}" for a, b in f["features"]) + f". {tags_html(f['tags'])}" for f in prof["flagship"]]),
+        "<p><strong>Research workshop.</strong></p>",
         li([f"<strong>{x(c['name'])}</strong> ({x(c['status'])}): {x(' '.join(c['lines']))} {tags_html(c['tags'])}"
             for c in prof["workshop"]]),
         "<p><strong>Technical Stack.</strong></p>",
@@ -817,12 +892,15 @@ def build_readme() -> pathlib.Path:
     blocks = [
         "<!-- Generated by scripts/build_profile.py --readme. Components live in assets/ui (--static);\n"
         "     stats, haiku and snake are rebuilt daily by .github/workflows/profile-cards.yml on the `output` branch. -->",
-        ui("hero", f"{prof['handle']}, {h['phrases'][0]}. {' '.join(h['pitch'])} {h['availability']}.", site),
+        ui("hero", f"{prof['handle']}, {' and '.join(h['phrases'][:2])}. {' '.join(h['pitch'])} {h['availability']}.", site),
         f'<p align="center">\n{buttons}\n</p>',
         f'<p align="center">\n{seals}\n</p>\n<p align="center"><sub>Tap a seal to open '
         f'<a href="{site}">yorusig.github.io</a> in that colour theme.</sub></p>',
         ui("divider", "Seigaiha wave divider"),
         ui("overview", f"{sec('overview')}: {about}"),
+        ui("flagship", f"{sec('flagship')}: " + " ".join(
+            f"{f['name']} ({f['jp']}) — {f['tagline']} {f['status']}: " + "; ".join(a for a, _ in f["features"]) + "."
+            for f in prof["flagship"]), f"{site}/#projects"),
         ui("workshop", f"{sec('workshop')}: " + "; ".join(f"{c['name']} ({c['status']})" for c in prof["workshop"]),
            f"{site}/#projects"),
         ui("stack", f"{sec('stack')}: " + "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in prof["stack"])),

@@ -4,7 +4,7 @@
 <a href="https://yorusig.github.io">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/hero-dark.svg">
-  <img src="assets/ui/hero-light.svg" width="100%" alt="YoruSig, Quant ML Researcher. Turning noisy markets into testable hypotheses — Rust for speed, Python for research, agents for leverage. Open to research collaborations.">
+  <img src="assets/ui/hero-light.svg" width="100%" alt="YoruSig, PhD student in Machine Learning and Quant ML Researcher. Turning noisy markets into testable hypotheses — and building an AI-native terminal and a Jarvis that never leaves my machine. Open to research collaborations.">
 </picture>
 </a>
 
@@ -12,7 +12,7 @@
 <a href="https://yorusig.github.io/#projects">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-workshop-dark.svg">
-  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See the Workshop">
+  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See What I'm Building">
 </picture>
 </a>
 <a href="https://github.com/YoruSig">
@@ -94,24 +94,31 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/overview-dark.svg">
-  <img src="assets/ui/overview-light.svg" width="100%" alt="序 Overview &amp; Craft Ethos: Yoru is a quant ML researcher working at the intersection of financial time series, machine learning, and autonomous LLM agents. The work starts from simple, falsifiable ideas, is validated without leakage or wishful thinking, and is accelerated by tooling — fast Rust where speed matters, Python where exploration matters.">
+  <img src="assets/ui/overview-light.svg" width="100%" alt="序 Overview &amp; Craft Ethos: Yoru is a PhD student in Machine Learning and a quant ML researcher working where financial time series, statistical learning and autonomous agents meet. The research is rigorous by default: falsifiable ideas, leakage-free validation, honest out-of- sample tests. The engineering is opinionated: fast Rust, exploratory Python, and everything private and local where it can be.">
 </picture>
 
 <a href="https://yorusig.github.io/#projects">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/flagship-dark.svg">
+  <img src="assets/ui/flagship-light.svg" width="100%" alt="旗 What I'm Building: Yoru (夜) — The last terminal you'll ever need. In development: AI-native; Research-first; Fast by design; Private by default. Shikigami (式神) — A Jarvis that never leaves your machine. In development: 100% local; Voice in, voice out; Hands, not just a mouth; Remembers you, privately.">
+</picture>
+</a>
+
+<a href="https://yorusig.github.io/#projects">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/workshop-dark.svg">
-  <img src="assets/ui/workshop-light.svg" width="100%" alt="創 Currently Building: Signal Lab (In progress); Backtest Engine (In progress); Research Agents (In progress); Research Notes (Coming soon)">
+  <img src="assets/ui/workshop-light.svg" width="100%" alt="創 Quant Research in Progress: Signal Lab (In progress); Backtest Engine (In progress)">
 </picture>
 </a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/stack-dark.svg">
-  <img src="assets/ui/stack-light.svg" width="100%" alt="技 Technical Stack: Languages: Rust, Python; ML &amp; Quant: Time-series ML, Backtesting, Features; AI Agents: LLM agents, Tool use, Automation">
+  <img src="assets/ui/stack-light.svg" width="100%" alt="技 Technical Stack: Languages: Python, Rust, C++, SQL, Julia, Bash; ML &amp; Deep Learning: PyTorch, JAX, scikit-learn, XGBoost, LightGBM, Hugging Face; Time Series &amp; Stats: statsmodels, arch (GARCH), PyMC, sktime, SciPy, Bayesian inference; Quant &amp; Markets: Backtesting, Factor models, Portfolio opt. (cvxpy), VaR / CVaR, Microstructure, QuantLib; Data Engineering: NumPy, pandas, Polars, DuckDB, Arrow / Parquet, kdb+/q; MLOps, HPC &amp; LLMs: Docker, Linux, CUDA, Slurm, Ray, MLflow, W&amp;B, llama.cpp, Ollama, vLLM, RAG, MCP">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/now-dark.svg">
-  <img src="assets/ui/now-light.svg" width="100%" alt="今 What I'm Doing Now: Building: Signal Lab — feature discovery on market time series; Exploring: Agentic research workflows and LLM-assisted modeling; Focus: Leakage-free validation and honest out-of-sample tests; Mood: 夜 — late-night research sessions">
+  <img src="assets/ui/now-light.svg" width="100%" alt="今 What I'm Doing Now: Studying: PhD in Machine Learning; Building: Yoru (AI-native terminal) and Shikigami (local AI assistant); Researching: Feature discovery and leakage-free validation on market data; Mood: 夜 — late-night research sessions">
 </picture>
 
 <picture>
@@ -131,7 +138,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/focus-dark.svg">
-  <img src="assets/ui/focus-light.svg" width="100%" alt="歴 What I Work On: Signals: Finding structure in noisy market data — and proving it is real.; Models: Machine learning for time series, judged by honest out-of-sample results.; Agents: LLM-driven tooling that turns research ideas into reproducible experiments.">
+  <img src="assets/ui/focus-light.svg" width="100%" alt="歴 What I Work On: Signals: Finding structure in noisy market data — and proving it is real.; Models: Machine learning research for time series, judged by honest out-of-sample results.; Systems: Local-first AI tools: terminals and assistants that respect your machine.">
 </picture>
 
 <picture>
@@ -150,7 +157,7 @@
 <a href="https://yorusig.github.io/#projects">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-workshop-dark.svg">
-  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See the Workshop">
+  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See What I'm Building">
 </picture>
 </a>
 <a href="https://github.com/YoruSig">
@@ -176,40 +183,46 @@
 
 <details>
 <summary><strong>Text version</strong> (plain text of everything above)</summary>
-<h3>Yoru (YoruSig): Quant ML Researcher</h3>
-<p>Turning noisy markets into testable hypotheses — Rust for speed, Python for research, agents for leverage. Open to research collaborations.</p>
-<p><strong>Overview.</strong> Yoru is a quant ML researcher working at the intersection of financial time series, machine learning, and autonomous LLM agents. The work starts from simple, falsifiable ideas, is validated without leakage or wishful thinking, and is accelerated by tooling — fast Rust where speed matters, Python where exploration matters.</p>
+<h3>Yoru (YoruSig): PhD student in Machine Learning · Quant ML Researcher</h3>
+<p>Turning noisy markets into testable hypotheses — and building an AI-native terminal and a Jarvis that never leaves my machine. Open to research collaborations.</p>
+<p><strong>Overview.</strong> Yoru is a PhD student in Machine Learning and a quant ML researcher working where financial time series, statistical learning and autonomous agents meet. The research is rigorous by default: falsifiable ideas, leakage-free validation, honest out-of- sample tests. The engineering is opinionated: fast Rust, exploratory Python, and everything private and local where it can be.</p>
 <p><strong>Principles.</strong></p>
 <ul>
   <li><strong>Ma (間) · Signal over Noise</strong>: Testable hypotheses before complex models.</li>
   <li><strong>Shokunin · Rigorous Validation</strong>: No leakage, honest out-of-sample tests.</li>
   <li><strong>Kaizen · Agentic Tooling</strong>: Rust, Python and agents that compound research.</li>
 </ul>
-<p><strong>In the Workshop.</strong></p>
+<p><strong>Flagship projects.</strong></p>
+<ul>
+  <li><strong>Yoru (夜)</strong>: The last terminal you'll ever need. <em>In development</em>. AI-native: ask, explain and fix commands inline with a local model; Research-first: plots, tables and LaTeX rendered right in the terminal; Fast by design: a GPU-rendered Rust core; Private by default: fully offline, with Shikigami built in. <code>Rust</code> <code>GPU</code> <code>Local AI</code></li>
+  <li><strong>Shikigami (式神)</strong>: A Jarvis that never leaves your machine. <em>In development</em>. 100% local: on-device LLMs via llama.cpp and Ollama; Voice in, voice out: Whisper speech-to-text and local TTS; Hands, not just a mouth: tools and automations over MCP; Remembers you, privately: local vector memory, zero cloud. <code>Local LLMs</code> <code>Voice</code> <code>MCP</code></li>
+</ul>
+<p><strong>Research workshop.</strong></p>
 <ul>
   <li><strong>Signal Lab</strong> (In progress): Alpha research and feature discovery on financial time series. <code>Python</code> <code>Time-series ML</code> <code>Features</code></li>
   <li><strong>Backtest Engine</strong> (In progress): Fast, Rust-backed simulation with leakage-aware splits. <code>Rust</code> <code>Backtesting</code> <code>Validation</code></li>
-  <li><strong>Research Agents</strong> (In progress): LLM agents that plan, run and log experiments. <code>LLM agents</code> <code>Tool use</code> <code>Automation</code></li>
-  <li><strong>Research Notes</strong> (Coming soon): Write-ups on experiments, dead ends and lessons learned. <code>Notes</code> <code>Experiments</code> <code>Lessons</code></li>
 </ul>
 <p><strong>Technical Stack.</strong></p>
 <ul>
-  <li><strong>Languages</strong>: <code>Rust</code> <code>Python</code></li>
-  <li><strong>ML &amp; Quant</strong>: <code>Time-series ML</code> <code>Backtesting</code> <code>Features</code></li>
-  <li><strong>AI Agents</strong>: <code>LLM agents</code> <code>Tool use</code> <code>Automation</code></li>
+  <li><strong>Languages</strong>: <code>Python</code> <code>Rust</code> <code>C++</code> <code>SQL</code> <code>Julia</code> <code>Bash</code></li>
+  <li><strong>ML &amp; Deep Learning</strong>: <code>PyTorch</code> <code>JAX</code> <code>scikit-learn</code> <code>XGBoost</code> <code>LightGBM</code> <code>Hugging Face</code></li>
+  <li><strong>Time Series &amp; Stats</strong>: <code>statsmodels</code> <code>arch (GARCH)</code> <code>PyMC</code> <code>sktime</code> <code>SciPy</code> <code>Bayesian inference</code></li>
+  <li><strong>Quant &amp; Markets</strong>: <code>Backtesting</code> <code>Factor models</code> <code>Portfolio opt. (cvxpy)</code> <code>VaR / CVaR</code> <code>Microstructure</code> <code>QuantLib</code></li>
+  <li><strong>Data Engineering</strong>: <code>NumPy</code> <code>pandas</code> <code>Polars</code> <code>DuckDB</code> <code>Arrow / Parquet</code> <code>kdb+/q</code></li>
+  <li><strong>MLOps, HPC &amp; LLMs</strong>: <code>Docker</code> <code>Linux</code> <code>CUDA</code> <code>Slurm</code> <code>Ray</code> <code>MLflow</code> <code>W&amp;B</code> <code>llama.cpp</code> <code>Ollama</code> <code>vLLM</code> <code>RAG</code> <code>MCP</code></li>
 </ul>
 <p><strong>Now</strong> (updated 2026-12).</p>
 <ul>
-  <li><strong>Building</strong>: Signal Lab — feature discovery on market time series</li>
-  <li><strong>Exploring</strong>: Agentic research workflows and LLM-assisted modeling</li>
-  <li><strong>Focus</strong>: Leakage-free validation and honest out-of-sample tests</li>
+  <li><strong>Studying</strong>: PhD in Machine Learning</li>
+  <li><strong>Building</strong>: Yoru (AI-native terminal) and Shikigami (local AI assistant)</li>
+  <li><strong>Researching</strong>: Feature discovery and leakage-free validation on market data</li>
   <li><strong>Mood</strong>: 夜 — late-night research sessions</li>
 </ul>
 <p><strong>Focus Areas.</strong></p>
 <ul>
   <li><strong>Signals</strong>: Finding structure in noisy market data — and proving it is real.</li>
-  <li><strong>Models</strong>: Machine learning for time series, judged by honest out-of-sample results.</li>
-  <li><strong>Agents</strong>: LLM-driven tooling that turns research ideas into reproducible experiments.</li>
+  <li><strong>Models</strong>: Machine learning research for time series, judged by honest out-of-sample results.</li>
+  <li><strong>Systems</strong>: Local-first AI tools: terminals and assistants that respect your machine.</li>
 </ul>
 <p><strong>Connect.</strong> Interested in quant ML, Rust, or research agents? Let's talk on GitHub. <a href="https://yorusig.github.io">Website</a> · <a href="https://github.com/YoruSig">GitHub</a></p>
 </details>
