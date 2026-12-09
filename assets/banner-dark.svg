@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="banner-dark-title banner-dark-desc">
   <title id="banner-dark-title">YoruSig — Japanese Yoru Night Portfolio Banner</title>
-  <desc id="banner-dark-desc">Midnight indigo banner featuring crescent moon, drifting sakura petals, subtle Tokyo neon cyan lines, ukiyo-e waves, and YoruSig headline.</desc>
+  <desc id="banner-dark-desc">Midnight indigo banner featuring crescent moon, drifting sakura petals, subtle Tokyo neon cyan lines, an ink-brush stroke, ukiyo-e waves, and the YoruSig headline with a brief glitch flicker.</desc>
   <style>
     .font-sans {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
@@ -71,10 +71,57 @@
       94% { transform: translateX(4px); opacity: 1; }
       96% { transform: translateX(-3px); opacity: 0.95; }
     }
+    .brush {
+      animation: brush-draw 1s cubic-bezier(0.6, 0, 0.2, 1) 0.15s both;
+    }
+    .typing {
+      animation: type-in 1.3s steps(19, end) 0.5s both;
+    }
+    .caret {
+      opacity: 0;
+      animation: caret-blink 1s steps(1) 1.8s infinite;
+    }
+    @keyframes brush-draw {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes type-in {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .glitch-a,
+    .glitch-b {
+      opacity: 0;
+    }
+    .glitch-a {
+      animation: glitch-a 7s steps(1) 3s infinite;
+    }
+    .glitch-b {
+      animation: glitch-b 7s steps(1) 3.15s infinite;
+    }
+    @keyframes glitch-a {
+      0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+      87% { opacity: 0.9; transform: translate(-3px, 1px); clip-path: inset(12% 0 58% 0); }
+      89% { opacity: 0.9; transform: translate(3px, -1px); clip-path: inset(62% 0 8% 0); }
+      91% { opacity: 0.8; transform: translate(-2px, 0px); clip-path: inset(34% 0 40% 0); }
+      93% { opacity: 0; }
+    }
+    @keyframes glitch-b {
+      0%, 87%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+      88% { opacity: 0.85; transform: translate(3px, -1px); clip-path: inset(48% 0 22% 0); }
+      90% { opacity: 0.85; transform: translate(-3px, 1px); clip-path: inset(5% 0 70% 0); }
+      92% { opacity: 0.75; transform: translate(2px, 0px); clip-path: inset(70% 0 4% 0); }
+      94% { opacity: 0; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .moon-glow, .wave-glide, .wave-glide-alt, .petal-1, .petal-2, .petal-3, .neon-bar, .glitch-bar {
+      .moon-glow, .wave-glide, .wave-glide-alt, .petal-1, .petal-2, .petal-3, .neon-bar, .glitch-bar, .brush, .typing, .caret, .glitch-a, .glitch-b {
         animation: none !important;
         transform: none !important;
+        clip-path: none !important;
       }
     }
   </style>
@@ -148,12 +195,14 @@
   <text x="72" y="76" class="font-mono" font-size="13" font-weight="700" fill="#F48FB1" letter-spacing="2.2">YORU BY NIGHT  //  ヨル · TOKYO EDITION</text>
 
   <text x="72" y="144" class="font-sans" font-size="54" font-weight="800" fill="#EDF2FF" letter-spacing="-0.5">YoruSig</text>
+  <text x="72" y="144" class="font-sans glitch-a" font-size="54" font-weight="800" fill="#FF2E97" letter-spacing="-0.5" aria-hidden="true">YoruSig</text>
+  <text x="72" y="144" class="font-sans glitch-b" font-size="54" font-weight="800" fill="#00E5FF" letter-spacing="-0.5" aria-hidden="true">YoruSig</text>
 
-  <!-- Neon Accent Bar + Subtle Micro-Glitch Hairline -->
-  <rect class="neon-bar" x="72" y="164" width="76" height="3" rx="1.5" fill="#00E5FF"/>
-  <rect class="glitch-bar" x="156" y="164" width="180" height="1.5" rx="0.75" fill="#38BDF8"/>
+  <!-- Ink-Brush Stroke + Neon Hairline -->
+  <path class="brush" transform="translate(70 157) scale(1.15 0.75)" fill="#F48FB1" d="M2 12.5C24 6.2 70 3.6 118 4.4c30 .5 56 2.4 72 4.6 4 .6 7 1.6 8 2.8-9 .9-30 1.5-52 2.4-34 1.4-72 2.6-104 4.2-15 .8-32 .4-40-5.9Z"/>
+  <rect class="glitch-bar" x="250" y="170" width="86" height="1.5" rx="0.75" fill="#00E5FF"/>
 
-  <text x="72" y="204" class="font-sans" font-size="22" font-weight="600" fill="#38BDF8">Quant ML Researcher</text>
+  <text x="72" y="204" class="font-sans typing" font-size="22" font-weight="600" fill="#38BDF8">Quant ML Researcher<tspan class="caret">▍</tspan></text>
 
   <text x="72" y="238" class="font-sans" font-size="15" font-weight="400" fill="#A9B4D0">Midnight clarity, crisp signals, and restrained neon — crafted under yoru (夜).</text>
 

@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="assets/banner-light.svg" alt="YoruSig — Quant ML Researcher. Japanese Washi Light and Yoru Night portfolio banner" width="1200">
+  <img src="assets/banner-light.svg" alt="YoruSig — Quant ML Researcher. Japanese Sakura Light and Yoru Night portfolio banner" width="1200">
 </picture>
 
 <div align="center">

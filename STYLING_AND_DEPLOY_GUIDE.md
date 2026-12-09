@@ -4,6 +4,9 @@ This guide explains how the **`YoruSig`** GitHub Profile README (`README.md`) ac
 
 > **Status:** The handle **`YoruSig`** (verified) and Pages domain **`yorusig.github.io`** are in use, and every placeholder in `README.md` and `assets/*.svg` has been filled in. The `[YOUR_...]` / `YOUR_...` token names below are kept only as a reference for which fields exist, in case you ever reuse this template. The tables in Section 4 describe the original template, before the placeholders were filled in.
 
+
+> **Palette update:** The README's light-mode SVGs now use the **Sakura** palette (blossom cream `#FFF6F7`, plum ink `#33232F`, deep sakura `#A8325B`, plum `#74428A`), and dark mode keeps **Yoru**. GitHub picks one image per colour mode via `<picture>` + `prefers-color-scheme`. The banners also include an ink-brush stroke that draws in, a typing-style reveal of the headline (CSS `clip-path` with `steps()`), and, in dark mode, a brief magenta/cyan glitch flicker on "YoruSig". All of it is pure SVG-internal CSS `@keyframes`, and it stops under `prefers-reduced-motion: reduce`. The full 9-theme picker lives on the GitHub Pages site, where real CSS and JavaScript are allowed.
+
 ---
 
 ## 1. Why Custom CSS & JS Are Stripped in GitHub Profile READMEs
@@ -44,7 +47,7 @@ GitHub supports the standard HTML5 `<picture>` element with `<source media="(pre
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="assets/banner-light.svg" alt="YoruSig — Japanese Washi Light and Yoru Night Developer Portfolio Banner" width="1200">
+  <img src="assets/banner-light.svg" alt="YoruSig — Japanese Sakura Light and Yoru Night Developer Portfolio Banner" width="1200">
 </picture>
 ```
 
@@ -73,7 +76,7 @@ While GitHub strips `<style>` from `README.md`, **standalone `.svg` files stored
   - Embedded `<style>` rules with `@keyframes` animations (e.g., drifting sakura petals, gliding ukiyo-e waves, subtle hanko seal breathing, Tokyo neon shimmer, and restrained micro-glitch lines).
   - Cross-platform CJK + Latin system font stacks (`-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif`) or vector `<path>` glyphs for critical kanji like the `夜` hanko seal so glyphs never render as missing-font boxes ("tofu").
   - Explicit `xmlns="http://www.w3.org/2000/svg"`, `viewBox`, and generous internal padding so GitHub's Camo raster/image pipeline never clips typography.
-  - Full **WCAG AA contrast** between every `<text>` fill and its enclosing canvas `<rect>` across both `*-light.svg` (Washi `#FAF7F2` / `#F2ECE1` with Sumi Ink `#1C1B1A`) and `*-dark.svg` (Yoru Indigo `#0B0E1A` / `#13182B` with Moonlit Ivory `#EDF2FF`).
+  - Full **WCAG AA contrast** between every `<text>` fill and its enclosing canvas `<rect>` across both `*-light.svg` (Sakura `#FFF6F7` / `#FCEAEE` with Plum Ink `#33232F`) and `*-dark.svg` (Yoru Indigo `#0B0E1A` / `#13182B` with Moonlit Ivory `#EDF2FF`).
 - **Mandatory safety & accessibility rules inside `assets/*.svg`:**
   - **Reduced motion:** Every animated SVG MUST include `@media (prefers-reduced-motion: reduce)` to disable `@keyframes` animations (`animation: none !important; transform: none !important;`).
   - **Zero active scripts or external fetches:** GitHub Camo and Content Security Policy (CSP) block external fetches and scripting inside SVG images. Never use `<script>`, `<foreignObject>`, `on*=` attributes, `@import`, `url(https://...)`, or `<image href="http...">`.
@@ -101,7 +104,7 @@ If you want full CSS stylesheets, custom layouts, and interactive JavaScript bey
 Rather than duplicating or competing with one another, the two repositories act as a **two-stage visitor funnel** under one unified **Washi by Day, Yoru by Night** design system:
 
 1. **Stage 1 — GitHub Profile Funnel (`https://github.com/YoruSig`):** Visitors landing on your GitHub profile see an immediate 15-second visual summary (`banner-*.svg`, `序` Overview, `craft-*.svg`, `創` Featured Works, `技` Stack, `歴` collapsible Journey, `divider-*.svg`, `縁` Connect) with a prominent hero link to **`https://yorusig.github.io`**.
-2. **Stage 2 — Full Interactive Portfolio (`https://yorusig.github.io`):** Visitors clicking through arrive at a matching semantic HTML5/CSS/JS site with an interactive Washi/Yoru theme switch, ambient sakura motion controls, filterable project cards, and links right back to **`https://github.com/YoruSig`** and **`https://github.com/YoruSig/YoruSig`**.
+2. **Stage 2 — Full Interactive Portfolio (`https://yorusig.github.io`):** Visitors clicking through arrive at a matching semantic HTML5/CSS/JS site with a 9-palette colour-theme picker (Yoru default, Washi, Sakura, Matcha, Ai-zome, Kurenai, Fuji, Sumi-e, Neon Tokyo), ambient sakura motion controls, filterable project cards, and links right back to **`https://github.com/YoruSig`** and **`https://github.com/YoruSig/YoruSig`**.
 
 ---
 
@@ -122,11 +125,11 @@ Check every file in the `YoruSig/` profile repository, including **every SVG fil
 |---|---|---|---|
 | `README.md` | Yes (`YoruSig`, `yorusig.github.io`) | Yes | Hero, links, project repo URLs, stack, timeline, footer |
 | `STYLING_AND_DEPLOY_GUIDE.md` | Yes (`YoruSig`, `yorusig.github.io`) | Yes (documented examples) | Update if adapting this guide to your own handle |
-| `assets/banner-light.svg` | Yes (`YoruSig`, `yorusig.github.io`) | Yes (`[YOUR_ROLE_OR_HEADLINE]`) | Washi Light hero banner |
+| `assets/banner-light.svg` | Yes (`YoruSig`, `yorusig.github.io`) | Yes (`[YOUR_ROLE_OR_HEADLINE]`) | Sakura Light hero banner |
 | `assets/banner-dark.svg` | Yes (`YoruSig`, `yorusig.github.io`) | Yes (`[YOUR_ROLE_OR_HEADLINE]`) | Yoru Night hero banner |
-| `assets/craft-light.svg` | No | Yes (`[YOUR_PILLAR_1_TITLE]`..`3`, summaries) | Washi Light 3-pillar card strip |
+| `assets/craft-light.svg` | No | Yes (`[YOUR_PILLAR_1_TITLE]`..`3`, summaries) | Sakura Light 3-pillar card strip |
 | `assets/craft-dark.svg` | No | Yes (`[YOUR_PILLAR_1_TITLE]`..`3`, summaries) | Yoru Night 3-pillar card strip |
-| `assets/divider-light.svg` | No | No | Washi Light ukiyo-e wave divider |
+| `assets/divider-light.svg` | No | No | Sakura Light ukiyo-e wave divider |
 | `assets/divider-dark.svg` | No | No | Yoru Night sakura + cyan wave divider |
 
 *(Also update `../yorusig.github.io/` — see `../yorusig.github.io/README.md` for its matching swap checklist and folder rename to `<yourhandle>.github.io`.)*
@@ -188,6 +191,6 @@ After pushing:
 1. Visit **`https://github.com/YoruSig`** and confirm the banner, `序` craft pillars, `創` 2-column project table, `技` stack pills, `歴` collapsible `<details>` block, and `縁` wave divider all render cleanly with zero raw HTML or Markdown artifacts.
 2. **Test both themes:**
    - Open GitHub **Settings → Appearance → Theme mode**.
-   - Switch between **Day (Light default)** to verify the **Zen / Washi** SVGs (`banner-light.svg`, `craft-light.svg`, `divider-light.svg`) and **Night (Dark default)** to verify the **Yoru Night** SVGs (`banner-dark.svg`, `craft-dark.svg`, `divider-dark.svg`), or use **Sync with system** and toggle your OS appearance.
+   - Switch between **Day (Light default)** to verify the **Sakura** SVGs (`banner-light.svg`, `craft-light.svg`, `divider-light.svg`) and **Night (Dark default)** to verify the **Yoru Night** SVGs (`banner-dark.svg`, `craft-dark.svg`, `divider-dark.svg`), or use **Sync with system** and toggle your OS appearance.
 3. **Test reduced motion:** Enable your OS *Reduce motion* accessibility setting and reload `https://github.com/YoruSig` to confirm SVG wave, sakura petal, and micro-glitch animations pause cleanly.
 4. **Deploy the companion Pages site:** Follow `../yorusig.github.io/README.md` to publish `https://yorusig.github.io` so every portfolio link in your Profile README resolves live.
