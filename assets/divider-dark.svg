@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="img" aria-labelledby="divider-dark-title divider-dark-desc">
+  <title id="divider-dark-title">Yoru Night Wave Section Divider</title>
+  <desc id="divider-dark-desc">Midnight indigo ukiyo-e wave divider with glowing cyan crest, sakura petals, and centered hanko diamond.</desc>
+  <style>
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    .wave-flow {
+      animation: wave-drift 12s ease-in-out infinite alternate;
+    }
+    .sakura-float {
+      animation: petal-bob 6s ease-in-out infinite alternate;
+    }
+    @keyframes wave-drift {
+      0% { transform: translateX(-14px); }
+      100% { transform: translateX(14px); }
+    }
+    @keyframes petal-bob {
+      0% { transform: translateY(-2px) rotate(-6deg); }
+      100% { transform: translateY(3px) rotate(8deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-flow, .sakura-float {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="72" rx="8" fill="#0B0E1A" stroke="#262F4D" stroke-width="1"/>
+
+  <g class="wave-flow" fill="none" opacity="0.6">
+    <path d="M 30 38 Q 95 20 160 38 T 290 38 T 420 38 T 515 38" stroke="#38BDF8" stroke-width="1.6"/>
+    <path d="M 55 46 Q 120 30 185 46 T 315 46 T 445 46 T 515 46" stroke="#262F4D" stroke-width="1.4"/>
+    <path d="M 685 38 Q 750 20 815 38 T 945 38 T 1075 38 T 1170 38" stroke="#38BDF8" stroke-width="1.6"/>
+    <path d="M 685 46 Q 750 30 815 46 T 945 46 T 1075 46 T 1145 46" stroke="#262F4D" stroke-width="1.4"/>
+  </g>
+
+  <!-- Subtle Sakura Accents -->
+  <path class="sakura-float" d="M 538 22 C 544 17, 550 21, 546 28 C 542 30, 537 27, 538 22 Z" fill="#F48FB1"/>
+  <path class="sakura-float" d="M 654 24 C 660 19, 666 23, 662 30 C 658 32, 653 29, 654 24 Z" fill="#F48FB1"/>
+
+  <!-- Centered Hanko Seal Diamond -->
+  <g transform="translate(600, 26)">
+    <polygon points="0,-10 10,0 0,10 -10,0" fill="#E05240"/>
+    <polygon points="0,-6 6,0 0,6 -6,0" fill="none" stroke="#EDF2FF" stroke-width="1"/>
+  </g>
+
+  <text x="600" y="56" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="#A9B4D0" letter-spacing="2.4">縁  ·  ヨル // YORU NIGHT</text>
+</svg>
