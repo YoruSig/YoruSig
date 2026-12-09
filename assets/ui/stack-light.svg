@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="t450250 d450250">
-  <title id="t450250">Technical Stack</title>
-  <desc id="d450250">Languages: Python, Rust, C++, SQL, Julia, Bash; ML &amp; Deep Learning: PyTorch, JAX, scikit-learn, XGBoost, LightGBM, Hugging Face; Time Series &amp; Stats: statsmodels, arch (GARCH), PyMC, sktime, SciPy, Bayesian inference; Quant &amp; Markets: Backtesting, Factor models, Portfolio opt. (cvxpy), VaR / CVaR, Microstructure, QuantLib; Data Engineering: NumPy, pandas, Polars, DuckDB, Arrow / Parquet, kdb+/q; MLOps, HPC &amp; LLMs: Docker, Linux, CUDA, Slurm, Ray, MLflow, W&amp;B, llama.cpp, Ollama, vLLM, RAG, MCP</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 726" width="1200" height="726" role="img" aria-labelledby="t413669 d413669">
+  <title id="t413669">Technical Stack</title>
+  <desc id="d413669">Languages: Python, Rust, C++, SQL, Julia, Bash; ML &amp; Deep Learning: PyTorch, JAX, GANs / TimeGAN, Diffusion / GenAI, Cognitive Models, World Models, scikit-learn, XGBoost, LightGBM, Hugging Face; Time Series &amp; Stats: statsmodels, arch (GARCH), PyMC, sktime, SciPy, Bayesian inference; Quant &amp; Markets: Backtesting, Factor models, Portfolio opt. (cvxpy), VaR / CVaR, Microstructure, QuantLib; Data Engineering: NumPy, pandas, Polars, DuckDB, Arrow / Parquet, kdb+/q; MLOps, HPC &amp; LLMs: Docker, Linux, CUDA, Slurm, Ray, MLflow, W&amp;B, llama.cpp, Ollama, vLLM, RAG, MCP</desc>
   <style>
-@font-face{font-family:"Shippori Mincho";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2");}
-@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAqoABAAAAAAEtAAAApTAAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbIBxmBmAAfBEICpxgly0BNgIkA2gLNgAEIAUGByAXJBhoG9IOERWtPBF8dWAbMx77oTbuS50tKmzEH8nIZjvqh42H9UIlI5f7edz2f+6KvTHKGgoMWnvWM3owR3wwsF8hdsCrqB9RfaRT7xSX/hJW5CCBoMDDhiCvyWpbYSgBCIqwjC0KQALa+V2gpYEmAQYYBwnEYTfguU54Pv/37o/doqFxJ7E0neP4C7Cr94omGAY66a/j4ex/gPDOw1979d6iqIKyAaN4gBO79/Pd/chaU0Rh2kAHEpk+mk2jrEQ2IB0wzUI3MQlEjEPsg60dliYDBIAFMBOGQKEhqiI7oqGDUkjEZ2IYRcDe0CYWHOLfgWQCDSuZlwbQjvbO3Tk+FlhFiA73JMfwPKXeDklDy4+/ALxAAjsOBsEBUNRweMy5M6wA2MNNAOACPQmaUBh6JKxFP1hL28FAHnW9YBG1VI/D/xsQFzuHigb0cTlp2U6JAT02iQfkbzOEJ8jXgyh4dVFUr37DxkyYW+pV4H7P3tAho9/dnTJrxrRJE8YNbQCQgMex6BdzTwPFjc2ATABUgXsQ02gSBys76rHhwNeSeUs8uxGr+55hHeFVkTa/MM+7vMN3RS67GReSZMGhaXaNFGiQLIR8VXabCSbCskgP8l2kTClQ5Z2MwpBpMr4+Dao0a+QbxYYBdZ1ViKCK0Acjf15PmzCPG9uKT7AR6IIFdCfNAneuB9u5kawFKksVDbGUotj7Xa7Bq+nQICmnFM0KtUhr1JkIc4JaLPKLbgf2ectCvH3KKA7oYXqarufRpolrRxSsp4YMwphZMqGmRk3JFqdvD+0zXbMiNQSr8zp0VYgv8C4ikK/PtRxCmX/UqD1KREwJSwz1Dxu5briKOHeYiyUvjoIaJqqLpOVQjbJnqUM41nV4g65mqFYx7sAFxqWQkzcZX9OBuVIj0XOc1lkJGpfT9Ia01QnTsrofdVHBKZOZ8LCSkL5/Ge+IiKm7jM/TuOMiVZDqK8dSQZ8bCSsV7tTC8nCA4fOnNxG3SDdAvc4WkwKu4Yx0F8q16pUFW6/5iPMIYUheCmmDSsRYCKzUe6MPwePa/PnHZeIdo3xxNH1DsAJ9U85bhbZ8css4Pl3L/fYCtuurKXsw+24pBErMkAzSfKpGCjF2XPB/8hZrJy2cZyyQ+xYmonhAwVoXn5e4GfhTkqTByWjXZDDpkX0ZcbPg4k3EKcrOJM/T8Fsrr8O3+4F9+HPGparLidduId4i8M450lc2PTXx//bl4np3yshgBu94jqeFMGWJ9l2BXXks4cLbI+33CmnZSIWPXrHx75Z4ItVN/3KkQ6MXJJIOOQNO0J7UCvX2vuPfmP7URt7Ed/IAgjB2tkJ+rpctLP2IgyT7vLKcWMNWxW2Q2T2NZBd1eM7YHBjgsAwa4d55R8kNbJi1pLHrb5bihZWrIQGDCSNRh4PJLlBDDK5Wlpx/HWbKpUywFPV3MSefc13k1NPP66ZC3EsJeCVpaA+cTl6+pCA75eVcqCeEbDyBfBxQ1YY10pXkkAcSecFyjRc3wMkSK55hd+acidPFvxJhcqlzDfnv7cj8D8XTkC5iZCPOR1n1S1Luw3rOI4KWIAYnrzxX1y6KwbBjg5S80cvdO1+5PDczOiR3mK898ytrvLHwmhRqYzNO1t9cLQ1ViRUvlPJ1oi0g6Stb0g7K1sruspqq3vnyMHyhUCkVqtZmgxigXvx9LHBZCYUX9JKKhbtmTqQPc06M3FSAkSWXjQc+f1HhFw3Ciy5PhVKlgFjYGVmqVOdKD+c6sOIkQAQRu3LyXJ3YLgYdYX2ylMF5367cszw3mikPdZjfejPCGg3XFEapjGScbK2UqquGxArVbFKdTbxEL92c1pJplbsry2p6q8rnw7Bp2/GSmNYFxkZ6kySWkFO7FoYPp0+HfcoSU/WOBMbXmjxNf5/iDgV5a51g9yW5oxG7UFNfVhwM54yeXfDR7rbc8u7nM5IMTfdtsHBcRWriF11CuKrZPJJ4v13CYTLbr2H373cQprwtcy4OzUW4LqnIcNAJ77HT5d6pxuqK+HSoUepwxTj990nB//1T1mWwphv73b6spe5MV6S0sZggrT0UoTvfJ8rwy2oF1d0XCPrnRfeMVFMWnwyFypYWVUUosRkx+s7meGhZZYeDQs2/tbjdTNvLSKcukzOhh1OwrOIfmmVpxvgij1FfcXJxMNd616Cdf9FIPfGvgpSDbgwE88M2Wz1OUU2brrW1PhEUhBJvtl2mOm7nPzTClo6rePNVZv4upuBXd1zt/lgT4qHI/LJVVdNNF19jg8t5nSmEgiFOJX6FZ1eqVYz65PnQyLobI+s2h4Dbf4iNK6NgedXKNAV26Dr+OLlp1UmteiaZoZUs/SXNMlMPYmcOtwfqhw7wZTdzkEPHOpox6SZH5lse1tV/bJK7/BIemZSxIMKdiviH+m5Y44M8XJ+fmLg0z3r3oI1/0ejpppD2ZUyOIvMnOnV7+zW2rjtCDPPr66klN0/4/4UrWY8fybUdNlmzZJEumvTsOts69BmEiSVi8vv2eoLYTmCJd3kc2WC5OWuv0BWuMjdfVvC3XcqfhOzDGnbBAjdBK5oWC3V2nzspxR4Rasrqi4M54du+3J/3RFtuOfXPxgwD+bWe47iLUwNPdHp7uDnERaSuIkOmE2L7y6envI3V8YrQdKPk6hjk9P8lpX7//KYjButMv9HtW5qV6XZFGks9BJngoggdI/bJkPaxHC8LTYbKipZGqkQKNZ/Xd8abQ8s6Kt0USnYouqlAX9Avzs+4pfMtclmm3e1uY9DLOkjbu1sICiXZXtne3XE7zxuVryfcxEeRf7PnEZ+rYzlNSUy8AOYq0NqALLddA7TH90KyaPkiMFcn0BnICts1l4Oo44rPhF3tvJqHYe1jv1VhtLzpD7S3Hhj6cFMlp/xA2AtJr2RGQr8bfs1hgnuQI8vSGLJK1/6x6eTtV8Zu6RagPdJ3icxHlqoocoybXOmp/cC0A7uEkFCS7a+3dy+5mTcZGZbNyF8P+QUFr2KxnCbCdD5Tg47WnLtK7FG/R0ZpKo28aElUl+QzFIYlROS/hS1keMHVDs+9KGqSjmSmlUhvbq/pjOyceC5/423Bua3huOOq5Bfe2X9pYKGck7h+s/6zMz/cog4ROibG/Hg09fmN+VtPdhrudH7AbnRaM5xr2YZwwis0MZd2Hd1e8ugKgjQn/tcfQsF5xt2q+3jAj1LOd91RTF9NUIFvFbXcFzfmfdB/kqJyXlD4kq2lpwfH6Fo/qrlRtLx9LSWkzB+NZWRqKy+0ryZytwwu+/1ZzcOYgbesLI1oqn6lNfgXbsPnpUPH9EP8qz16L6j+n49P472AQAHY5Cq27f99ACbJVICgtn8OUAgw8xr4F3DHoQjXgsGO4vJON2MVkIupwYllQRa2HayoDazYrD5TJziwLWBGK0CFo1jiGc9rM4irXVgnkWkMga2AQ89ZCU39/4JCsDFqAf3yH4t/Qaz0JwEAUSFDUwnaIlffhx2DIlxNcARaHxeHLezNvtH3YeXkPbeC6ZwBhx7+xacAAA==) format("woff2");}
+@font-face{font-family:"Shippori Mincho";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2");}
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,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) format("woff2");}
 
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
@@ -17,18 +17,20 @@
       .brush { animation: none !important; }
     }
   </style>
-  <defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.9 0"/></filter></defs>
-  <rect x="0" y="0" width="1200" height="650" rx="18" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1.5"/>
-  <g fill="none" opacity="0.05"><rect x="2" y="2" width="1196" height="646" rx="16" fill="none" filter="url(#grain)"/></g>
+  <defs><clipPath id="sheetclip"><rect x="0" y="0" width="1200" height="726" rx="18"/></clipPath><radialGradient id="sheetglow" cx="88%" cy="14%" r="55%"><stop offset="0%" stop-color="#74428A" stop-opacity="0.07"/><stop offset="55%" stop-color="#A8325B" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFF6F7" stop-opacity="0"/></radialGradient><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.9 0"/></filter></defs>
+  <rect x="0" y="0" width="1200" height="726" rx="18" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1.5"/>
+  <g clip-path="url(#sheetclip)" aria-hidden="true"><circle cx="1032" cy="160" r="576" fill="url(#sheetglow)"/><path d="M18 32 V18 H32 M1168 18 H1182 V32 M18 694 V708 H32 M1168 708 H1182 V694" fill="none" stroke="#74428A" stroke-opacity="0.35" stroke-width="1.4"/></g>
+  <g fill="none" opacity="0.05"><rect x="2" y="2" width="1196" height="722" rx="16" fill="none" filter="url(#grain)"/></g>
+  <g clip-path="url(#sheetclip)" aria-hidden="true"><path d="M971 26 969 15Q933 8 906.5 -18.5Q880 -45 866 -87Q729 -24 640 72Q501 -39 294 -88L288 -75Q471 2 588 137Q505 257 468 428H447Q433 427 419 414L393 463Q350 425 275 371V45Q275 1 266.0 -25.0Q257 -51 228.5 -67.5Q200 -84 143 -89Q141 -32 126 -9Q116 5 100.0 13.5Q84 22 56 27V41Q134 36 151 36Q161 36 165.0 39.5Q169 43 169 53V294L111 255Q109 245 102.5 237.0Q96 229 87 226L38 361Q80 372 169 400V585H132Q101 584 68 571L43 622Q78 616 129 614H169V651Q169 777 156 856Q239 837 270.0 826.5Q301 816 301 808Q301 804 293 799L275 788V614H283L305 653Q309 660 315.5 671.0Q322 682 326.0 687.0Q330 692 334 692Q339 692 356.0 676.0Q373 660 391 640L375 671Q430 665 508 663H584Q584 780 573 847Q658 829 689.5 819.0Q721 809 721 801Q721 797 713 792L696 780V663H785L813 704Q817 709 825.5 721.5Q834 734 839.5 740.0Q845 746 849 746Q855 746 881.5 724.5Q908 703 931.5 680.0Q955 657 955 650Q951 634 928 634H696V457H742L773 490Q780 496 793.0 509.5Q806 523 812 523Q818 523 843.5 500.5Q869 478 892.0 453.5Q915 429 915 422Q910 413 901.0 410.0Q892 407 873 405Q817 248 713 139Q821 68 971 26ZM522 457H584V634H519Q468 633 406 621Q417 607 417 601Q414 585 392 585H275V435L394 476L397 466L395 465Q448 459 522 457ZM747 428H487Q533 294 637 199Q711 303 747 428Z" fill="#A8325B" fill-opacity="0.05" transform="translate(940.0 232.0) scale(0.22000 -0.22000)"/></g>
   <rect x="48" y="36" width="58" height="58" rx="7" fill="#FFF6F7" stroke="#A8325B" stroke-width="1.6"/>
   <text x="77" y="76" text-anchor="middle" class="min" font-weight="700" font-size="28" fill="#A8325B">技</text>
-  <text x="128" y="54" class="mono" font-size="13" letter-spacing="1.6" fill="#5E4654">04 · CAPABILITIES</text>
+  <text x="128" y="54" class="mono" font-size="13" letter-spacing="1.6" fill="#5E4654">ACT IV · 第四幕 · CAPABILITIES</text>
   <text x="126" y="94" class="min" font-weight="700" font-size="36" letter-spacing="0.6" fill="#33232F">Technical Stack</text>
   <path class="brush" transform="translate(124.0 101.0) scale(0.878 0.7)" fill="#A8325B" fill-opacity="0.85" d="M2 12.5C24 6.2 70 3.6 118 4.4c30 .5 56 2.4 72 4.6 4 .6 7 1.6 8 2.8-9 .9-30 1.5-52 2.4-34 1.4-72 2.6-104 4.2-15 .8-32 .4-40-5.9Z"/>
   <text x="1146" y="34" class="min vert" font-weight="400" font-size="15" letter-spacing="5" fill="#5E4654">技術基盤</text>
   <rect x="48" y="128" width="1076" height="1" fill="#EBCBD3"/>
-  <rect x="48.0" y="160" width="357.3333333333333" height="198" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="48.0" y="156" width="357.3333333333333" height="198" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <rect x="48.0" y="160" width="357.3333333333333" height="274" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="48.0" y="156" width="357.3333333333333" height="274" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
   <text x="72" y="196" class="sans" font-size="19" font-weight="700" fill="#A8325B">Languages</text>
   <rect x="72.0" y="216" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="83.0" y="235" class="mono" font-size="14" fill="#33232F">Python</text>
@@ -42,23 +44,31 @@
   <text x="83.0" y="273" class="mono" font-size="14" fill="#33232F">Julia</text>
   <rect x="144.0" y="254" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="155.0" y="273" class="mono" font-size="14" fill="#33232F">Bash</text>
-  <rect x="421.3333333333333" y="160" width="357.3333333333333" height="198" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="421.3333333333333" y="156" width="357.3333333333333" height="198" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <rect x="421.3333333333333" y="160" width="357.3333333333333" height="274" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="421.3333333333333" y="156" width="357.3333333333333" height="274" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
   <text x="445" y="196" class="sans" font-size="19" font-weight="700" fill="#A8325B">ML &amp; Deep Learning</text>
   <rect x="445.3" y="216" width="80.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="456.3" y="235" class="mono" font-size="14" fill="#33232F">PyTorch</text>
   <rect x="534.1" y="216" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="545.1" y="235" class="mono" font-size="14" fill="#33232F">JAX</text>
-  <rect x="589.3" y="216" width="122.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="600.3" y="235" class="mono" font-size="14" fill="#33232F">scikit-learn</text>
-  <rect x="445.3" y="254" width="80.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="456.3" y="273" class="mono" font-size="14" fill="#33232F">XGBoost</text>
-  <rect x="534.1" y="254" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="545.1" y="273" class="mono" font-size="14" fill="#33232F">LightGBM</text>
-  <rect x="631.3" y="254" width="122.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="642.3" y="273" class="mono" font-size="14" fill="#33232F">Hugging Face</text>
-  <rect x="794.6666666666666" y="160" width="357.3333333333333" height="198" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="794.6666666666666" y="156" width="357.3333333333333" height="198" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <rect x="589.3" y="216" width="139.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="600.3" y="235" class="mono" font-size="14" fill="#33232F">GANs / TimeGAN</text>
+  <rect x="445.3" y="254" width="164.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="273" class="mono" font-size="14" fill="#33232F">Diffusion / GenAI</text>
+  <rect x="445.3" y="292" width="156.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="311" class="mono" font-size="14" fill="#33232F">Cognitive Models</text>
+  <rect x="609.7" y="292" width="122.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="620.7" y="311" class="mono" font-size="14" fill="#33232F">World Models</text>
+  <rect x="445.3" y="330" width="122.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="349" class="mono" font-size="14" fill="#33232F">scikit-learn</text>
+  <rect x="576.1" y="330" width="80.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="587.1" y="349" class="mono" font-size="14" fill="#33232F">XGBoost</text>
+  <rect x="664.9" y="330" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="675.9" y="349" class="mono" font-size="14" fill="#33232F">LightGBM</text>
+  <rect x="445.3" y="368" width="122.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="387" class="mono" font-size="14" fill="#33232F">Hugging Face</text>
+  <rect x="794.6666666666666" y="160" width="357.3333333333333" height="274" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="794.6666666666666" y="156" width="357.3333333333333" height="274" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
   <text x="819" y="196" class="sans" font-size="19" font-weight="700" fill="#A8325B">Time Series &amp; Stats</text>
   <rect x="818.7" y="216" width="114.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="829.7" y="235" class="mono" font-size="14" fill="#33232F">statsmodels</text>
@@ -72,61 +82,61 @@
   <text x="910.1" y="273" class="mono" font-size="14" fill="#33232F">SciPy</text>
   <rect x="818.7" y="292" width="173.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
   <text x="829.7" y="311" class="mono" font-size="14" fill="#33232F">Bayesian inference</text>
-  <rect x="48.0" y="374" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="48.0" y="370" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
-  <text x="72" y="410" class="sans" font-size="19" font-weight="700" fill="#A8325B">Quant &amp; Markets</text>
-  <rect x="72.0" y="430" width="114.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="83.0" y="449" class="mono" font-size="14" fill="#33232F">Backtesting</text>
-  <rect x="194.4" y="430" width="131.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="205.4" y="449" class="mono" font-size="14" fill="#33232F">Factor models</text>
-  <rect x="72.0" y="468" width="206.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="83.0" y="487" class="mono" font-size="14" fill="#33232F">Portfolio opt. (cvxpy)</text>
-  <rect x="72.0" y="506" width="106.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="83.0" y="525" class="mono" font-size="14" fill="#33232F">VaR / CVaR</text>
-  <rect x="186.0" y="506" width="139.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="197.0" y="525" class="mono" font-size="14" fill="#33232F">Microstructure</text>
-  <rect x="72.0" y="544" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="83.0" y="563" class="mono" font-size="14" fill="#33232F">QuantLib</text>
-  <rect x="421.3333333333333" y="374" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="421.3333333333333" y="370" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
-  <text x="445" y="410" class="sans" font-size="19" font-weight="700" fill="#A8325B">Data Engineering</text>
-  <rect x="445.3" y="430" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="456.3" y="449" class="mono" font-size="14" fill="#33232F">NumPy</text>
-  <rect x="517.3" y="430" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="528.3" y="449" class="mono" font-size="14" fill="#33232F">pandas</text>
-  <rect x="597.7" y="430" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="608.7" y="449" class="mono" font-size="14" fill="#33232F">Polars</text>
-  <rect x="678.1" y="430" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="689.1" y="449" class="mono" font-size="14" fill="#33232F">DuckDB</text>
-  <rect x="445.3" y="468" width="148.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="456.3" y="487" class="mono" font-size="14" fill="#33232F">Arrow / Parquet</text>
-  <rect x="601.3" y="468" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="612.3" y="487" class="mono" font-size="14" fill="#33232F">kdb+/q</text>
-  <rect x="794.6666666666666" y="374" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
-  <rect x="794.6666666666666" y="370" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
-  <text x="819" y="410" class="sans" font-size="19" font-weight="700" fill="#A8325B">MLOps, HPC &amp; LLMs</text>
-  <rect x="818.7" y="430" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="829.7" y="449" class="mono" font-size="14" fill="#33232F">Docker</text>
-  <rect x="899.1" y="430" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="910.1" y="449" class="mono" font-size="14" fill="#33232F">Linux</text>
-  <rect x="971.1" y="430" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="982.1" y="449" class="mono" font-size="14" fill="#33232F">CUDA</text>
-  <rect x="1034.7" y="430" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="1045.7" y="449" class="mono" font-size="14" fill="#33232F">Slurm</text>
-  <rect x="818.7" y="468" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="829.7" y="487" class="mono" font-size="14" fill="#33232F">Ray</text>
-  <rect x="873.9" y="468" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="884.9" y="487" class="mono" font-size="14" fill="#33232F">MLflow</text>
-  <rect x="954.3" y="468" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="965.3" y="487" class="mono" font-size="14" fill="#33232F">W&amp;B</text>
-  <rect x="1009.5" y="468" width="97.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="1020.5" y="487" class="mono" font-size="14" fill="#33232F">llama.cpp</text>
+  <rect x="48.0" y="450" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="48.0" y="446" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="72" y="486" class="sans" font-size="19" font-weight="700" fill="#A8325B">Quant &amp; Markets</text>
+  <rect x="72.0" y="506" width="114.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="525" class="mono" font-size="14" fill="#33232F">Backtesting</text>
+  <rect x="194.4" y="506" width="131.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="205.4" y="525" class="mono" font-size="14" fill="#33232F">Factor models</text>
+  <rect x="72.0" y="544" width="206.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="563" class="mono" font-size="14" fill="#33232F">Portfolio opt. (cvxpy)</text>
+  <rect x="72.0" y="582" width="106.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="601" class="mono" font-size="14" fill="#33232F">VaR / CVaR</text>
+  <rect x="186.0" y="582" width="139.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="197.0" y="601" class="mono" font-size="14" fill="#33232F">Microstructure</text>
+  <rect x="72.0" y="620" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="639" class="mono" font-size="14" fill="#33232F">QuantLib</text>
+  <rect x="421.3333333333333" y="450" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="421.3333333333333" y="446" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="445" y="486" class="sans" font-size="19" font-weight="700" fill="#A8325B">Data Engineering</text>
+  <rect x="445.3" y="506" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="525" class="mono" font-size="14" fill="#33232F">NumPy</text>
+  <rect x="517.3" y="506" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="528.3" y="525" class="mono" font-size="14" fill="#33232F">pandas</text>
+  <rect x="597.7" y="506" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="608.7" y="525" class="mono" font-size="14" fill="#33232F">Polars</text>
+  <rect x="678.1" y="506" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="689.1" y="525" class="mono" font-size="14" fill="#33232F">DuckDB</text>
+  <rect x="445.3" y="544" width="148.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="456.3" y="563" class="mono" font-size="14" fill="#33232F">Arrow / Parquet</text>
+  <rect x="601.3" y="544" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="612.3" y="563" class="mono" font-size="14" fill="#33232F">kdb+/q</text>
+  <rect x="794.6666666666666" y="450" width="357.3333333333333" height="236" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="794.6666666666666" y="446" width="357.3333333333333" height="236" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="819" y="486" class="sans" font-size="19" font-weight="700" fill="#A8325B">MLOps, HPC &amp; LLMs</text>
   <rect x="818.7" y="506" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="829.7" y="525" class="mono" font-size="14" fill="#33232F">Ollama</text>
-  <rect x="899.1" y="506" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="910.1" y="525" class="mono" font-size="14" fill="#33232F">vLLM</text>
-  <rect x="962.7" y="506" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="973.7" y="525" class="mono" font-size="14" fill="#33232F">RAG</text>
-  <rect x="1017.9" y="506" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
-  <text x="1028.9" y="525" class="mono" font-size="14" fill="#33232F">MCP</text>
+  <text x="829.7" y="525" class="mono" font-size="14" fill="#33232F">Docker</text>
+  <rect x="899.1" y="506" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="910.1" y="525" class="mono" font-size="14" fill="#33232F">Linux</text>
+  <rect x="971.1" y="506" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="982.1" y="525" class="mono" font-size="14" fill="#33232F">CUDA</text>
+  <rect x="1034.7" y="506" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="1045.7" y="525" class="mono" font-size="14" fill="#33232F">Slurm</text>
+  <rect x="818.7" y="544" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="829.7" y="563" class="mono" font-size="14" fill="#33232F">Ray</text>
+  <rect x="873.9" y="544" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="884.9" y="563" class="mono" font-size="14" fill="#33232F">MLflow</text>
+  <rect x="954.3" y="544" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="965.3" y="563" class="mono" font-size="14" fill="#33232F">W&amp;B</text>
+  <rect x="1009.5" y="544" width="97.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="1020.5" y="563" class="mono" font-size="14" fill="#33232F">llama.cpp</text>
+  <rect x="818.7" y="582" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="829.7" y="601" class="mono" font-size="14" fill="#33232F">Ollama</text>
+  <rect x="899.1" y="582" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="910.1" y="601" class="mono" font-size="14" fill="#33232F">vLLM</text>
+  <rect x="962.7" y="582" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="973.7" y="601" class="mono" font-size="14" fill="#33232F">RAG</text>
+  <rect x="1017.9" y="582" width="47.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="1028.9" y="601" class="mono" font-size="14" fill="#33232F">MCP</text>
 </svg>

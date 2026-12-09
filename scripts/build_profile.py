@@ -36,12 +36,14 @@ PALETTES = {
         "hairline": "#EBCBD3", "strong": "#B8909C", "text": "#33232F", "text2": "#5E4654",
         "accent1": "#A8325B", "accent2": "#74428A", "ink": "#FFF6F7", "seal": "#A8325B",
         "seal_ink": "#FFF6F7", "petal": "#D65C87", "glitch": False, "shadow": "#A8325B",
+        "letterbox": "#33232F", "letterbox_ink": "#FFF6F7", "letterbox_accent": "#F8DDE4",
     },
     "dark": {  # 夜 Yoru
         "name": "Yoru", "canvas": "#0B0E1A", "surface": "#13182B", "surface2": "#171D33",
         "hairline": "#262F4D", "strong": "#4A5B8C", "text": "#EDF2FF", "text2": "#A9B4D0",
         "accent1": "#F48FB1", "accent2": "#38BDF8", "ink": "#0B0E1A", "seal": "#B83B2A",
         "seal_ink": "#FAF7F2", "petal": "#F48FB1", "glitch": True, "shadow": "#000000",
+        "letterbox": "#05070F", "letterbox_ink": "#A9B4D0", "letterbox_accent": "#38BDF8",
     },
 }
 
@@ -177,12 +179,62 @@ class Svg:
         )
 
 
+_WATERMARK_FONT = None
+
+
+def kanji_watermark_path(ch: str) -> tuple[str, int] | None:
+    """Extract a vector outline of a single kanji from Shippori Mincho 700 (decorative silhouette)."""
+    global _WATERMARK_FONT
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.ttLib import TTFont
+
+    if _WATERMARK_FONT is None:
+        _WATERMARK_FONT = TTFont(FONTS / "shippori-mincho-700.woff2")
+    cmap = _WATERMARK_FONT.getBestCmap()
+    gname = cmap.get(ord(ch))
+    if not gname:
+        return None
+    gs = _WATERMARK_FONT.getGlyphSet()
+    pen = SVGPathPen(gs)
+    gs[gname].draw(pen)
+    return pen.getCommands(), _WATERMARK_FONT["head"].unitsPerEm
+
+
+def add_watermark(svg: Svg, ch: str, x0: float, y0: float, size: float = 230.0) -> None:
+    """Place a giant ghost Mincho kanji vector silhouette behind the section (clipped to sheet)."""
+    res = kanji_watermark_path(ch)
+    if not res:
+        return
+    d, upem = res
+    sc = size / upem
+    p = svg.p
+    op = "0.055" if p is PALETTES["dark"] else "0.05"
+    svg.add(
+        f'  <g clip-path="url(#sheetclip)" aria-hidden="true">'
+        f'<path d="{d}" fill="{p["accent1"]}" fill-opacity="{op}" '
+        f'transform="translate({x0:.1f} {y0:.1f}) scale({sc:.5f} {-sc:.5f})"/></g>'
+    )
+
+
 # --------------------------------------------------------------------------- shared pieces
 def sheet(svg: Svg, grain: bool = True) -> None:
-    """The washi 'page' every section sits on."""
+    """The cinema-framed washi 'page' every section sits on."""
     p = svg.p
+    svg.defs.append(f'<clipPath id="sheetclip"><rect x="0" y="0" width="{svg.w}" height="{svg.h}" rx="18"/></clipPath>')
+    svg.defs.append(
+        f'<radialGradient id="sheetglow" cx="88%" cy="14%" r="55%">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="{"0.11" if p is PALETTES["dark"] else "0.07"}"/>'
+        f'<stop offset="55%" stop-color="{p["accent1"]}" stop-opacity="{"0.05" if p is PALETTES["dark"] else "0.03"}"/>'
+        f'<stop offset="100%" stop-color="{p["canvas"]}" stop-opacity="0"/></radialGradient>'
+    )
     svg.add(f'  <rect x="0" y="0" width="{svg.w}" height="{svg.h}" rx="18" fill="{p["canvas"]}" '
             f'stroke="{p["hairline"]}" stroke-width="1.5"/>')
+    # Ambient cinema moonlight bloom (drawn as <circle>, not <rect>, so WCAG rect background detection stays exact)
+    svg.add(f'  <g clip-path="url(#sheetclip)" aria-hidden="true">'
+            f'<circle cx="{svg.w * 0.86:.0f}" cy="{min(svg.h * 0.25, 160):.0f}" r="{max(svg.w * 0.48, 420):.0f}" fill="url(#sheetglow)"/>'
+            f'<path d="M18 32 V18 H32 M{svg.w - 32} 18 H{svg.w - 18} V32 '
+            f'M18 {svg.h - 32} V{svg.h - 18} H32 M{svg.w - 32} {svg.h - 18} H{svg.w - 18} V{svg.h - 32}" '
+            f'fill="none" stroke="{p["accent2"]}" stroke-opacity="0.35" stroke-width="1.4"/></g>')
     if grain:
         svg.defs.append(
             '<filter id="grain" x="0" y="0" width="100%" height="100%">'
@@ -238,8 +290,9 @@ def seal_box(svg: Svg, sx: float, sy: float, size: float, kanji: str, sub: str |
 
 
 def section_header(svg: Svg, sec: dict) -> None:
-    """Kanji stamp · kicker · Mincho title · brush stroke · vertical text · hairline (like the site)."""
+    """Cinema Act chapter header: ghost kanji watermark · stamp · act kicker · Mincho title · brush · vertical text."""
     p = svg.p
+    add_watermark(svg, sec["kanji"], W - 260, min(svg.h - 32, 232), 220.0)
     svg.add(f'  <rect x="48" y="36" width="58" height="58" rx="7" fill="{p["canvas"]}" '
             f'stroke="{p["accent1"]}" stroke-width="1.6"/>')
     svg.add(f'  <text x="77" y="76" text-anchor="middle" class="min" font-weight="700" font-size="28" '
@@ -248,7 +301,7 @@ def section_header(svg: Svg, sec: dict) -> None:
             f'fill="{p["text2"]}">{x(sec["kicker"].upper())}</text>')
     svg.add(f'  <text x="126" y="94" class="min" font-weight="700" font-size="36" letter-spacing="0.6" '
             f'fill="{p["text"]}">{svg.m(sec["title"])}</text>')
-    brush(svg, 124, 101, min(230, text_width(sec["title"], 36, bold=True) * 0.62), p["accent1"])
+    brush(svg, 124, 101, min(250, text_width(sec["title"], 36, bold=True) * 0.62), p["accent1"])
     svg.add(f'  <text x="1146" y="34" class="min vert" font-weight="400" font-size="15" letter-spacing="5" '
             f'fill="{p["text2"]}">{svg.m(sec["vertical"], 400)}</text>')
     svg.add(f'  <rect x="48" y="128" width="1076" height="1" fill="{p["hairline"]}"/>')
@@ -293,55 +346,79 @@ def seigaiha_defs(svg: Svg, color: str) -> None:
 # --------------------------------------------------------------------------- components
 def hero(p: dict, prof: dict) -> Svg:
     h = prof["hero"]
-    svg = Svg(W, 600, f"{prof['handle']} — {h['phrases'][0]}",
-              f"Hero of the {prof['handle']} portfolio in the {p['name']} theme: {h['badge']}, "
+    svg = Svg(W, 650, f"{prof['handle']} — {h['phrases'][0]}",
+              f"Japanese cinema hero poster for {prof['handle']} in the {p['name']} theme: {h['badge']}, "
               f"{h['availability']}. Headline cycles through: {', '.join(h['phrases'])}. "
-              f"{' '.join(h['pitch'])} A crescent moon over ukiyo-e waves with drifting petals and a hanko seal.", p)
+              f"{' '.join(h['pitch'])} Moonlit Mount Fuji, vermilion torii gate, ukiyo-e waves, anamorphic lens flare, bokeh, and petals.", p)
     sheet(svg)
     seigaiha_defs(svg, p["accent2"])
-    svg.add(f'  <rect x="0" y="72" width="{W}" height="528" fill="url(#sg)" opacity="0.08" mask="url(#sgmask)"/>')
+    svg.defs.append(
+        f'<radialGradient id="moonbloom" cx="50%" cy="38%" r="48%">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0.34"/>'
+        f'<stop offset="52%" stop-color="{p["accent1"]}" stop-opacity="0.14"/>'
+        f'<stop offset="100%" stop-color="{p["surface"]}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="flare" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0"/>'
+        f'<stop offset="50%" stop-color="{p["accent2"]}" stop-opacity="0.9"/>'
+        f'<stop offset="100%" stop-color="{p["accent2"]}" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="sweepgrad" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0"/>'
+        f'<stop offset="50%" stop-color="{p["accent2"]}" stop-opacity="0.10"/>'
+        f'<stop offset="100%" stop-color="{p["accent2"]}" stop-opacity="0"/></linearGradient>'
+    )
+    svg.add(f'  <g clip-path="url(#sheetclip)">'
+            f'<path d="M0 98 H{W} V620 H0 Z" fill="url(#sg)" opacity="0.08" mask="url(#sgmask)"/></g>')
+    add_watermark(svg, "夜", 520, 480, 320.0)
+
+    # Top 2.39:1 cinema letterbox bar
+    svg.add(f'  <g clip-path="url(#sheetclip)">'
+            f'<rect x="0" y="0" width="{W}" height="30" fill="{p["letterbox"]}"/></g>')
+    svg.add(f'  <text x="40" y="19" class="mono" font-size="11" letter-spacing="1.8" '
+            f'fill="{p["letterbox_ink"]}">{x(h["credits_left"])}</text>')
+    svg.add(f'  <text x="{W - 40}" y="19" text-anchor="end" class="mono" font-size="11" letter-spacing="1.4" '
+            f'fill="{p["letterbox_accent"]}">{x(h["credits_right"])}</text>')
 
     # Header bar (brand · nav · theme pill)
-    svg.add(f'  <rect x="40" y="18" width="38" height="38" rx="5" fill="{p["seal"]}"/>')
-    svg.add(f'  <text x="59" y="45" text-anchor="middle" class="min" font-weight="700" font-size="21" '
+    svg.add(f'  <rect x="40" y="45" width="38" height="38" rx="5" fill="{p["seal"]}"/>')
+    svg.add(f'  <text x="59" y="72" text-anchor="middle" class="min" font-weight="700" font-size="21" '
             f'fill="{p["seal_ink"]}">{svg.m("夜")}</text>')
-    svg.add(f'  <text x="90" y="38" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{x(prof["handle"])}</text>')
-    svg.add(f'  <text x="90" y="56" class="sans" font-size="12" letter-spacing="2" fill="{p["text2"]}">ヨルシグ</text>')
+    svg.add(f'  <text x="90" y="65" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{x(prof["handle"])}</text>')
+    svg.add(f'  <text x="90" y="83" class="sans" font-size="12" letter-spacing="2" fill="{p["text2"]}">ヨルシグ</text>')
     nav = ["Overview", "Projects", "Stack", "Focus", "Connect"]
     nx = 470
     for i, item in enumerate(nav):
         color = p["accent1"] if i == 1 else p["text"]
-        svg.add(f'  <text x="{nx}" y="44" class="sans" font-size="15" font-weight="500" fill="{color}">{item}</text>')
+        svg.add(f'  <text x="{nx}" y="71" class="sans" font-size="15" font-weight="500" fill="{color}">{item}</text>')
         if i == 1:
-            svg.add(f'  <rect x="{nx}" y="54" width="{text_width(item, 15):.0f}" height="2" fill="{p["accent1"]}"/>')
+            svg.add(f'  <rect x="{nx}" y="81" width="{text_width(item, 15):.0f}" height="2" fill="{p["accent1"]}"/>')
         nx += text_width(item, 15) + 30
     pill_w = text_width(p["name"], 14, bold=True) + 46
     px0 = W - 40 - pill_w
-    svg.add(f'  <rect x="{px0:.0f}" y="17" width="{pill_w:.0f}" height="40" rx="5" fill="{p["surface"]}" '
+    svg.add(f'  <rect x="{px0:.0f}" y="44" width="{pill_w:.0f}" height="40" rx="5" fill="{p["surface"]}" '
             f'stroke="{p["strong"]}" stroke-width="1"/>')
-    svg.add(f'  <circle cx="{px0 + 20:.0f}" cy="37" r="6" fill="{p["accent1"]}" stroke="{p["surface"]}" stroke-width="2"/>')
-    svg.add(f'  <text x="{px0 + 34:.0f}" y="42" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">{p["name"]}</text>')
-    svg.add(f'  <rect x="0" y="72" width="{W}" height="1" fill="{p["hairline"]}"/>')
+    svg.add(f'  <circle cx="{px0 + 20:.0f}" cy="64" r="6" fill="{p["accent1"]}" stroke="{p["surface"]}" stroke-width="2"/>')
+    svg.add(f'  <text x="{px0 + 34:.0f}" y="69" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">{p["name"]}</text>')
+    svg.add(f'  <rect x="0" y="98" width="{W}" height="1" fill="{p["hairline"]}"/>')
 
     # Eyebrow
     bw = text_width(h["badge"], 13, bold=True) + len(h["badge"]) + 24
-    svg.add(f'  <rect x="64" y="110" width="{bw:.0f}" height="28" rx="4" fill="{p["seal"]}"/>')
-    svg.add(f'  <text x="75" y="129" class="sans" font-size="13" font-weight="700" letter-spacing="1" '
+    svg.add(f'  <rect x="64" y="132" width="{bw:.0f}" height="28" rx="4" fill="{p["seal"]}"/>')
+    svg.add(f'  <text x="75" y="151" class="sans" font-size="13" font-weight="700" letter-spacing="1" '
             f'fill="{p["seal_ink"]}">{x(h["badge"])}</text>')
     tx = 64 + bw + 10
     tw = text_width(h["tag"], 12, "mono") + len(h["tag"]) + 22
-    svg.add(f'  <rect x="{tx:.0f}" y="110" width="{tw:.0f}" height="28" rx="4" fill="{p["canvas"]}" '
+    svg.add(f'  <rect x="{tx:.0f}" y="132" width="{tw:.0f}" height="28" rx="4" fill="{p["canvas"]}" '
             f'stroke="{p["hairline"]}" stroke-width="1"/>')
-    svg.add(f'  <text x="{tx + 10:.0f}" y="128" class="mono" font-size="12" letter-spacing="1" '
+    svg.add(f'  <text x="{tx + 10:.0f}" y="150" class="mono" font-size="12" letter-spacing="1" '
             f'fill="{p["accent2"]}">{x(h["tag"])}</text>')
-    svg.add(f'  <text x="{tx + tw + 12:.0f}" y="129" class="sans" font-size="14" font-weight="600" '
+    svg.add(f'  <text x="{tx + tw + 12:.0f}" y="151" class="sans" font-size="14" font-weight="600" '
             f'fill="{p["text2"]}">{x(h["availability"])}</text>')
 
     # Handle (+ subtle glitch in Yoru)
-    svg.add(f'  <text x="62" y="228" class="min" font-weight="700" font-size="92" fill="{p["text"]}">{svg.m(prof["handle"])}</text>')
+    svg.add(f'  <text x="62" y="250" class="min" font-weight="700" font-size="92" fill="{p["text"]}">{svg.m(prof["handle"])}</text>')
     if p["glitch"]:
         for cls, col in (("glitch-a", "#FF2E97"), ("glitch-b", "#00E5FF")):
-            svg.add(f'  <text x="62" y="228" class="min {cls}" font-weight="700" font-size="92" fill="{col}" '
+            svg.add(f'  <text x="62" y="250" class="min {cls}" font-weight="700" font-size="92" fill="{col}" '
                     f'aria-hidden="true">{svg.m(prof["handle"])}</text>')
         svg.css_static.append("    .glitch-a, .glitch-b { opacity: 0; }\n")
         svg.motion_classes.update({".glitch-a", ".glitch-b"})
@@ -360,7 +437,7 @@ def hero(p: dict, prof: dict) -> Svg:
 
     # Typing role line: three phrases in a 12 s loop (first phrase stays static under reduced motion)
     for i, phrase in enumerate(h["phrases"]):
-        svg.add(f'  <text x="64" y="284" class="sans type t{i}" font-size="31" font-weight="600" '
+        svg.add(f'  <text x="64" y="304" class="sans type t{i}" font-size="29" font-weight="600" '
                 f'fill="{p["accent1"]}">{x(phrase)}<tspan class="caret">▍</tspan></text>')
     svg.css_static.append("    .t1, .t2, .caret { opacity: 0; }\n")
     svg.motion_classes.update({".type", ".caret"})
@@ -381,32 +458,46 @@ def hero(p: dict, prof: dict) -> Svg:
     )
 
     for i, line in enumerate(h["pitch"]):
-        svg.add(f'  <text x="64" y="{334 + i * 30}" class="sans" font-size="19" fill="{p["text2"]}">{x(line)}</text>')
+        svg.add(f'  <text x="64" y="{354 + i * 30}" class="sans" font-size="19" fill="{p["text2"]}">{x(line)}</text>')
 
     # Identity / Focus box
-    card(svg, 64, 400, 600, 92, fill=p["surface"], rx=10)
+    card(svg, 64, 422, 650, 94, fill=p["surface"], rx=10)
     for col, (label, value) in enumerate((("IDENTITY", h["identity"]), ("FOCUS", h["focus"]))):
-        cx = 92 + col * 300
-        svg.add(f'  <text x="{cx}" y="434" class="mono" font-size="12" letter-spacing="1.4" fill="{p["text2"]}">{label}</text>')
-        svg.add(f'  <text x="{cx}" y="466" class="sans" font-size="19" font-weight="700" fill="{p["text"]}">{x(value)}</text>')
-    svg.add(f'  <text x="64" y="540" class="mono" font-size="14" fill="{p["text2"]}">'
+        cx = 92 + col * 282
+        svg.add(f'  <text x="{cx}" y="456" class="mono" font-size="12" letter-spacing="1.4" fill="{p["text2"]}">{label}</text>')
+        svg.add(f'  <text x="{cx}" y="488" class="sans" font-size="18.5" font-weight="700" fill="{p["text"]}">{x(value)}</text>')
+    svg.add(f'  <text x="64" y="564" class="mono" font-size="14" fill="{p["text2"]}">'
             f'{x(prof["site"].replace("https://", ""))}  ·  {x(prof["github"].replace("https://", ""))}</text>')
 
-    # Art frame with emblem
-    fx, fy, fw, fh = 756, 104, 380, 448
+    # Shinkai Cinema Poster Art Frame (Moonlight bloom + Fuji + Torii + Anamorphic flare + Bokeh + Petals)
+    fx, fy, fw, fh = 756, 124, 384, 468
     card(svg, fx, fy, fw, fh, fill=p["surface"], rx=16)
     svg.defs.append(f'<clipPath id="frame"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="16"/></clipPath>')
-    svg.add(f'  <text x="{fx + 30}" y="{fy + 30}" class="min vert" font-weight="400" font-size="14" letter-spacing="5" '
+    svg.add(f'  <g clip-path="url(#frame)" aria-hidden="true">'
+            f'<circle cx="{fx + fw / 2:.0f}" cy="{fy + 148}" r="160" fill="url(#moonbloom)"/></g>')
+    svg.add(f'  <text x="{fx + 28}" y="{fy + 28}" class="min vert" font-weight="400" font-size="13.5" letter-spacing="4" '
             f'fill="{p["text2"]}">{svg.m(h["marginalia"], 400)}</text>')
-    s, ex, ey = 0.9, fx + fw / 2 - 162, fy + 14
-    svg.add(f'  <g transform="translate({ex:.0f} {ey}) scale({s})">'
-            f'<circle cx="180" cy="180" r="144" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8"/>'
-            f'<circle cx="180" cy="180" r="118" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.34" stroke-width="1"/>'
-            f'<path d="M210 92a76 76 0 1 0 58 124 64 64 0 0 1-58-124Z" fill="{p["text"]}" fill-opacity="0.14" stroke="{p["accent2"]}" stroke-width="2"/>'
-            f'<path d="M36 254 Q 108 222, 180 254 T 324 254" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.65" stroke-width="1.8"/>'
-            f'<path d="M24 274 Q 102 242, 180 274 T 336 274" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.4"/>'
-            f'<circle cx="248" cy="108" r="2.6" fill="{p["accent2"]}"/><circle cx="110" cy="144" r="2" fill="{p["accent1"]}"/>'
-            f'<circle cx="272" cy="224" r="2.2" fill="{p["accent2"]}"/></g>')
+    s, ex, ey = 0.92, fx + fw / 2 - 165, fy + 18
+    svg.add(
+        f'  <g transform="translate({ex:.0f} {ey}) scale({s})" aria-hidden="true">'
+        f'<circle cx="180" cy="154" r="136" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8"/>'
+        f'<circle cx="180" cy="154" r="108" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.34" stroke-width="1"/>'
+        f'<path d="M206 70a70 70 0 1 0 54 114 58 58 0 0 1-54-114Z" fill="{p["text"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-width="2"/>'
+        f'<path class="flare-beam" d="M12 138 H348 V142 H12 Z" fill="url(#flare)"/>'
+        f'<path d="M22 246 L112 184 L154 196 L180 176 L206 196 L248 184 L338 246 Z" fill="{p["accent2"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-opacity="0.42" stroke-width="1.2"/>'
+        f'<g fill="{p["seal"]}" fill-opacity="0.92">'
+        f'<path d="M126 198 Q180 190 234 198 L230 205 Q180 199 130 205 Z"/>'
+        f'<path d="M139 213 H221 V218 H139 Z M150 203 H156.5 V248 H150 Z M203.5 203 H210 V248 H203.5 Z M177 202 H183 V214 H177 Z"/></g>'
+        f'<path d="M28 254 Q 104 226, 180 254 T 332 254" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.65" stroke-width="1.8"/>'
+        f'<path d="M18 274 Q 98 246, 180 274 T 342 274" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.4"/>'
+        f'<line x1="146" y1="288" x2="214" y2="288" stroke="{p["accent1"]}" stroke-opacity="0.52" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<line x1="160" y1="298" x2="200" y2="298" stroke="{p["accent1"]}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<line x1="170" y1="307" x2="190" y2="307" stroke="{p["accent1"]}" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<g class="bokeh" fill="{p["accent1"]}" fill-opacity="0.18" stroke="{p["accent2"]}" stroke-opacity="0.26" stroke-width="0.8">'
+        f'<circle cx="88" cy="112" r="11"/><circle cx="276" cy="128" r="14"/><circle cx="114" cy="222" r="8"/><circle cx="256" cy="216" r="10"/></g>'
+        f'<circle cx="248" cy="88" r="2.6" fill="{p["accent2"]}"/><circle cx="104" cy="134" r="2" fill="{p["accent1"]}"/>'
+        f'<circle cx="282" cy="194" r="2.2" fill="{p["accent2"]}"/><circle cx="138" cy="76" r="1.8" fill="{p["accent2"]}"/></g>'
+    )
     petals(svg, [(fx + 90, fy + 60), (fx + 250, fy + 40), (fx + 170, fy + 120), (fx + 300, fy + 150), (fx + 60, fy + 190)], "frame")
     seal_box(svg, fx + fw - 92, fy + fh - 150, 64, "夜", "YORU")
     svg.add(f'  <rect x="{fx + 24}" y="{fy + fh - 66}" width="{fw - 48}" height="1" fill="{p["hairline"]}"/>')
@@ -416,6 +507,28 @@ def hero(p: dict, prof: dict) -> Svg:
     svg.add(f'  <text x="{cx0:.0f}" y="{fy + fh - 32}" class="min" font-weight="700" font-size="14" fill="{p["accent1"]}">{svg.m(cap_jp)}</text>')
     svg.add(f'  <text x="{cx0 + text_width(cap_jp, 14, bold=True) + 10:.0f}" y="{fy + fh - 32}" class="sans" '
             f'font-size="14" fill="{p["text2"]}">{x(cap)}</text>')
+
+    # Slow cinematic anamorphic light sweep across hero canvas
+    svg.add(f'  <g clip-path="url(#sheetclip)" aria-hidden="true">'
+            f'<path class="cinema-sweep" d="M-260 98 L-60 98 L-180 620 L-380 620 Z" fill="url(#sweepgrad)"/></g>')
+    svg.motion_classes.update({".flare-beam", ".bokeh", ".cinema-sweep"})
+    svg.css_motion.append(
+        "      .flare-beam { transform-box: fill-box; transform-origin: center; animation: flare 8s ease-in-out infinite; }\n"
+        "      .bokeh { animation: bokeh 10s ease-in-out infinite; }\n"
+        "      .cinema-sweep { animation: sweep 11s ease-in-out infinite; }\n"
+        "      @keyframes flare { 0%, 100% { opacity: 0.48; transform: scaleX(0.86); } 50% { opacity: 0.96; transform: scaleX(1.06); } }\n"
+        "      @keyframes bokeh { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }\n"
+        "      @keyframes sweep { 0%, 60% { transform: translateX(0px); opacity: 0; } 70% { opacity: 1; }"
+        " 94% { opacity: 1; } 100% { transform: translateX(1650px); opacity: 0; } }"
+    )
+
+    # Bottom 2.39:1 cinema letterbox bar
+    svg.add(f'  <g clip-path="url(#sheetclip)">'
+            f'<rect x="0" y="620" width="{W}" height="30" fill="{p["letterbox"]}"/></g>')
+    svg.add(f'  <text x="40" y="639" class="mono" font-size="10.5" letter-spacing="1.6" '
+            f'fill="{p["letterbox_ink"]}">{x(h["bottom_left"])}</text>')
+    svg.add(f'  <text x="{W - 40}" y="639" text-anchor="end" class="mono" font-size="10.5" letter-spacing="1.8" '
+            f'fill="{p["letterbox_accent"]}">{x(h["bottom_right"])}</text>')
     return svg
 
 
@@ -468,10 +581,27 @@ def flagship(p: dict, prof: dict) -> Svg:
         f"{f['name']} ({f['jp']}): {f['tagline']} {f['status']}. "
         + "; ".join(f"{a} — {b}" for a, b in f["features"]) + "." for f in items)
     svg = section_sheet(p, sec, 156 + ch + 44, sec["title"], desc)
+    svg.defs.append(
+        f'<linearGradient id="cardsheen" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0"/>'
+        f'<stop offset="50%" stop-color="{p["accent2"]}" stop-opacity="0.11"/>'
+        f'<stop offset="100%" stop-color="{p["accent2"]}" stop-opacity="0"/></linearGradient>'
+    )
+    svg.motion_classes.add(".flag-sheen")
+    svg.css_motion.append(
+        "      .flag-sheen { animation: fsheen 12s ease-in-out infinite; }\n"
+        "      .flag-sheen-2 { animation-delay: 2.2s; }\n"
+        "      @keyframes fsheen { 0%, 62% { transform: translateX(0px); opacity: 0; } 72% { opacity: 1; }"
+        " 94% { opacity: 1; } 100% { transform: translateX(820px); opacity: 0; } }"
+    )
     for i, f in enumerate(items):
         cx, cy = 48 + i * (cw + 16), 156
         card(svg, cx, cy, cw, ch, rx=14)
-        svg.add(f'  <g stroke="{p["accent2"]}" fill="{p["accent2"]}" fill-opacity="0" stroke-opacity="0.13" '
+        svg.defs.append(f'<clipPath id="fc{i}"><rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14"/></clipPath>')
+        svg.add(f'  <g clip-path="url(#fc{i})" aria-hidden="true">'
+                f'<path d="M{cx} {cy + 2} H{cx + cw}" stroke="{p["accent1"] if i == 0 else p["accent2"]}" stroke-opacity="0.65" stroke-width="2.5"/>'
+                f'<path class="flag-sheen{" flag-sheen-2" if i == 1 else ""}" d="M{cx - 180} {cy} L{cx - 60} {cy} L{cx - 140} {cy + ch} L{cx - 260} {cy + ch} Z" fill="url(#cardsheen)"/></g>')
+        svg.add(f'  <g stroke="{p["accent2"]}" fill="{p["accent2"]}" fill-opacity="0" stroke-opacity="0.15" '
                 f'transform="translate({cx + cw - 150} {cy + ch - 150})">{MOTIFS[f["motif"]]}</g>')
         seal_box(svg, cx + 28, cy + 28, 72, f["kanji"])
         svg.add(f'  <text x="{cx + 120}" y="{cy + 68}" class="min" font-weight="700" font-size="40" fill="{p["text"]}">{svg.m(f["name"])}</text>')
@@ -505,8 +635,8 @@ def workshop(p: dict, prof: dict) -> Svg:
     svg = section_sheet(p, sec, 192 + rows * (ch + 18) + 26, sec["title"],
                         "Research themes being built in the open: " + "; ".join(
                             f"{c['name']} ({c['status']}) — {' '.join(c['lines'])}" for c in items))
-    svg.add(f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">Quant research themes being built in the open. '
-            f'Repositories will appear here as each one is ready to share.</text>')
+    svg.add(f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">PhD &amp; quant ML research tracks — '
+            f'from adversarial market generation to computational cognitive modeling.</text>')
     for i, c in enumerate(items):
         cx, cy = 48 + (i % 2) * (cw + 16), 192 + (i // 2) * (ch + 18)
         card(svg, cx, cy, cw, ch)

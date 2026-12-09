@@ -3,19 +3,19 @@
   "items": [
     {
       "label": "Studying",
-      "value": "PhD in Machine Learning"
+      "value": "PhD in Machine Learning — GANs & cognitive modeling"
+    },
+    {
+      "label": "Research",
+      "value": "Synthetic market regimes (GANs) & agent memory architectures"
     },
     {
       "label": "Building",
       "value": "Yoru (AI-native terminal) and Shikigami (local AI assistant)"
     },
     {
-      "label": "Researching",
-      "value": "Feature discovery and leakage-free validation on market data"
-    },
-    {
       "label": "Mood",
-      "value": "夜 — late-night research sessions"
+      "value": "夜 — midnight cinema sessions"
     }
   ]
 }

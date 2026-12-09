@@ -5,90 +5,93 @@
   "github": "https://github.com/YoruSig",
   "hero": {
     "badge": "夜 · YORU",
-    "tag": "ヨル // PORTFOLIO",
+    "tag": "ヨル // CINEMA ARCHIVE",
     "availability": "Open to research collaborations",
     "phrases": [
-      "PhD student in Machine Learning",
+      "PhD student in ML · GANs & Cognition",
       "Quant ML Researcher",
       "Building Yoru & Shikigami"
     ],
     "pitch": [
-      "Turning noisy markets into testable hypotheses — and building",
-      "an AI-native terminal and a Jarvis that never leaves my machine."
+      "Modeling markets with GANs, modeling minds with cognitive",
+      "architectures — and building Yoru & Shikigami fully local."
     ],
     "identity": "Yoru · PhD student, ML",
-    "focus": "Quant ML × local AI systems",
-    "marginalia": "夜シグ・制作記録",
+    "focus": "GANs · Cognition · Local AI",
+    "marginalia": "夜シグ・研究記録・第一幕",
     "caption_jp": "和紙と夜",
-    "caption": "Washi by Day · Yoru by Night"
+    "caption": "Neo-Tokyo Cinema · 第一幕",
+    "credits_left": "DIRECTED & RESEARCHED BY YORU  //  第一幕",
+    "credits_right": "35.6762° N · 139.6503° E · TOKYO NIGHT",
+    "bottom_left": "ANAMORPHIC 2.39:1  ·  GANs × COGNITION × LOCAL AI",
+    "bottom_right": "YORU PICTURES  //  夜"
   },
   "sections": {
     "overview": {
       "kanji": "序",
-      "kicker": "01 · Overview",
+      "kicker": "ACT I · 第一幕 · Overview",
       "title": "Overview & Craft Ethos",
       "vertical": "静寂と構築"
     },
     "flagship": {
       "kanji": "旗",
-      "kicker": "02 · Flagship",
+      "kicker": "ACT II · 第二幕 · Flagship",
       "title": "What I'm Building",
       "vertical": "夢と製作"
     },
     "workshop": {
       "kanji": "創",
-      "kicker": "03 · Research Workshop",
-      "title": "Quant Research in Progress",
+      "kicker": "ACT III · 第三幕 · Research Workshop",
+      "title": "GANs, Cognition & Quant Lab",
       "vertical": "創意と実践"
     },
     "stack": {
       "kanji": "技",
-      "kicker": "04 · Capabilities",
+      "kicker": "ACT IV · 第四幕 · Capabilities",
       "title": "Technical Stack",
       "vertical": "技術基盤"
     },
     "now": {
       "kanji": "今",
-      "kicker": "05 · Now",
+      "kicker": "ACT V · 第五幕 · Now",
       "title": "What I'm Doing Now",
       "vertical": "今この時"
     },
     "activity": {
       "kanji": "統",
-      "kicker": "06 · Activity",
+      "kicker": "ACT VI · 第六幕 · Activity",
       "title": "Signals from GitHub",
       "vertical": "記録と統計"
     },
     "haiku": {
       "kanji": "句",
-      "kicker": "07 · Haiku of the Day",
+      "kicker": "ACT VII · 第七幕 · Haiku of the Day",
       "title": "A Pause for Ma",
       "vertical": "一日一句"
     },
     "focus": {
       "kanji": "歴",
-      "kicker": "08 · Focus Areas",
+      "kicker": "ACT VIII · 第八幕 · Focus Areas",
       "title": "What I Work On",
       "vertical": "歩みと記録"
     },
     "connect": {
       "kanji": "縁",
-      "kicker": "09 · Connect",
+      "kicker": "ACT IX · 第九幕 · Connect",
       "title": "Open a Conversation",
       "vertical": "ご縁と連絡"
     }
   },
   "about": [
     "Yoru is a PhD student in Machine Learning and a",
-    "quant ML researcher working where financial time",
-    "series, statistical learning and autonomous",
-    "agents meet.",
+    "quant ML researcher exploring two frontiers: GANs",
+    "for synthetic market-regime generation, and",
+    "cognitive models for bounded-rational reasoning.",
     "",
-    "The research is rigorous by default: falsifiable",
-    "ideas, leakage-free validation, honest out-of-",
-    "sample tests. The engineering is opinionated: fast",
-    "Rust, exploratory Python, and everything private",
-    "and local where it can be."
+    "The research is falsifiable by default — leakage-",
+    "free splits, adversarial regime stress-tests, and",
+    "honest out-of-sample checks. The engineering turns",
+    "those ideas into fast, private, local-first tools."
   ],
   "principles": [
     {
@@ -100,24 +103,54 @@
     {
       "title": "Shokunin · Rigorous Validation",
       "lines": [
-        "No leakage, honest out-of-sample tests."
+        "No leakage, adversarial regime tests, honest checks."
       ]
     },
     {
-      "title": "Kaizen · Agentic Tooling",
+      "title": "Kaizen · Cognitive Tooling",
       "lines": [
-        "Rust, Python and agents that compound research."
+        "Rust, Python and local cognitive agents that compound."
       ]
     }
   ],
   "workshop": [
     {
       "index": "01",
+      "category": "GENERATIVE",
+      "name": "Synthetic Markets (GANs)",
+      "lines": [
+        "Conditional & time-series GANs simulating unseen",
+        "market regimes to stress-test strategies."
+      ],
+      "status": "Research track",
+      "tags": [
+        "TimeGAN",
+        "WGAN-GP",
+        "Regime Sim"
+      ]
+    },
+    {
+      "index": "02",
+      "category": "COGNITION",
+      "name": "Cognitive Agent Models",
+      "lines": [
+        "Computational models of memory, attention and",
+        "bounded rationality — the core behind Shikigami."
+      ],
+      "status": "Research track",
+      "tags": [
+        "Cognitive ML",
+        "World Models",
+        "Memory"
+      ]
+    },
+    {
+      "index": "03",
       "category": "RESEARCH",
       "name": "Signal Lab",
       "lines": [
         "Alpha research and feature discovery on",
-        "financial time series."
+        "financial time series — ticks to testable signals."
       ],
       "status": "In progress",
       "tags": [
@@ -127,12 +160,12 @@
       ]
     },
     {
-      "index": "02",
+      "index": "04",
       "category": "SYSTEMS",
       "name": "Backtest Engine",
       "lines": [
-        "Fast, Rust-backed simulation with",
-        "leakage-aware splits."
+        "Fast, Rust-backed simulation with leakage-aware",
+        "splits and adversarial regime stress-testing."
       ],
       "status": "In progress",
       "tags": [
@@ -159,6 +192,10 @@
       "tags": [
         "PyTorch",
         "JAX",
+        "GANs / TimeGAN",
+        "Diffusion / GenAI",
+        "Cognitive Models",
+        "World Models",
         "scikit-learn",
         "XGBoost",
         "LightGBM",
@@ -218,32 +255,32 @@
   ],
   "focus": [
     {
-      "title": "Signals",
+      "title": "Generative",
       "lines": [
-        "Finding structure in noisy",
-        "market data — and proving",
-        "it is real."
+        "Training GANs on financial",
+        "time series to simulate",
+        "unseen market regimes."
       ]
     },
     {
-      "title": "Models",
+      "title": "Cognition",
       "lines": [
-        "Machine learning research",
-        "for time series, judged by",
-        "honest out-of-sample results."
+        "Computational models of",
+        "memory, attention and",
+        "bounded agent reasoning."
       ]
     },
     {
       "title": "Systems",
       "lines": [
         "Local-first AI tools:",
-        "terminals and assistants that",
-        "respect your machine."
+        "Yoru and Shikigami built",
+        "for your own hardware."
       ]
     }
   ],
   "connect": {
-    "lead": "Interested in quant ML, Rust, or research agents?",
+    "lead": "Interested in GANs, cognitive models, quant ML, or local AI?",
     "lead2": "Let's talk on GitHub.",
     "sub": "Open to thoughtful collaborations, research conversations, and new ideas."
   },
@@ -375,14 +412,15 @@
           "tools and automations over MCP"
         ],
         [
-          "Remembers you, privately",
-          "local vector memory, zero cloud"
+          "Cognitive memory",
+          "episodic + semantic memory graphs, local vector store"
         ]
       ],
       "tags": [
         "Local LLMs",
         "Voice",
-        "MCP"
+        "MCP",
+        "Memory"
       ]
     }
   ]

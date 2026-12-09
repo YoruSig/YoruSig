@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" width="112" height="124" role="img" aria-labelledby="t408263 d408263">
-  <title id="t408263">Washi theme</title>
-  <desc id="d408263">Open the website in the Washi theme.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" width="112" height="124" role="img" aria-labelledby="t818664 d818664">
+  <title id="t818664">Washi theme</title>
+  <desc id="d818664">Open the website in the Washi theme.</desc>
   <style>
-@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AA8AAAAAA/QAAAHhAAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqCPIIqATYCJAMGCwYABCAFBgcgFyQYBhvVAiAGnr6872919VNnxp9E8gmtAG2lFayzF2K20014QrsLLaG3LhvxQHQ2wSBOdJcmkt5QcVIrtPE8BHDkIR/SpFkbnzgWIAwBgBKrvjVniYBZYboBrduC0odKUgYgDgCMi5r5TTpTwF/lr9Jx4TKwy6QAIADy0bwFCqCAARTIgiKtWcjI1iLgrwpDdWQyAjBkEeEAMABYzrixwCqAYnKgjUrang/8bI8fd3VHq1S6GHjiG9oHa92KYkd9vPIbtmzwVp47x1rnePiQeQfdilLbH5XjYbD2iluxXvY87tp/3aas4XR+l8ArLeSbVsRw6cEpMj+/uIj1Ih+yN5k0oseZ6m06PMo6ofy4s/OrtpTaBzuk9IiUCfKe79N8+qhl6SlTSzVOPZt3SrWHK2z08cpY/WwbWnfI3rpNsRwXsmZr2Khwx4l3ZGZkzMzuRVL+xCvZAbReu8iJ5l9TeJWuFRlD97pzktrNrb5hTZO3y2y0+rPY7XWbRH/TKFeebFlMpbz7h7fZ3wYABNA8JX6VGXqob2qdb/FU/QLwovewDQCf68+5QMnwgJ7UNggxDAACdtn/N6BfKEkFPYmAC4p+YTYlEcAwFsUkitINj1GJmpKGfP2fpF/0C0XIr1cBeQn5LAIA) format("woff2");}
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAI0AA8AAAAAA/QAAAHhAAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqCPIIqATYCJAMGCwYABCAFBgcgFyQYBhvVAiAGnj67/2519VPPl5bwzEqRgAhQKkWwTi6M2U434QntLrSE3rpsxAPR2QSDONFdmkh6Q8VJrdDG8xDAUZDCSMvWHX3iWIAwBABKrPrWnCUCZoXpDXRoC8pAqktFgDgAMC5q7bfsQVF/lb9Kx4XLwC6TooAAyEfzFiiKAgZQIAtFWrOQka1FwF8VhurIZARgyCLCAWAAsJxxY4FVAMXkQJuXs/0e+DmPH/dyR2tWvxh44hu6BGvditJHfbwqG7Zs8FaeO8da53j4kHkH3Yry2x9V5mGw9opbsV72PO41ZN2m7HA6v2fgVRDyTStpuPTgFJlfRFzEepEPuS0njeh7pk7Hro+yJ1QZd3Z+rXbS4GDXlL6RikGh8wPbTB+1LD1lavkWqWcLTan9cIWNPl4Za5KzoUPX3A4dS+ddyM5p1rxEt4l3ZGZkzMw+JVP+xKvboXRYu8iJFllTYpWuHxlDn0ZzkjrPrbNhTcu3y2y0zrPY7XWbRH/TPH/BnCxTvdD+4R33dwQAAbRg2V8V+/8blNrwWzxVvwC8GDBsA8DnJouyKRce0JPaESGGAUDALvv/BvQL5aiqJxFwQdEvzKYcAhjGophEUbrhMapTU9KQr/+T9It+oSRF9CogLyGfJQEA) format("woff2");}
 
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
