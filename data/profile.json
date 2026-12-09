@@ -1,0 +1,76 @@
+{
+  "handle": "YoruSig",
+  "name": "Yoru",
+  "site": "https://yorusig.github.io",
+  "github": "https://github.com/YoruSig",
+  "hero": {
+    "badge": "夜 · YORU",
+    "tag": "ヨル // PORTFOLIO",
+    "availability": "Open to research collaborations",
+    "phrases": ["Quant ML Researcher", "Rust × Python builder", "Research-agent tinkerer"],
+    "pitch": ["Turning noisy markets into testable hypotheses —", "Rust for speed, Python for research, agents for leverage."],
+    "identity": "Yoru",
+    "focus": "Quant ML × AI agents",
+    "marginalia": "夜シグ・制作記録",
+    "caption_jp": "和紙と夜",
+    "caption": "Washi by Day · Yoru by Night"
+  },
+  "sections": {
+    "overview": { "kanji": "序", "kicker": "01 · Overview", "title": "Overview & Craft Ethos", "vertical": "静寂と構築" },
+    "workshop": { "kanji": "創", "kicker": "02 · In the Workshop", "title": "Currently Building", "vertical": "創意と実践" },
+    "stack": { "kanji": "技", "kicker": "03 · Capabilities", "title": "Technical Stack", "vertical": "技術基盤" },
+    "now": { "kanji": "今", "kicker": "04 · Now", "title": "What I'm Doing Now", "vertical": "今この時" },
+    "activity": { "kanji": "統", "kicker": "05 · Activity", "title": "Signals from GitHub", "vertical": "記録と統計" },
+    "haiku": { "kanji": "句", "kicker": "06 · Haiku of the Day", "title": "A Pause for Ma", "vertical": "一日一句" },
+    "focus": { "kanji": "歴", "kicker": "07 · Focus Areas", "title": "What I Work On", "vertical": "歩みと記録" },
+    "connect": { "kanji": "縁", "kicker": "08 · Connect", "title": "Open a Conversation", "vertical": "ご縁と連絡" }
+  },
+  "about": [
+    "Yoru is a quant ML researcher working at the",
+    "intersection of financial time series, machine",
+    "learning, and autonomous LLM agents.",
+    "",
+    "The work starts from simple, falsifiable ideas,",
+    "is validated without leakage or wishful thinking,",
+    "and is accelerated by tooling — fast Rust where",
+    "speed matters, Python where exploration matters."
+  ],
+  "principles": [
+    { "title": "Ma (間) · Signal over Noise", "lines": ["Testable hypotheses before complex models."] },
+    { "title": "Shokunin · Rigorous Validation", "lines": ["No leakage, honest out-of-sample tests."] },
+    { "title": "Kaizen · Agentic Tooling", "lines": ["Rust, Python and agents that compound research."] }
+  ],
+  "workshop": [
+    { "index": "01", "category": "RESEARCH", "name": "Signal Lab", "lines": ["Alpha research and feature discovery on", "financial time series."], "status": "In progress", "tags": ["Python", "Time-series ML", "Features"] },
+    { "index": "02", "category": "SYSTEMS", "name": "Backtest Engine", "lines": ["Fast, Rust-backed simulation with", "leakage-aware splits."], "status": "In progress", "tags": ["Rust", "Backtesting", "Validation"] },
+    { "index": "03", "category": "AGENTS", "name": "Research Agents", "lines": ["LLM agents that plan, run and log", "experiments."], "status": "In progress", "tags": ["LLM agents", "Tool use", "Automation"] },
+    { "index": "04", "category": "WRITING", "name": "Research Notes", "lines": ["Write-ups on experiments, dead ends", "and lessons learned."], "status": "Coming soon", "tags": ["Notes", "Experiments", "Lessons"] }
+  ],
+  "stack": [
+    { "title": "Languages", "tags": ["Rust", "Python"] },
+    { "title": "ML & Quant", "tags": ["Time-series ML", "Backtesting", "Features"] },
+    { "title": "AI Agents", "tags": ["LLM agents", "Tool use", "Automation"] }
+  ],
+  "focus": [
+    { "title": "Signals", "lines": ["Finding structure in noisy", "market data — and proving", "it is real."] },
+    { "title": "Models", "lines": ["Machine learning for time", "series, judged by honest", "out-of-sample results."] },
+    { "title": "Agents", "lines": ["LLM-driven tooling that", "turns research ideas into", "reproducible experiments."] }
+  ],
+  "connect": {
+    "lead": "Interested in quant ML, Rust, or research agents?",
+    "lead2": "Let's talk on GitHub.",
+    "sub": "Open to thoughtful collaborations, research conversations, and new ideas."
+  },
+  "footer": "Made under the night sky · 夜",
+  "themes": [
+    { "id": "yoru", "kanji": "夜", "name": "Yoru", "bg": "#0B0E1A", "ink": "#F48FB1", "accent": "#38BDF8" },
+    { "id": "washi", "kanji": "和", "name": "Washi", "bg": "#FAF7F2", "ink": "#B83B2A", "accent": "#243B55" },
+    { "id": "sakura", "kanji": "桜", "name": "Sakura", "bg": "#FFF6F7", "ink": "#A8325B", "accent": "#D65C87" },
+    { "id": "matcha", "kanji": "茶", "name": "Matcha", "bg": "#F6F3E7", "ink": "#3A6127", "accent": "#8AAE5C" },
+    { "id": "aizome", "kanji": "藍", "name": "Ai-zome", "bg": "#0E1A33", "ink": "#E6EDF8", "accent": "#9DBCFF" },
+    { "id": "kurenai", "kanji": "紅", "name": "Kurenai", "bg": "#120D0C", "ink": "#F4705F", "accent": "#D9B54A" },
+    { "id": "fuji", "kanji": "藤", "name": "Fuji", "bg": "#1B1428", "ink": "#CDA6F2", "accent": "#FFA477" },
+    { "id": "sumie", "kanji": "墨", "name": "Sumi-e", "bg": "#FBFBF9", "ink": "#111111", "accent": "#C1272D" },
+    { "id": "neon", "kanji": "電", "name": "Neon", "bg": "#07060D", "ink": "#FF4FA8", "accent": "#00E5FF" }
+  ]
+}

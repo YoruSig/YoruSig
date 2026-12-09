@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" width="112" height="124" role="img" aria-labelledby="t368127 d368127">
+  <title id="t368127">Kurenai theme</title>
+  <desc id="d368127">Open the website in the Kurenai theme.</desc>
+  <style>
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAJ8AA8AAAAABEwAAAInAAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqDFIJpATYCJAMGCwYABCAFBgcgFyQYBhsUA0CO1FAtPFvw/P979vvkppi0AyVjP5hpHyD8Slz/Qqv2f93x8cAXOvKFHrUIwvgLwNpKvMUBBdjStog4vaGETxELuR4CGCSQhNSu27g1bnSAQADYqCv1VjuBA7R5WhugUbehdKKkFAC4AQBk6rau3YqUiY6cQA0JzAF9jqQAAiAftbdACgrQAAVEoRAgCp0UQEdHYKIjsLJpfxGAtgRiAKABoBssgIMJQPenYnOqeV8fZMoeY17WpkdF1sUKhx8nP7zKlKiMB60Hr16/2jP/5klWGIbuKYa9d5qVvGh7HMaF2jykx6Ei6+FDphww5uWtS7ti8NBeccWYt0oe+yXqQWtzc/LmxzLVtGVq/dJrMnzz/eXO+x85iWceNLev+2x6VHRhuD/SOh0VWTSquO/uyvY1Q2L6ZbdIvulS07OqNKxTZuhk/8d1urPBC1c16/y9hlfr/tiPsf//0oK6NPVO69lEet6rFNZhaftf3m3K94SvbJBQp1l2/D3TqmU8Lqndk/GOQePN9ODnbqdP+vSbUmqLz7786fRKo2tebNDQpG4cnzAsInVwcD0lztTandJ7955ZIURNz8joNXbF+An1UmvYuQkPTcsOTuzfFAAEUAk5/3ZcSu0cWvmbO1R9AXjRsc9qgM/Vxi2mKLBbXVbtEFxoAAjoc/6/AfWFIlLVZYQ4oKgvTKQIATQWoEPkRCEGUBIrYcjX/171RRdikqyuAvJRr4MJAAAA) format("woff2");}
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .min { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+    .vert { writing-mode: vertical-rl; text-orientation: upright; }
+  </style>
+  
+  <rect x="22" y="8" width="68" height="68" rx="10" fill="#120D0C" stroke="#D9B54A" stroke-width="2.5"/>
+  <path d="M90 40 L90 66 Q90 76 80 76 L54 76 Z" fill="#D9B54A"/>
+  <text x="56" y="54" text-anchor="middle" class="min" font-weight="700" font-size="32" fill="#F4705F">紅</text>
+  <text x="56" y="106" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#EDF2FF">Kurenai</text>
+</svg>

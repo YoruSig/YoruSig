@@ -1,0 +1,866 @@
+#!/usr/bin/env python3
+"""Render the YoruSig profile README as SVG "components" that mirror https://yorusig.github.io.
+
+Every component is written twice: ``-light`` (Sakura palette, GitHub light mode) and
+``-dark`` (Yoru palette, GitHub dark mode). Headings use Shippori Mincho, embedded as a
+per-image subset ``data:`` font so it renders inside GitHub's ``<img>`` sandbox.
+
+Usage:
+  python3 scripts/build_profile.py --static                       # UI components -> assets/ui/
+  python3 scripts/build_profile.py --dynamic --out dist [--user X] # stats + haiku (GITHUB_TOKEN)
+
+Requires ``fonttools[woff]`` (for subsetting); everything else is the standard library.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import io
+import json
+import os
+import pathlib
+import urllib.request
+from xml.sax.saxutils import escape
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+FONTS = ROOT / "assets" / "fonts"
+UI_OUT = ROOT / "assets" / "ui"
+W = 1200
+
+PALETTES = {
+    "light": {  # 桜 Sakura
+        "name": "Sakura", "canvas": "#FFF6F7", "surface": "#FCEAEE", "surface2": "#FFFFFF",
+        "hairline": "#EBCBD3", "strong": "#B8909C", "text": "#33232F", "text2": "#5E4654",
+        "accent1": "#A8325B", "accent2": "#74428A", "ink": "#FFF6F7", "seal": "#A8325B",
+        "seal_ink": "#FFF6F7", "petal": "#D65C87", "glitch": False, "shadow": "#A8325B",
+    },
+    "dark": {  # 夜 Yoru
+        "name": "Yoru", "canvas": "#0B0E1A", "surface": "#13182B", "surface2": "#171D33",
+        "hairline": "#262F4D", "strong": "#4A5B8C", "text": "#EDF2FF", "text2": "#A9B4D0",
+        "accent1": "#F48FB1", "accent2": "#38BDF8", "ink": "#0B0E1A", "seal": "#B83B2A",
+        "seal_ink": "#FAF7F2", "petal": "#F48FB1", "glitch": True, "shadow": "#000000",
+    },
+}
+
+SANS = ('-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", '
+        '"Yu Gothic", "Noto Sans JP", system-ui, sans-serif')
+MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace'
+MINCHO_FALLBACK = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif'
+
+BRUSH = ("M2 12.5C24 6.2 70 3.6 118 4.4c30 .5 56 2.4 72 4.6 4 .6 7 1.6 8 2.8-9 .9-30 1.5-52 2.4"
+         "-34 1.4-72 2.6-104 4.2-15 .8-32 .4-40-5.9Z")
+PETAL = "c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z"
+
+
+def load(name: str) -> dict:
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def x(s: str) -> str:
+    return escape(str(s), {'"': "&quot;"})
+
+
+# --------------------------------------------------------------------------- text metrics
+def text_width(s: str, size: float, kind: str = "sans", bold: bool = False) -> float:
+    """Rough advance-width estimate, good enough for chips, buttons and centring."""
+    total = 0.0
+    for ch in s:
+        if ord(ch) >= 0x2E80:
+            total += 1.0
+        elif kind == "mono":
+            total += 0.6
+        elif ch in "il.,:;|!'·":
+            total += 0.28
+        elif ch in "fjtrI()[]":
+            total += 0.36
+        elif ch == " ":
+            total += 0.28
+        elif ch in "mwMW—":
+            total += 0.86
+        elif ch.isupper():
+            total += 0.68
+        elif ch.isdigit():
+            total += 0.58
+        else:
+            total += 0.54
+    return total * size * (1.06 if bold and kind != "mono" else 1.0)
+
+
+# --------------------------------------------------------------------------- fonts
+class Mincho:
+    """Collects the Mincho characters used by one SVG and emits subset @font-face rules."""
+
+    def __init__(self) -> None:
+        self.chars: dict[int, set[str]] = {400: set(), 700: set()}
+
+    def use(self, s: str, weight: int = 700) -> str:
+        self.chars[weight].update(s)
+        return s
+
+    def css(self) -> str:
+        from fontTools import subset
+        from fontTools.ttLib import TTFont
+
+        rules = []
+        for weight, chars in self.chars.items():
+            if not chars:
+                continue
+            font = TTFont(FONTS / f"shippori-mincho-{weight}.woff2")
+            options = subset.Options()
+            options.flavor = "woff2"
+            options.layout_features = ["kern", "liga", "palt", "vert", "vrt2", "vkrn"]
+            options.name_IDs = []
+            options.notdef_outline = True
+            sub = subset.Subsetter(options)
+            sub.populate(text="".join(sorted(chars)))
+            sub.subset(font)
+            font.flavor = "woff2"
+            buf = io.BytesIO()
+            font.save(buf)
+            data = base64.b64encode(buf.getvalue()).decode("ascii")
+            rules.append(
+                f'@font-face{{font-family:"Shippori Mincho";font-weight:{weight};'
+                f'src:url(data:font/woff2;base64,{data}) format("woff2");}}'
+            )
+        return "\n".join(rules)
+
+
+# --------------------------------------------------------------------------- svg document
+class Svg:
+    def __init__(self, width: int, height: int, title: str, desc: str, p: dict) -> None:
+        self.w, self.h, self.title, self.desc, self.p = width, height, title, desc, p
+        self.font = Mincho()
+        self.defs: list[str] = []
+        self.body: list[str] = []
+        self.css_static: list[str] = []
+        self.css_motion: list[str] = []
+        self.motion_classes: set[str] = set()
+
+    def add(self, s: str) -> None:
+        self.body.append(s)
+
+    def m(self, s: str, weight: int = 700) -> str:
+        """Mark text as Mincho (collect glyphs) and return it escaped."""
+        return x(self.font.use(s, weight))
+
+    def render(self) -> str:
+        p = self.p
+        base_css = f"""
+    .sans {{ font-family: {SANS}; }}
+    .mono {{ font-family: {MONO}; }}
+    .min {{ font-family: "Shippori Mincho", {MINCHO_FALLBACK}; }}
+    .vert {{ writing-mode: vertical-rl; text-orientation: upright; }}
+"""
+        motion = ""
+        if self.css_motion:
+            motion = (
+                "    @media (prefers-reduced-motion: no-preference) {\n"
+                + "\n".join(self.css_motion)
+                + "\n    }\n"
+                + "    @media (prefers-reduced-motion: reduce) {\n      "
+                + ", ".join(sorted(self.motion_classes))
+                + " { animation: none !important; }\n    }\n"
+            )
+        fonts = self.font.css()
+        defs = f"<defs>{''.join(self.defs)}</defs>" if self.defs else ""
+        uid = abs(hash((self.title, p["name"]))) % 10**6
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" '
+            f'height="{self.h}" role="img" aria-labelledby="t{uid} d{uid}">\n'
+            f'  <title id="t{uid}">{x(self.title)}</title>\n'
+            f'  <desc id="d{uid}">{x(self.desc)}</desc>\n'
+            f"  <style>\n{fonts}\n{base_css}{''.join(self.css_static)}{motion}  </style>\n"
+            f"  {defs}\n" + "\n".join(self.body) + "\n</svg>\n"
+        )
+
+
+# --------------------------------------------------------------------------- shared pieces
+def sheet(svg: Svg, grain: bool = True) -> None:
+    """The washi 'page' every section sits on."""
+    p = svg.p
+    svg.add(f'  <rect x="0" y="0" width="{svg.w}" height="{svg.h}" rx="18" fill="{p["canvas"]}" '
+            f'stroke="{p["hairline"]}" stroke-width="1.5"/>')
+    if grain:
+        svg.defs.append(
+            '<filter id="grain" x="0" y="0" width="100%" height="100%">'
+            '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>'
+            '<feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.9 0"/></filter>'
+        )
+        op = "0.05" if p is PALETTES["light"] else "0.035"
+        svg.add(f'  <g fill="none" opacity="{op}"><rect x="2" y="2" width="{svg.w - 4}" height="{svg.h - 4}" '
+                f'rx="16" fill="none" filter="url(#grain)"/></g>')
+
+
+def card(svg: Svg, cx: float, cy: float, w: float, h: float, fill: str | None = None, rx: int = 12) -> None:
+    p = svg.p
+    svg.add(f'  <rect x="{cx}" y="{cy + 4}" width="{w}" height="{h}" rx="{rx}" fill="{p["shadow"]}" '
+            f'fill-opacity="0.05"/>')
+    svg.add(f'  <rect x="{cx}" y="{cy}" width="{w}" height="{h}" rx="{rx}" fill="{fill or p["surface"]}" '
+            f'stroke="{p["hairline"]}" stroke-width="1.2"/>')
+
+
+def chip(svg: Svg, cx: float, cy: float, label: str, size: int = 14) -> float:
+    p = svg.p
+    w = text_width(label, size, "mono") + 22
+    svg.add(f'  <rect x="{cx:.1f}" y="{cy}" width="{w:.1f}" height="28" rx="5" fill="{p["canvas"]}" '
+            f'stroke="{p["hairline"]}" stroke-width="1"/>')
+    svg.add(f'  <text x="{cx + 11:.1f}" y="{cy + 19}" class="mono" font-size="{size}" '
+            f'fill="{p["text"]}">{x(label)}</text>')
+    return w
+
+
+def brush(svg: Svg, bx: float, by: float, width: float, color: str) -> None:
+    sx = width / 200
+    svg.add(f'  <path class="brush" transform="translate({bx:.1f} {by:.1f}) scale({sx:.3f} 0.7)" '
+            f'fill="{color}" fill-opacity="0.85" d="{BRUSH}"/>')
+    svg.motion_classes.add(".brush")
+    svg.css_motion.append(
+        "      .brush { animation: brush-draw 1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both; }\n"
+        "      @keyframes brush-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }"
+    )
+
+
+def seal_box(svg: Svg, sx: float, sy: float, size: float, kanji: str, sub: str | None = None) -> None:
+    p = svg.p
+    svg.add(f'  <rect x="{sx}" y="{sy}" width="{size}" height="{size}" rx="{size * 0.12:.1f}" fill="{p["seal"]}"/>')
+    svg.add(f'  <rect x="{sx + 3}" y="{sy + 3}" width="{size - 6}" height="{size - 6}" rx="{size * 0.08:.1f}" '
+            f'fill="none" stroke="{p["seal_ink"]}" stroke-opacity="0.6" stroke-width="1.2"/>')
+    ky = sy + size * (0.6 if sub else 0.68)
+    svg.add(f'  <text x="{sx + size / 2}" y="{ky:.1f}" text-anchor="middle" class="min" font-weight="700" '
+            f'font-size="{size * (0.46 if sub else 0.5):.1f}" fill="{p["seal_ink"]}">{svg.m(kanji)}</text>')
+    if sub:
+        svg.add(f'  <text x="{sx + size / 2}" y="{sy + size * 0.86:.1f}" text-anchor="middle" class="sans" '
+                f'font-size="{size * 0.15:.1f}" font-weight="800" letter-spacing="1" '
+                f'fill="{p["seal_ink"]}">{x(sub)}</text>')
+
+
+def section_header(svg: Svg, sec: dict) -> None:
+    """Kanji stamp · kicker · Mincho title · brush stroke · vertical text · hairline (like the site)."""
+    p = svg.p
+    svg.add(f'  <rect x="48" y="36" width="58" height="58" rx="7" fill="{p["canvas"]}" '
+            f'stroke="{p["accent1"]}" stroke-width="1.6"/>')
+    svg.add(f'  <text x="77" y="76" text-anchor="middle" class="min" font-weight="700" font-size="28" '
+            f'fill="{p["accent1"]}">{svg.m(sec["kanji"])}</text>')
+    svg.add(f'  <text x="128" y="54" class="mono" font-size="13" letter-spacing="1.6" '
+            f'fill="{p["text2"]}">{x(sec["kicker"].upper())}</text>')
+    svg.add(f'  <text x="126" y="94" class="min" font-weight="700" font-size="36" letter-spacing="0.6" '
+            f'fill="{p["text"]}">{svg.m(sec["title"])}</text>')
+    brush(svg, 124, 101, min(230, text_width(sec["title"], 36, bold=True) * 0.62), p["accent1"])
+    svg.add(f'  <text x="1146" y="34" class="min vert" font-weight="400" font-size="15" letter-spacing="5" '
+            f'fill="{p["text2"]}">{svg.m(sec["vertical"], 400)}</text>')
+    svg.add(f'  <rect x="48" y="128" width="1076" height="1" fill="{p["hairline"]}"/>')
+
+
+def petals(svg: Svg, points: list[tuple[float, float]], clip_id: str | None = None) -> None:
+    p = svg.p
+    clip = f' clip-path="url(#{clip_id})"' if clip_id else ""
+    parts = [f'  <g fill="{p["petal"]}" fill-opacity="0.75"{clip}>']
+    for i, (px, py) in enumerate(points):
+        parts.append(f'    <path class="petal p{i % 3}" d="M {px} {py} {PETAL}"/>')
+    parts.append("  </g>")
+    svg.add("\n".join(parts))
+    svg.motion_classes.update({".petal"})
+    svg.css_motion.append(
+        "      .p0 { animation: fall-a 11s linear infinite; }\n"
+        "      .p1 { animation: fall-b 14s linear -5s infinite; }\n"
+        "      .p2 { animation: fall-c 12s linear -8s infinite; }\n"
+        "      @keyframes fall-a { 0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; } 15% { opacity: .9; }"
+        " 85% { opacity: .8; } 100% { transform: translate(-50px, 220px) rotate(130deg); opacity: 0; } }\n"
+        "      @keyframes fall-b { 0% { transform: translate(0, -16px) rotate(20deg); opacity: 0; } 18% { opacity: .85; }"
+        " 82% { opacity: .75; } 100% { transform: translate(-64px, 240px) rotate(175deg); opacity: 0; } }\n"
+        "      @keyframes fall-c { 0% { transform: translate(0, -12px) rotate(-15deg); opacity: 0; } 20% { opacity: .8; }"
+        " 85% { opacity: .7; } 100% { transform: translate(-36px, 200px) rotate(110deg); opacity: 0; } }"
+    )
+
+
+def seigaiha_defs(svg: Svg, color: str) -> None:
+    svg.defs.append(
+        f'<pattern id="sg" width="64" height="32" patternUnits="userSpaceOnUse">'
+        f'<g fill="none" stroke="{color}" stroke-width="1.4">'
+        '<path d="M0 32a32 32 0 0 1 64 0M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M24 32a8 8 0 0 1 16 0"/>'
+        '<path d="M-32 16a32 32 0 0 1 64 0M-24 16a24 24 0 0 1 48 0M-16 16a16 16 0 0 1 32 0M-8 16a8 8 0 0 1 16 0" opacity="0.6"/>'
+        '<path d="M32 16a32 32 0 0 1 64 0M40 16a24 24 0 0 1 48 0M48 16a16 16 0 0 1 32 0M56 16a8 8 0 0 1 16 0" opacity="0.6"/>'
+        '</g></pattern>'
+        '<linearGradient id="sgfade" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>'
+        '</linearGradient><mask id="sgmask"><rect width="100%" height="100%" fill="url(#sgfade)"/></mask>'
+    )
+
+
+# --------------------------------------------------------------------------- components
+def hero(p: dict, prof: dict) -> Svg:
+    h = prof["hero"]
+    svg = Svg(W, 600, f"{prof['handle']} — {h['phrases'][0]}",
+              f"Hero of the {prof['handle']} portfolio in the {p['name']} theme: {h['badge']}, "
+              f"{h['availability']}. Headline cycles through: {', '.join(h['phrases'])}. "
+              f"{' '.join(h['pitch'])} A crescent moon over ukiyo-e waves with drifting petals and a hanko seal.", p)
+    sheet(svg)
+    seigaiha_defs(svg, p["accent2"])
+    svg.add(f'  <rect x="0" y="72" width="{W}" height="528" fill="url(#sg)" opacity="0.08" mask="url(#sgmask)"/>')
+
+    # Header bar (brand · nav · theme pill)
+    svg.add(f'  <rect x="40" y="18" width="38" height="38" rx="5" fill="{p["seal"]}"/>')
+    svg.add(f'  <text x="59" y="45" text-anchor="middle" class="min" font-weight="700" font-size="21" '
+            f'fill="{p["seal_ink"]}">{svg.m("夜")}</text>')
+    svg.add(f'  <text x="90" y="38" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{x(prof["handle"])}</text>')
+    svg.add(f'  <text x="90" y="56" class="sans" font-size="12" letter-spacing="2" fill="{p["text2"]}">ヨルシグ</text>')
+    nav = ["Overview", "Workshop", "Stack", "Focus", "Connect"]
+    nx = 470
+    for i, item in enumerate(nav):
+        color = p["accent1"] if i == 1 else p["text"]
+        svg.add(f'  <text x="{nx}" y="44" class="sans" font-size="15" font-weight="500" fill="{color}">{item}</text>')
+        if i == 1:
+            svg.add(f'  <rect x="{nx}" y="54" width="{text_width(item, 15):.0f}" height="2" fill="{p["accent1"]}"/>')
+        nx += text_width(item, 15) + 30
+    pill_w = text_width(p["name"], 14, bold=True) + 46
+    px0 = W - 40 - pill_w
+    svg.add(f'  <rect x="{px0:.0f}" y="17" width="{pill_w:.0f}" height="40" rx="5" fill="{p["surface"]}" '
+            f'stroke="{p["strong"]}" stroke-width="1"/>')
+    svg.add(f'  <circle cx="{px0 + 20:.0f}" cy="37" r="6" fill="{p["accent1"]}" stroke="{p["surface"]}" stroke-width="2"/>')
+    svg.add(f'  <text x="{px0 + 34:.0f}" y="42" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">{p["name"]}</text>')
+    svg.add(f'  <rect x="0" y="72" width="{W}" height="1" fill="{p["hairline"]}"/>')
+
+    # Eyebrow
+    bw = text_width(h["badge"], 13, bold=True) + len(h["badge"]) + 24
+    svg.add(f'  <rect x="64" y="110" width="{bw:.0f}" height="28" rx="4" fill="{p["seal"]}"/>')
+    svg.add(f'  <text x="75" y="129" class="sans" font-size="13" font-weight="700" letter-spacing="1" '
+            f'fill="{p["seal_ink"]}">{x(h["badge"])}</text>')
+    tx = 64 + bw + 10
+    tw = text_width(h["tag"], 12, "mono") + len(h["tag"]) + 22
+    svg.add(f'  <rect x="{tx:.0f}" y="110" width="{tw:.0f}" height="28" rx="4" fill="{p["canvas"]}" '
+            f'stroke="{p["hairline"]}" stroke-width="1"/>')
+    svg.add(f'  <text x="{tx + 10:.0f}" y="128" class="mono" font-size="12" letter-spacing="1" '
+            f'fill="{p["accent2"]}">{x(h["tag"])}</text>')
+    svg.add(f'  <text x="{tx + tw + 12:.0f}" y="129" class="sans" font-size="14" font-weight="600" '
+            f'fill="{p["text2"]}">{x(h["availability"])}</text>')
+
+    # Handle (+ subtle glitch in Yoru)
+    svg.add(f'  <text x="62" y="228" class="min" font-weight="700" font-size="92" fill="{p["text"]}">{svg.m(prof["handle"])}</text>')
+    if p["glitch"]:
+        for cls, col in (("glitch-a", "#FF2E97"), ("glitch-b", "#00E5FF")):
+            svg.add(f'  <text x="62" y="228" class="min {cls}" font-weight="700" font-size="92" fill="{col}" '
+                    f'aria-hidden="true">{svg.m(prof["handle"])}</text>')
+        svg.css_static.append("    .glitch-a, .glitch-b { opacity: 0; }\n")
+        svg.motion_classes.update({".glitch-a", ".glitch-b"})
+        svg.css_motion.append(
+            "      .glitch-a { animation: glitch-a 7s steps(1) 2.5s infinite; }\n"
+            "      .glitch-b { animation: glitch-b 7s steps(1) 2.65s infinite; }\n"
+            "      @keyframes glitch-a { 0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }"
+            " 87% { opacity: .9; transform: translate(-3px, 1px); clip-path: inset(12% 0 58% 0); }"
+            " 89% { opacity: .9; transform: translate(3px, -1px); clip-path: inset(62% 0 8% 0); }"
+            " 91% { opacity: .8; transform: translate(-2px, 0); clip-path: inset(34% 0 40% 0); } 93% { opacity: 0; } }\n"
+            "      @keyframes glitch-b { 0%, 87%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }"
+            " 88% { opacity: .85; transform: translate(3px, -1px); clip-path: inset(48% 0 22% 0); }"
+            " 90% { opacity: .85; transform: translate(-3px, 1px); clip-path: inset(5% 0 70% 0); }"
+            " 92% { opacity: .75; transform: translate(2px, 0); clip-path: inset(70% 0 4% 0); } 94% { opacity: 0; } }"
+        )
+
+    # Typing role line: three phrases in a 12 s loop (first phrase stays static under reduced motion)
+    for i, phrase in enumerate(h["phrases"]):
+        svg.add(f'  <text x="64" y="284" class="sans type t{i}" font-size="31" font-weight="600" '
+                f'fill="{p["accent1"]}">{x(phrase)}<tspan class="caret">▍</tspan></text>')
+    svg.css_static.append("    .t1, .t2, .caret { opacity: 0; }\n")
+    svg.motion_classes.update({".type", ".caret"})
+    n = max(len(s) for s in h["phrases"])
+    svg.css_motion.append(
+        f"      .type {{ animation: 12s steps({n}, end) infinite both; }}\n"
+        "      .t0 { animation-name: type-0; } .t1 { animation-name: type-1; } .t2 { animation-name: type-2; }\n"
+        "      .caret { animation: caret 1s steps(1) infinite; }\n"
+        "      @keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }\n"
+        "      @keyframes type-0 { 0% { opacity: 1; clip-path: inset(0 100% 0 0); } 10%, 28% { opacity: 1; clip-path: inset(0 0 0 0); }"
+        " 32.9% { opacity: 1; clip-path: inset(0 100% 0 0); } 33%, 100% { opacity: 0; clip-path: inset(0 100% 0 0); } }\n"
+        "      @keyframes type-1 { 0%, 33.2% { opacity: 0; clip-path: inset(0 100% 0 0); } 33.3% { opacity: 1; clip-path: inset(0 100% 0 0); }"
+        " 43%, 61% { opacity: 1; clip-path: inset(0 0 0 0); } 66.2% { opacity: 1; clip-path: inset(0 100% 0 0); }"
+        " 66.3%, 100% { opacity: 0; clip-path: inset(0 100% 0 0); } }\n"
+        "      @keyframes type-2 { 0%, 66.5% { opacity: 0; clip-path: inset(0 100% 0 0); } 66.6% { opacity: 1; clip-path: inset(0 100% 0 0); }"
+        " 76%, 94% { opacity: 1; clip-path: inset(0 0 0 0); } 99.9% { opacity: 1; clip-path: inset(0 100% 0 0); }"
+        " 100% { opacity: 0; clip-path: inset(0 100% 0 0); } }"
+    )
+
+    for i, line in enumerate(h["pitch"]):
+        svg.add(f'  <text x="64" y="{334 + i * 30}" class="sans" font-size="19" fill="{p["text2"]}">{x(line)}</text>')
+
+    # Identity / Focus box
+    card(svg, 64, 400, 600, 92, fill=p["surface"], rx=10)
+    for col, (label, value) in enumerate((("IDENTITY", h["identity"]), ("FOCUS", h["focus"]))):
+        cx = 92 + col * 300
+        svg.add(f'  <text x="{cx}" y="434" class="mono" font-size="12" letter-spacing="1.4" fill="{p["text2"]}">{label}</text>')
+        svg.add(f'  <text x="{cx}" y="466" class="sans" font-size="19" font-weight="700" fill="{p["text"]}">{x(value)}</text>')
+    svg.add(f'  <text x="64" y="540" class="mono" font-size="14" fill="{p["text2"]}">'
+            f'{x(prof["site"].replace("https://", ""))}  ·  {x(prof["github"].replace("https://", ""))}</text>')
+
+    # Art frame with emblem
+    fx, fy, fw, fh = 756, 104, 380, 448
+    card(svg, fx, fy, fw, fh, fill=p["surface"], rx=16)
+    svg.defs.append(f'<clipPath id="frame"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="16"/></clipPath>')
+    svg.add(f'  <text x="{fx + 30}" y="{fy + 30}" class="min vert" font-weight="400" font-size="14" letter-spacing="5" '
+            f'fill="{p["text2"]}">{svg.m(h["marginalia"], 400)}</text>')
+    s, ex, ey = 0.9, fx + fw / 2 - 162, fy + 14
+    svg.add(f'  <g transform="translate({ex:.0f} {ey}) scale({s})">'
+            f'<circle cx="180" cy="180" r="144" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8"/>'
+            f'<circle cx="180" cy="180" r="118" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.34" stroke-width="1"/>'
+            f'<path d="M210 92a76 76 0 1 0 58 124 64 64 0 0 1-58-124Z" fill="{p["text"]}" fill-opacity="0.14" stroke="{p["accent2"]}" stroke-width="2"/>'
+            f'<path d="M36 254 Q 108 222, 180 254 T 324 254" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.65" stroke-width="1.8"/>'
+            f'<path d="M24 274 Q 102 242, 180 274 T 336 274" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.4"/>'
+            f'<circle cx="248" cy="108" r="2.6" fill="{p["accent2"]}"/><circle cx="110" cy="144" r="2" fill="{p["accent1"]}"/>'
+            f'<circle cx="272" cy="224" r="2.2" fill="{p["accent2"]}"/></g>')
+    petals(svg, [(fx + 90, fy + 60), (fx + 250, fy + 40), (fx + 170, fy + 120), (fx + 300, fy + 150), (fx + 60, fy + 190)], "frame")
+    seal_box(svg, fx + fw - 92, fy + fh - 150, 64, "夜", "YORU")
+    svg.add(f'  <rect x="{fx + 24}" y="{fy + fh - 66}" width="{fw - 48}" height="1" fill="{p["hairline"]}"/>')
+    cap_jp, cap = h["caption_jp"], h["caption"]
+    total = text_width(cap_jp, 14, bold=True) + 10 + text_width(cap, 14)
+    cx0 = fx + (fw - total) / 2
+    svg.add(f'  <text x="{cx0:.0f}" y="{fy + fh - 32}" class="min" font-weight="700" font-size="14" fill="{p["accent1"]}">{svg.m(cap_jp)}</text>')
+    svg.add(f'  <text x="{cx0 + text_width(cap_jp, 14, bold=True) + 10:.0f}" y="{fy + fh - 32}" class="sans" '
+            f'font-size="14" fill="{p["text2"]}">{x(cap)}</text>')
+    return svg
+
+
+def section_sheet(p: dict, sec: dict, height: int, title: str, desc: str) -> Svg:
+    svg = Svg(W, height, title, desc, p)
+    sheet(svg)
+    section_header(svg, sec)
+    return svg
+
+
+def overview(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["overview"]
+    svg = section_sheet(p, sec, 500, f"{sec['title']}",
+                        " ".join(l for l in prof["about"] if l) + " Principles: "
+                        + "; ".join(f"{q['title']} — {' '.join(q['lines'])}" for q in prof["principles"]), )
+    card(svg, 48, 156, 560, 300)
+    y = 200
+    for line in prof["about"]:
+        if line:
+            svg.add(f'  <text x="76" y="{y}" class="sans" font-size="18" fill="{p["text"]}">{x(line)}</text>')
+        y += 31 if line else 16
+    for i, pr in enumerate(prof["principles"]):
+        cy = 156 + i * 104
+        card(svg, 632, cy, 492, 92)
+        svg.add(f'  <text x="658" y="{cy + 38}" class="sans" font-size="18" font-weight="700" fill="{p["accent1"]}">{x(pr["title"])}</text>')
+        for j, line in enumerate(pr["lines"]):
+            svg.add(f'  <text x="658" y="{cy + 66 + j * 22}" class="sans" font-size="16" fill="{p["text2"]}">{x(line)}</text>')
+    return svg
+
+
+def workshop(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["workshop"]
+    items = prof["workshop"]
+    svg = section_sheet(p, sec, 712, sec["title"],
+                        "Research themes being built in the open: " + "; ".join(
+                            f"{c['name']} ({c['status']}) — {' '.join(c['lines'])}" for c in items))
+    svg.add(f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">Research themes being built in the open. '
+            f'Repositories will appear here as each one is ready to share.</text>')
+    cw, ch = 530, 232
+    for i, c in enumerate(items):
+        cx, cy = 48 + (i % 2) * (cw + 16), 192 + (i // 2) * (ch + 18)
+        card(svg, cx, cy, cw, ch)
+        svg.add(f'  <text x="{cx + 24}" y="{cy + 34}" class="mono" font-size="14" font-weight="700" fill="{p["accent1"]}">{c["index"]}</text>')
+        svg.add(f'  <text x="{cx + cw - 24}" y="{cy + 34}" text-anchor="end" class="mono" font-size="12" letter-spacing="1.4" fill="{p["text2"]}">{x(c["category"])}</text>')
+        svg.add(f'  <rect x="{cx + 24}" y="{cy + 48}" width="{cw - 48}" height="1" fill="{p["hairline"]}"/>')
+        svg.add(f'  <text x="{cx + 24}" y="{cy + 84}" class="sans" font-size="23" font-weight="700" fill="{p["text"]}">{x(c["name"])}</text>')
+        for j, line in enumerate(c["lines"]):
+            svg.add(f'  <text x="{cx + 24}" y="{cy + 114 + j * 24}" class="sans" font-size="17" fill="{p["text2"]}">{x(line)}</text>')
+        svg.add(f'  <text x="{cx + 24}" y="{cy + 176}" class="sans" font-size="15" fill="{p["text"]}">'
+                f'<tspan font-weight="700">Status:</tspan> {x(c["status"])}</text>')
+        tx = cx + 24
+        for tag in c["tags"]:
+            tx += chip(svg, tx, cy + 190, tag) + 8
+    return svg
+
+
+def stack(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["stack"]
+    svg = section_sheet(p, sec, 352, sec["title"],
+                        "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in prof["stack"]))
+    cw = (W - 96 - 2 * 16) / 3
+    for i, g in enumerate(prof["stack"]):
+        cx = 48 + i * (cw + 16)
+        card(svg, cx, 156, cw, 150)
+        svg.add(f'  <text x="{cx + 24:.0f}" y="{196}" class="sans" font-size="19" font-weight="700" fill="{p["accent1"]}">{x(g["title"])}</text>')
+        tx, ty = cx + 24, 216
+        for tag in g["tags"]:
+            w = text_width(tag, 14, "mono") + 22
+            if tx + w > cx + cw - 20:
+                tx, ty = cx + 24, ty + 38
+            tx += chip(svg, tx, ty, tag) + 8
+    return svg
+
+
+def now_card(p: dict, prof: dict, now: dict) -> Svg:
+    sec = prof["sections"]["now"]
+    rows = now["items"]
+    height = 156 + len(rows) * 50 + 70
+    svg = section_sheet(p, sec, height, sec["title"],
+                        "; ".join(f"{r['label']}: {r['value']}" for r in rows) + f". Updated {now['updated']}.")
+    ch = len(rows) * 50 + 30
+    card(svg, 48, 156, W - 96, ch)
+    for i, r in enumerate(rows):
+        y = 194 + i * 50
+        svg.add(f'  <text x="76" y="{y}" class="mono" font-size="13" font-weight="700" letter-spacing="1.6" fill="{p["accent1"]}">{x(r["label"].upper())}</text>')
+        svg.add(f'  <text x="220" y="{y}" class="sans" font-size="19" fill="{p["text"]}">{x(r["value"])}</text>')
+        if i < len(rows) - 1:
+            svg.add(f'  <rect x="76" y="{y + 18}" width="880" height="1" fill="{p["hairline"]}" opacity="0.7"/>')
+    seal_box(svg, W - 48 - 96, 180, 72, "今")
+    svg.add(f'  <text x="{W - 72}" y="{156 + ch - 22}" text-anchor="end" class="mono" font-size="12" fill="{p["text2"]}">updated {x(now["updated"])}</text>')
+    return svg
+
+
+def focus(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["focus"]
+    svg = section_sheet(p, sec, 380, sec["title"],
+                        "; ".join(f"{f['title']} — {' '.join(f['lines'])}" for f in prof["focus"]))
+    cw = (W - 96 - 2 * 16) / 3
+    for i, f in enumerate(prof["focus"]):
+        cx = 48 + i * (cw + 16)
+        card(svg, cx, 156, cw, 180)
+        svg.add(f'  <text x="{cx + cw / 2:.0f}" y="216" text-anchor="middle" class="min" font-weight="700" font-size="36" fill="{p["accent1"]}">{svg.m(f["title"])}</text>')
+        for j, line in enumerate(f["lines"]):
+            svg.add(f'  <text x="{cx + cw / 2:.0f}" y="{254 + j * 24}" text-anchor="middle" class="sans" font-size="16" fill="{p["text2"]}">{x(line)}</text>')
+    return svg
+
+
+def connect(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["connect"]
+    c = prof["connect"]
+    svg = section_sheet(p, sec, 340, sec["title"], f"{c['lead']} {c['lead2']} {c['sub']}")
+    card(svg, 48, 156, W - 96, 140)
+    svg.add(f'  <text x="76" y="204" class="sans" font-size="22" font-weight="700" fill="{p["text"]}">{x(c["lead"])}</text>')
+    svg.add(f'  <text x="76" y="236" class="sans" font-size="22" font-weight="700" fill="{p["text"]}">{x(c["lead2"])}</text>')
+    svg.add(f'  <text x="76" y="270" class="sans" font-size="16" fill="{p["text2"]}">{x(c["sub"])}</text>')
+    seal_box(svg, W - 48 - 100, 186, 76, "縁")
+    return svg
+
+
+def footer(p: dict, prof: dict) -> Svg:
+    svg = Svg(W, 96, f"{prof['handle']} footer", f"{prof['handle']} · Crafted with Washi & Yoru design tokens · {prof['footer']}", p)
+    sheet(svg, grain=False)
+    seigaiha_defs(svg, p["accent2"])
+    svg.add(f'  <rect x="0" y="0" width="{W}" height="96" rx="18" fill="url(#sg)" opacity="0.06"/>')
+    seal_box(svg, 40, 26, 44, "印")
+    svg.add(f'  <text x="100" y="55" class="sans" font-size="15" fill="{p["text2"]}"><tspan font-weight="700" fill="{p["text"]}">'
+            f'{x(prof["handle"])}</tspan> · Crafted with Washi &amp; Yoru design tokens · {x(prof["footer"])}</text>')
+    svg.add(f'  <text x="{W - 40}" y="55" text-anchor="end" class="mono" font-size="14" fill="{p["accent2"]}">'
+            f'{x(prof["site"].replace("https://", ""))}</text>')
+    return svg
+
+
+def divider(p: dict) -> Svg:
+    svg = Svg(W, 72, "Seigaiha wave divider", "Decorative ukiyo-e wave divider.", p)
+    svg.add(f'  <g fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.6">'
+            '<path d="M0 54 Q 75 18, 150 54 T 300 54 T 450 54 T 600 54 T 750 54 T 900 54 T 1050 54 T 1200 54"/>'
+            '<path d="M0 62 Q 75 26, 150 62 T 300 62 T 450 62 T 600 62 T 750 62 T 900 62 T 1050 62 T 1200 62" stroke-opacity="0.35"/>'
+            '<path d="M-75 46 Q 0 10, 75 46 T 225 46 T 375 46 T 525 46 T 675 46 T 825 46 T 975 46 T 1125 46 T 1275 46" stroke-opacity="0.3"/>'
+            f'</g><rect x="0" y="68" width="{W}" height="1" fill="{p["accent1"]}" opacity="0.4"/>')
+    return svg
+
+
+def button(p: dict, label: str, style: str) -> Svg:
+    size = 18
+    w = int(text_width(label, size, bold=True) + 56)
+    svg = Svg(w + 8, 60, f"{label} button", f"Link button: {label}", p)
+    if style == "primary":
+        fill, stroke, color = p["accent2"], p["accent2"], p["ink"]
+    elif style == "secondary":
+        fill, stroke, color = p["surface"], p["strong"], p["text"]
+    else:
+        fill, stroke, color = p["canvas"], p["hairline"], p["text"]
+    svg.add(f'  <rect x="4" y="6" width="{w}" height="48" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+    svg.add(f'  <text x="{4 + w / 2:.0f}" y="36" text-anchor="middle" class="sans" font-size="{size}" font-weight="700" '
+            f'fill="{color}">{x(label)}</text>')
+    return svg
+
+
+def theme_seal(p: dict, t: dict) -> Svg:
+    svg = Svg(112, 124, f"{t['name']} theme", f"Open the website in the {t['name']} theme.", p)
+    svg.add(f'  <rect x="22" y="8" width="68" height="68" rx="10" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="2.5"/>')
+    svg.add(f'  <path d="M90 40 L90 66 Q90 76 80 76 L54 76 Z" fill="{t["accent"]}"/>')
+    svg.add(f'  <text x="56" y="54" text-anchor="middle" class="min" font-weight="700" font-size="32" fill="{t["ink"]}">{svg.m(t["kanji"])}</text>')
+    svg.add(f'  <text x="56" y="106" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="{p["text"]}">{x(t["name"])}</text>')
+    return svg
+
+
+# --------------------------------------------------------------------------- dynamic cards
+QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+      totalCount
+      nodes { stargazerCount languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
+    }
+    contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } }
+  }
+}
+"""
+
+
+def fetch_stats(user: str, token: str) -> dict:
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": QUERY, "variables": {"login": user}}).encode(),
+        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "yorusig-profile"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.load(resp)
+    if "errors" in payload:
+        raise RuntimeError(payload["errors"])
+    return payload["data"]["user"]
+
+
+def summarize(data: dict, today: dt.date) -> dict:
+    days = [d for w in data["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    days = sorted(((dt.date.fromisoformat(d["date"]), d["contributionCount"]) for d in days), key=lambda t: t[0])
+    days = [d for d in days if d[0] <= today]
+    longest = run = 0
+    for _, count in days:
+        run = run + 1 if count > 0 else 0
+        longest = max(longest, run)
+    current = 0
+    idx = len(days) - 1
+    if idx >= 0 and days[idx][1] == 0:  # today may not have contributions yet
+        idx -= 1
+    while idx >= 0 and days[idx][1] > 0:
+        current += 1
+        idx -= 1
+    repos = data["repositories"]
+    langs: dict[str, list] = {}
+    for node in repos["nodes"]:
+        for edge in node["languages"]["edges"]:
+            entry = langs.setdefault(edge["node"]["name"], [0, edge["node"]["color"] or "#888888"])
+            entry[0] += edge["size"]
+    total = sum(v[0] for v in langs.values()) or 1
+    top = sorted(((k, v[0] / total, v[1]) for k, v in langs.items()), key=lambda t: -t[1])[:6]
+    return {
+        "contributions": data["contributionsCollection"]["contributionCalendar"]["totalContributions"],
+        "current_streak": current, "longest_streak": longest,
+        "repos": repos["totalCount"], "stars": sum(n["stargazerCount"] for n in repos["nodes"]),
+        "languages": top, "updated": today.isoformat(),
+    }
+
+
+def stats_card(p: dict, prof: dict, s: dict) -> Svg:
+    sec = prof["sections"]["activity"]
+    tiles = [("Contributions", s["contributions"], "this year"), ("Current streak", s["current_streak"], "days"),
+             ("Longest streak", s["longest_streak"], "days"), ("Public repos", s["repos"], "owned"),
+             ("Stars", s["stars"], "earned")]
+    desc = "; ".join(f"{a}: {b} {c}" for a, b, c in tiles) + ". Top languages: " + ", ".join(
+        f"{n} {v * 100:.0f}%" for n, v, _ in s["languages"]) + f". Updated {s['updated']}."
+    svg = section_sheet(p, sec, 470, sec["title"], desc)
+    tw = (W - 96 - 4 * 14) / 5
+    for i, (label, value, unit) in enumerate(tiles):
+        cx = 48 + i * (tw + 14)
+        card(svg, cx, 156, tw, 120)
+        svg.add(f'  <text x="{cx + tw / 2:.0f}" y="210" text-anchor="middle" class="min" font-weight="700" font-size="40" fill="{p["accent1"]}">{svg.m(str(value))}</text>')
+        svg.add(f'  <text x="{cx + tw / 2:.0f}" y="238" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="{p["text"]}">{x(label)}</text>')
+        svg.add(f'  <text x="{cx + tw / 2:.0f}" y="258" text-anchor="middle" class="mono" font-size="12" fill="{p["text2"]}">{x(unit)}</text>')
+    card(svg, 48, 296, W - 96, 130)
+    svg.add(f'  <text x="76" y="330" class="mono" font-size="13" font-weight="700" letter-spacing="1.6" fill="{p["accent1"]}">TOP LANGUAGES</text>')
+    bx, bw = 76, W - 152
+    svg.defs.append(f'<clipPath id="bar"><rect x="{bx}" y="346" width="{bw}" height="14" rx="7"/></clipPath>')
+    parts = [f'  <g clip-path="url(#bar)"><rect x="{bx}" y="346" width="{bw}" height="14" fill="{p["hairline"]}"/>']
+    cur = bx
+    for name, share, color in s["languages"]:
+        parts.append(f'<rect x="{cur:.1f}" y="346" width="{bw * share:.1f}" height="14" fill="{color}"/>')
+        cur += bw * share
+    parts.append("</g>")
+    svg.add("".join(parts))
+    lx = 76
+    for name, share, color in s["languages"]:
+        label = f"{name} {share * 100:.0f}%"
+        svg.add(f'  <circle cx="{lx + 6}" cy="393" r="6" fill="{color}"/>')
+        svg.add(f'  <text x="{lx + 18}" y="398" class="sans" font-size="15" fill="{p["text"]}">{x(label)}</text>')
+        lx += text_width(label, 15) + 46
+    svg.add(f'  <text x="{W - 76}" y="330" text-anchor="end" class="mono" font-size="12" fill="{p["text2"]}">updated {x(s["updated"])}</text>')
+    return svg
+
+
+def pick_haiku(haiku: list, day: dt.date) -> dict:
+    return haiku[day.toordinal() % len(haiku)]
+
+
+def haiku_card(p: dict, prof: dict, hk: dict, day: dt.date) -> Svg:
+    sec = prof["sections"]["haiku"]
+    svg = section_sheet(p, sec, 520, sec["title"],
+                        f"Haiku by {hk['poet']}: {' / '.join(hk['jp'])} ({hk['romaji']}) — {' '.join(hk['en'])}")
+    card(svg, 48, 156, W - 96, 320)
+    # Vertical Japanese, read right to left
+    for i, line in enumerate(hk["jp"]):
+        cx = 300 - i * 64
+        svg.add(f'  <text x="{cx}" y="190" class="min vert haiku-jp" font-weight="400" font-size="32" letter-spacing="6" '
+                f'fill="{p["text"]}">{svg.m(line, 400)}</text>')
+    svg.add(f'  <rect x="380" y="186" width="1" height="260" fill="{p["hairline"]}"/>')
+    for i, line in enumerate(hk["en"]):
+        svg.add(f'  <text x="430" y="{246 + i * 40}" class="min haiku-en" font-weight="400" font-size="27" font-style="italic" '
+                f'fill="{p["text"]}">{svg.m(line, 400)}</text>')
+    svg.add(f'  <text x="430" y="{246 + 3 * 40 + 6}" class="mono" font-size="14" fill="{p["text2"]}">{x(hk["romaji"])}</text>')
+    svg.add(f'  <text x="430" y="{246 + 3 * 40 + 44}" class="sans" font-size="17" font-weight="700" fill="{p["accent1"]}">— {x(hk["poet"])}</text>')
+    seal_box(svg, W - 48 - 104, 196, 72, "句")
+    svg.add(f'  <text x="{W - 76}" y="452" text-anchor="end" class="mono" font-size="12" fill="{p["text2"]}">{day.isoformat()}</text>')
+    svg.motion_classes.update({".haiku-jp", ".haiku-en"})
+    svg.css_motion.append(
+        "      .haiku-jp, .haiku-en { animation: ink-in 1.6s ease-out both; }\n"
+        "      .haiku-en { animation-delay: 0.6s; }\n"
+        "      @keyframes ink-in { from { opacity: 0; } to { opacity: 1; } }"
+    )
+    return svg
+
+
+# --------------------------------------------------------------------------- main
+def write(svg: Svg, out: pathlib.Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(svg.render(), encoding="utf-8")
+
+
+def build_static() -> list[pathlib.Path]:
+    prof, now = load("profile.json"), load("now.json")
+    written = []
+    buttons = {"btn-workshop": ("See the Workshop", "primary"), "btn-github": ("GitHub Profile", "secondary"),
+               "btn-site": ("Visit the Website", "ghost")}
+    for mode, p in PALETTES.items():
+        comps = {
+            "hero": hero(p, prof), "overview": overview(p, prof), "workshop": workshop(p, prof),
+            "stack": stack(p, prof), "now": now_card(p, prof, now), "focus": focus(p, prof),
+            "connect": connect(p, prof), "footer": footer(p, prof), "divider": divider(p),
+        }
+        for key, (label, style) in buttons.items():
+            comps[key] = button(p, label, style)
+        for t in prof["themes"]:
+            comps[f"seal-{t['id']}"] = theme_seal(p, t)
+        for name, svg in comps.items():
+            path = UI_OUT / f"{name}-{mode}.svg"
+            write(svg, path)
+            written.append(path)
+    return written
+
+
+def build_dynamic(user: str, out: pathlib.Path, today: dt.date | None = None) -> list[pathlib.Path]:
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise SystemExit("GITHUB_TOKEN is required for --dynamic")
+    prof, haiku = load("profile.json"), load("haiku.json")["haiku"]
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    stats = summarize(fetch_stats(user, token), today)
+    hk = pick_haiku(haiku, today)
+    written = []
+    for mode, p in PALETTES.items():
+        for name, svg in (("stats", stats_card(p, prof, stats)), ("haiku", haiku_card(p, prof, hk, today))):
+            path = out / f"{name}-{mode}.svg"
+            write(svg, path)
+            written.append(path)
+    return written
+
+
+RAW = "https://raw.githubusercontent.com/YoruSig/YoruSig/output"
+
+
+def build_readme() -> pathlib.Path:
+    """Write README.md: picture-tag layout of the components plus a plain-text version."""
+    prof, now = load("profile.json"), load("now.json")
+    site, gh, h = prof["site"], prof["github"], prof["hero"]
+
+    def pic(light: str, dark: str, alt: str, width: str = "100%", height: int | None = None) -> str:
+        size = f'height="{height}"' if height else f'width="{width}"'
+        return (f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="{dark}">\n'
+                f'  <img src="{light}" {size} alt="{x(alt)}">\n</picture>')
+
+    def link(block: str, href: str | None) -> str:
+        return f'<a href="{href}">\n{block}\n</a>' if href else block
+
+    def ui(name: str, alt: str, href: str | None = None, **kw) -> str:
+        return link(pic(f"assets/ui/{name}-light.svg", f"assets/ui/{name}-dark.svg", alt, **kw), href)
+
+    def dyn(name: str, alt: str) -> str:
+        return pic(f"{RAW}/{name}-light.svg", f"{RAW}/{name}-dark.svg", alt)
+
+    def sec(key: str) -> str:
+        s = prof["sections"][key]
+        return f"{s['kanji']} {s['title']}"
+
+    about = " ".join(line for line in prof["about"] if line)
+    buttons = "\n".join([
+        ui("btn-workshop", "See the Workshop", f"{site}/#projects", height=46),
+        ui("btn-github", "GitHub Profile", gh, height=46),
+        ui("btn-site", "Visit the Website", site, height=46),
+    ])
+    seals = "\n".join(ui(f"seal-{t['id']}", f"{t['name']} theme", f"{site}/?theme={t['id']}", width="72")
+                      for t in prof["themes"])
+    def tags_html(tags: list[str]) -> str:
+        return " ".join(f"<code>{x(t)}</code>" for t in tags)
+
+    def li(items: list[str]) -> str:
+        return "<ul>\n" + "\n".join(f"  <li>{i}</li>" for i in items) + "\n</ul>"
+
+    text_version = "\n".join([
+        "<details>",
+        "<summary><strong>Text version</strong> (plain text of everything above)</summary>",
+        f"<h3>{x(prof['name'])} ({x(prof['handle'])}): {x(h['phrases'][0])}</h3>",
+        f"<p>{x(' '.join(h['pitch']))} {x(h['availability'])}.</p>",
+        f"<p><strong>Overview.</strong> {x(about)}</p>",
+        "<p><strong>Principles.</strong></p>",
+        li([f"<strong>{x(q['title'])}</strong>: {x(' '.join(q['lines']))}" for q in prof["principles"]]),
+        "<p><strong>In the Workshop.</strong></p>",
+        li([f"<strong>{x(c['name'])}</strong> ({x(c['status'])}): {x(' '.join(c['lines']))} {tags_html(c['tags'])}"
+            for c in prof["workshop"]]),
+        "<p><strong>Technical Stack.</strong></p>",
+        li([f"<strong>{x(g['title'])}</strong>: {tags_html(g['tags'])}" for g in prof["stack"]]),
+        f"<p><strong>Now</strong> (updated {x(now['updated'])}).</p>",
+        li([f"<strong>{x(i['label'])}</strong>: {x(i['value'])}" for i in now["items"]]),
+        "<p><strong>Focus Areas.</strong></p>",
+        li([f"<strong>{x(f['title'])}</strong>: {x(' '.join(f['lines']))}" for f in prof["focus"]]),
+        f"<p><strong>Connect.</strong> {x(prof['connect']['lead'])} {x(prof['connect']['lead2'])} "
+        f'<a href="{site}">Website</a> · <a href="{gh}">GitHub</a></p>',
+        "</details>",
+    ])
+    blocks = [
+        "<!-- Generated by scripts/build_profile.py --readme. Components live in assets/ui (--static);\n"
+        "     stats, haiku and snake are rebuilt daily by .github/workflows/profile-cards.yml on the `output` branch. -->",
+        ui("hero", f"{prof['handle']}, {h['phrases'][0]}. {' '.join(h['pitch'])} {h['availability']}.", site),
+        f'<p align="center">\n{buttons}\n</p>',
+        f'<p align="center">\n{seals}\n</p>\n<p align="center"><sub>Tap a seal to open '
+        f'<a href="{site}">yorusig.github.io</a> in that colour theme.</sub></p>',
+        ui("divider", "Seigaiha wave divider"),
+        ui("overview", f"{sec('overview')}: {about}"),
+        ui("workshop", f"{sec('workshop')}: " + "; ".join(f"{c['name']} ({c['status']})" for c in prof["workshop"]),
+           f"{site}/#projects"),
+        ui("stack", f"{sec('stack')}: " + "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in prof["stack"])),
+        ui("now", f"{sec('now')}: " + "; ".join(f"{i['label']}: {i['value']}" for i in now["items"])),
+        dyn("stats", f"{sec('activity')}: contributions, streaks, repositories, stars and top languages, updated daily"),
+        dyn("snake", "Contribution graph being eaten by a sakura snake"),
+        dyn("haiku", f"{sec('haiku')}: a classic haiku in Japanese, romaji and English, changes daily"),
+        ui("focus", f"{sec('focus')}: " + "; ".join(f"{f['title']}: {' '.join(f['lines'])}" for f in prof["focus"])),
+        ui("divider", "Seigaiha wave divider"),
+        ui("connect", f"{sec('connect')}: {prof['connect']['lead']} {prof['connect']['lead2']}", gh),
+        f'<p align="center">\n{buttons}\n</p>',
+        ui("footer", f"{prof['handle']} · {prof['footer']}", site),
+        text_version,
+    ]
+    out = ROOT / "README.md"
+    out.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--readme", action="store_true", help="regenerate README.md from data/*.json")
+    ap.add_argument("--static", action="store_true", help="render UI components into assets/ui/")
+    ap.add_argument("--dynamic", action="store_true", help="render stats + haiku cards (needs GITHUB_TOKEN)")
+    ap.add_argument("--user", default="YoruSig")
+    ap.add_argument("--out", default="dist")
+    args = ap.parse_args()
+    if not (args.static or args.dynamic or args.readme):
+        ap.error("choose --static, --dynamic and/or --readme")
+    if args.readme:
+        print(f"wrote {build_readme().relative_to(ROOT)}")
+    if args.static:
+        for path in build_static():
+            print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
+    if args.dynamic:
+        for path in build_dynamic(args.user, pathlib.Path(args.out)):
+            print(f"wrote {path} ({path.stat().st_size // 1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+{
+  "note": "Classic haiku (public domain). English renderings written for this profile.",
+  "haiku": [
+    { "jp": ["古池や", "蛙飛び込む", "水の音"], "romaji": "furuike ya / kawazu tobikomu / mizu no oto", "en": ["An old pond —", "a frog leaps in,", "the sound of water."], "poet": "Matsuo Bashō" },
+    { "jp": ["名月や", "池をめぐりて", "夜もすがら"], "romaji": "meigetsu ya / ike wo megurite / yomosugara", "en": ["The harvest moon —", "I circle the pond", "all night long."], "poet": "Matsuo Bashō" },
+    { "jp": ["閑さや", "岩にしみ入る", "蝉の声"], "romaji": "shizukasa ya / iwa ni shimiiru / semi no koe", "en": ["Such stillness —", "seeping into the rocks,", "the cicada's cry."], "poet": "Matsuo Bashō" },
+    { "jp": ["夏草や", "兵どもが", "夢の跡"], "romaji": "natsukusa ya / tsuwamonodomo ga / yume no ato", "en": ["Summer grasses —", "all that remains", "of warriors' dreams."], "poet": "Matsuo Bashō" },
+    { "jp": ["荒海や", "佐渡によこたふ", "天河"], "romaji": "araumi ya / sado ni yokotau / amanogawa", "en": ["A rough sea —", "stretched over Sado Isle,", "the River of Heaven."], "poet": "Matsuo Bashō" },
+    { "jp": ["五月雨を", "あつめて早し", "最上川"], "romaji": "samidare wo / atsumete hayashi / mogamigawa", "en": ["Gathering", "the early summer rains —", "the swift Mogami."], "poet": "Matsuo Bashō" },
+    { "jp": ["秋深き", "隣は何を", "する人ぞ"], "romaji": "aki fukaki / tonari wa nani wo / suru hito zo", "en": ["Deep autumn —", "my neighbour,", "what does he do?"], "poet": "Matsuo Bashō" },
+    { "jp": ["旅に病んで", "夢は枯野を", "かけ廻る"], "romaji": "tabi ni yande / yume wa kareno wo / kakemeguru", "en": ["Sick on a journey —", "my dreams go wandering", "over withered fields."], "poet": "Matsuo Bashō" },
+    { "jp": ["菜の花や", "月は東に", "日は西に"], "romaji": "na no hana ya / tsuki wa higashi ni / hi wa nishi ni", "en": ["Rapeseed blossoms —", "the moon in the east,", "the sun in the west."], "poet": "Yosa Buson" },
+    { "jp": ["春の海", "終日のたり", "のたりかな"], "romaji": "haru no umi / hinemosu notari / notari kana", "en": ["The spring sea —", "all day it rises and falls,", "rises and falls."], "poet": "Yosa Buson" },
+    { "jp": ["月天心", "貧しき町を", "通りけり"], "romaji": "tsuki tenshin / mazushiki machi wo / toorikeri", "en": ["The moon at zenith —", "I walk on through", "a poor little town."], "poet": "Yosa Buson" },
+    { "jp": ["斧入れて", "香におどろくや", "冬木立"], "romaji": "ono irete / ka ni odoroku ya / fuyukodachi", "en": ["Sinking the axe —", "startled by the fragrance", "of the winter grove."], "poet": "Yosa Buson" },
+    { "jp": ["痩蛙", "まけるな一茶", "これにあり"], "romaji": "yasegaeru / makeru na issa / kore ni ari", "en": ["Skinny frog,", "don't give up —", "Issa is here!"], "poet": "Kobayashi Issa" },
+    { "jp": ["雀の子", "そこのけそこのけ", "御馬が通る"], "romaji": "suzume no ko / soko noke soko noke / ouma ga tooru", "en": ["Little sparrow,", "out of the way, out of the way —", "a horse is coming!"], "poet": "Kobayashi Issa" },
+    { "jp": ["やれ打つな", "蝿が手をすり", "足をする"], "romaji": "yare utsu na / hae ga te wo suri / ashi wo suru", "en": ["Wait, don't swat —", "the fly is wringing its hands,", "wringing its feet."], "poet": "Kobayashi Issa" },
+    { "jp": ["これがまあ", "つひの栖か", "雪五尺"], "romaji": "kore ga maa / tsui no sumika ka / yuki goshaku", "en": ["So this, then,", "is my final home —", "five feet of snow."], "poet": "Kobayashi Issa" },
+    { "jp": ["柿くへば", "鐘が鳴るなり", "法隆寺"], "romaji": "kaki kueba / kane ga naru nari / hōryūji", "en": ["Biting a persimmon —", "the bell rings out", "at Hōryū-ji."], "poet": "Masaoka Shiki" },
+    { "jp": ["いくたびも", "雪の深さを", "尋ねけり"], "romaji": "ikutabi mo / yuki no fukasa wo / tazunekeri", "en": ["Again and again", "I ask how deep", "the snow has grown."], "poet": "Masaoka Shiki" },
+    { "jp": ["朝顔に", "つるべ取られて", "もらひ水"], "romaji": "asagao ni / tsurube torarete / moraimizu", "en": ["The morning glory", "has claimed the well bucket —", "I borrow water."], "poet": "Fukuda Chiyo-ni" },
+    { "jp": ["目には青葉", "山ほととぎす", "初鰹"], "romaji": "me ni wa aoba / yama hototogisu / hatsugatsuo", "en": ["Green leaves for the eyes,", "a mountain cuckoo,", "the first bonito."], "poet": "Yamaguchi Sodō" }
+  ]
+}

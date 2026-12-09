@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 712" width="1200" height="712" role="img" aria-labelledby="t46665 d46665">
+  <title id="t46665">Currently Building</title>
+  <desc id="d46665">Research themes being built in the open: Signal Lab (In progress) — Alpha research and feature discovery on financial time series.; Backtest Engine (In progress) — Fast, Rust-backed simulation with leakage-aware splits.; Research Agents (In progress) — LLM agents that plan, run and log experiments.; Research Notes (Coming soon) — Write-ups on experiments, dead ends and lessons learned.</desc>
+  <style>
+@font-face{font-family:"Shippori Mincho";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2");}
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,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) format("woff2");}
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .min { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+    .vert { writing-mode: vertical-rl; text-orientation: upright; }
+    @media (prefers-reduced-motion: no-preference) {
+      .brush { animation: brush-draw 1s cubic-bezier(0.6, 0, 0.2, 1) 0.2s both; }
+      @keyframes brush-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brush { animation: none !important; }
+    }
+  </style>
+  <defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.9 0"/></filter></defs>
+  <rect x="0" y="0" width="1200" height="712" rx="18" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1.5"/>
+  <g fill="none" opacity="0.05"><rect x="2" y="2" width="1196" height="708" rx="16" fill="none" filter="url(#grain)"/></g>
+  <rect x="48" y="36" width="58" height="58" rx="7" fill="#FFF6F7" stroke="#A8325B" stroke-width="1.6"/>
+  <text x="77" y="76" text-anchor="middle" class="min" font-weight="700" font-size="28" fill="#A8325B">創</text>
+  <text x="128" y="54" class="mono" font-size="13" letter-spacing="1.6" fill="#5E4654">02 · IN THE WORKSHOP</text>
+  <text x="126" y="94" class="min" font-weight="700" font-size="36" letter-spacing="0.6" fill="#33232F">Currently Building</text>
+  <path class="brush" transform="translate(124.0 101.0) scale(0.965 0.7)" fill="#A8325B" fill-opacity="0.85" d="M2 12.5C24 6.2 70 3.6 118 4.4c30 .5 56 2.4 72 4.6 4 .6 7 1.6 8 2.8-9 .9-30 1.5-52 2.4-34 1.4-72 2.6-104 4.2-15 .8-32 .4-40-5.9Z"/>
+  <text x="1146" y="34" class="min vert" font-weight="400" font-size="15" letter-spacing="5" fill="#5E4654">創意と実践</text>
+  <rect x="48" y="128" width="1076" height="1" fill="#EBCBD3"/>
+  <text x="48" y="168" class="sans" font-size="17" fill="#5E4654">Research themes being built in the open. Repositories will appear here as each one is ready to share.</text>
+  <rect x="48" y="196" width="530" height="232" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="48" y="192" width="530" height="232" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="72" y="226" class="mono" font-size="14" font-weight="700" fill="#A8325B">01</text>
+  <text x="554" y="226" text-anchor="end" class="mono" font-size="12" letter-spacing="1.4" fill="#5E4654">RESEARCH</text>
+  <rect x="72" y="240" width="482" height="1" fill="#EBCBD3"/>
+  <text x="72" y="276" class="sans" font-size="23" font-weight="700" fill="#33232F">Signal Lab</text>
+  <text x="72" y="306" class="sans" font-size="17" fill="#5E4654">Alpha research and feature discovery on</text>
+  <text x="72" y="330" class="sans" font-size="17" fill="#5E4654">financial time series.</text>
+  <text x="72" y="368" class="sans" font-size="15" fill="#33232F"><tspan font-weight="700">Status:</tspan> In progress</text>
+  <rect x="72.0" y="382" width="72.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="401" class="mono" font-size="14" fill="#33232F">Python</text>
+  <rect x="152.4" y="382" width="139.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="163.4" y="401" class="mono" font-size="14" fill="#33232F">Time-series ML</text>
+  <rect x="300.0" y="382" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="311.0" y="401" class="mono" font-size="14" fill="#33232F">Features</text>
+  <rect x="594" y="196" width="530" height="232" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="594" y="192" width="530" height="232" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="618" y="226" class="mono" font-size="14" font-weight="700" fill="#A8325B">02</text>
+  <text x="1100" y="226" text-anchor="end" class="mono" font-size="12" letter-spacing="1.4" fill="#5E4654">SYSTEMS</text>
+  <rect x="618" y="240" width="482" height="1" fill="#EBCBD3"/>
+  <text x="618" y="276" class="sans" font-size="23" font-weight="700" fill="#33232F">Backtest Engine</text>
+  <text x="618" y="306" class="sans" font-size="17" fill="#5E4654">Fast, Rust-backed simulation with</text>
+  <text x="618" y="330" class="sans" font-size="17" fill="#5E4654">leakage-aware splits.</text>
+  <text x="618" y="368" class="sans" font-size="15" fill="#33232F"><tspan font-weight="700">Status:</tspan> In progress</text>
+  <rect x="618.0" y="382" width="55.6" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="629.0" y="401" class="mono" font-size="14" fill="#33232F">Rust</text>
+  <rect x="681.6" y="382" width="114.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="692.6" y="401" class="mono" font-size="14" fill="#33232F">Backtesting</text>
+  <rect x="804.0" y="382" width="106.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="815.0" y="401" class="mono" font-size="14" fill="#33232F">Validation</text>
+  <rect x="48" y="446" width="530" height="232" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="48" y="442" width="530" height="232" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="72" y="476" class="mono" font-size="14" font-weight="700" fill="#A8325B">03</text>
+  <text x="554" y="476" text-anchor="end" class="mono" font-size="12" letter-spacing="1.4" fill="#5E4654">AGENTS</text>
+  <rect x="72" y="490" width="482" height="1" fill="#EBCBD3"/>
+  <text x="72" y="526" class="sans" font-size="23" font-weight="700" fill="#33232F">Research Agents</text>
+  <text x="72" y="556" class="sans" font-size="17" fill="#5E4654">LLM agents that plan, run and log</text>
+  <text x="72" y="580" class="sans" font-size="17" fill="#5E4654">experiments.</text>
+  <text x="72" y="618" class="sans" font-size="15" fill="#33232F"><tspan font-weight="700">Status:</tspan> In progress</text>
+  <rect x="72.0" y="632" width="106.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="83.0" y="651" class="mono" font-size="14" fill="#33232F">LLM agents</text>
+  <rect x="186.0" y="632" width="89.2" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="197.0" y="651" class="mono" font-size="14" fill="#33232F">Tool use</text>
+  <rect x="283.2" y="632" width="106.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="294.2" y="651" class="mono" font-size="14" fill="#33232F">Automation</text>
+  <rect x="594" y="446" width="530" height="232" rx="12" fill="#A8325B" fill-opacity="0.05"/>
+  <rect x="594" y="442" width="530" height="232" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.2"/>
+  <text x="618" y="476" class="mono" font-size="14" font-weight="700" fill="#A8325B">04</text>
+  <text x="1100" y="476" text-anchor="end" class="mono" font-size="12" letter-spacing="1.4" fill="#5E4654">WRITING</text>
+  <rect x="618" y="490" width="482" height="1" fill="#EBCBD3"/>
+  <text x="618" y="526" class="sans" font-size="23" font-weight="700" fill="#33232F">Research Notes</text>
+  <text x="618" y="556" class="sans" font-size="17" fill="#5E4654">Write-ups on experiments, dead ends</text>
+  <text x="618" y="580" class="sans" font-size="17" fill="#5E4654">and lessons learned.</text>
+  <text x="618" y="618" class="sans" font-size="15" fill="#33232F"><tspan font-weight="700">Status:</tspan> Coming soon</text>
+  <rect x="618.0" y="632" width="64.0" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="629.0" y="651" class="mono" font-size="14" fill="#33232F">Notes</text>
+  <rect x="690.0" y="632" width="114.4" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="701.0" y="651" class="mono" font-size="14" fill="#33232F">Experiments</text>
+  <rect x="812.4" y="632" width="80.8" height="28" rx="5" fill="#FFF6F7" stroke="#EBCBD3" stroke-width="1"/>
+  <text x="823.4" y="651" class="mono" font-size="14" fill="#33232F">Lessons</text>
+</svg>

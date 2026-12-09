@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124" width="112" height="124" role="img" aria-labelledby="t211866 d211866">
+  <title id="t211866">Sumi-e theme</title>
+  <desc id="d211866">Open the website in the Sumi-e theme.</desc>
+  <style>
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAKsAA8AAAAABMAAAAJaAAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqECINJATYCJAMGCwYABCAFBgcgFyQYBht0AwAGImrLqhnWIHEkOXO3lwl/f1Pfx4AD+hhyQl20Bo2FfW+RZtbFy9POF2Dc9sgkO9ds5ZV2HcHnIYBBIpIgpcpUqkUQHcDzACCnWann2iF8oE3Q6gEV+QulCTkkE0AQAPALZWqVqkmyeutwBNXNGwf6OEkGCIC81p4DyVCABhy3UAjgOskAPSlQb53nKWNtfQRAkLhvQId+0IEQcAi4B4KwQ8V0mCQYXi6yrRi3auU4XdsUg2GrdhkTZGlKGV6ndnjGuQvnmhMvH2ZWKobNsm7bs4wwzKxmGRG1pKGB2fIlzTAlnEOtO0uuMgypffr2cYZtMiakWXKnwP0iNXxoNDzJvHWqZ1i46hO4+4/H115Rwr19nWHxssyyLj8cNsZfjiY0F6fBtbUckOEb0+5rU2NCGaqEzWhdWXaXnx3pGzIxQbyV28nf2Sg2OtfYTrmujdX9pd8FDq85rr2bWbbQp6J25hovZ+b6Ol/3W3sDWd1NHdD0yn9TZledHagyr+q8RYkcqmpw+NyE5bf2nBNtJUr68FX1lNnj4445UQXmFqidaGCo3KNAUffEQSOCUJ+h9lOsz5Gz+J7YxAUaJ0kzaOap52nHRq2xRpeM/JXUeWrbxf09XxSdvLrO8cO6P+2FQFbX7fNyb67ABv3ItdNuxPQkuYqmcsx4a1IZABBAJUp3zl+rY9PIQt+CkeodwKPG7eYCvC06YBIZvb1qr6qCEEADQEAf9/8ZqHdkJLvaiwCC/O5wMBkRQOMQIYT2o2D1dpODokQhX/+HqXd7Q1KQVe0HZCZXL6YA) format("woff2");}
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .min { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+    .vert { writing-mode: vertical-rl; text-orientation: upright; }
+  </style>
+  
+  <rect x="22" y="8" width="68" height="68" rx="10" fill="#FBFBF9" stroke="#C1272D" stroke-width="2.5"/>
+  <path d="M90 40 L90 66 Q90 76 80 76 L54 76 Z" fill="#C1272D"/>
+  <text x="56" y="54" text-anchor="middle" class="min" font-weight="700" font-size="32" fill="#111111">墨</text>
+  <text x="56" y="106" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#33232F">Sumi-e</text>
+</svg>

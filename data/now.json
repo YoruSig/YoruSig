@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12",
+  "items": [
+    { "label": "Building", "value": "Signal Lab — feature discovery on market time series" },
+    { "label": "Exploring", "value": "Agentic research workflows and LLM-assisted modeling" },
+    { "label": "Focus", "value": "Leakage-free validation and honest out-of-sample tests" },
+    { "label": "Mood", "value": "夜 — late-night research sessions" }
+  ]
+}
