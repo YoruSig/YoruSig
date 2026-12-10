@@ -1037,7 +1037,7 @@ def build_readme() -> pathlib.Path:
         ui("now", f"{sec('now')}: " + "; ".join(f"{i['label']}: {i['value']}" for i in now["items"])),
         dyn("stats", f"{sec('activity')}: contributions, streaks, repositories, stars and top languages, updated daily"),
         dyn("snake", "Contribution graph being eaten by a sakura snake"),
-        dyn("haiku", f"{sec('haiku')}: a classic haiku in Japanese, romaji and English, changes daily"),
+        dyn("haiku", f"{sec('haiku')}: a daily Kaizen haiku on self-improvement in Japanese, romaji and English, changes daily"),
         ui("focus", f"{sec('focus')}: " + "; ".join(f"{f['title']}: {' '.join(f['lines'])}" for f in prof["focus"])),
         ui("divider", "Seigaiha wave divider"),
         ui("connect", f"{sec('connect')}: {prof['connect']['lead']} {prof['connect']['lead2']}", gh),

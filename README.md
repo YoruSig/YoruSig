@@ -133,7 +133,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/YoruSig/YoruSig/output/haiku-dark.svg">
-  <img src="https://raw.githubusercontent.com/YoruSig/YoruSig/output/haiku-light.svg" width="100%" alt="句 A Pause for Ma: a classic haiku in Japanese, romaji and English, changes daily">
+  <img src="https://raw.githubusercontent.com/YoruSig/YoruSig/output/haiku-light.svg" width="100%" alt="句 Better Than Yesterday: a daily Kaizen haiku on self-improvement in Japanese, romaji and English, changes daily">
 </picture>
 
 <picture>
