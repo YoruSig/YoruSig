@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-labelledby="t800114 d800114">
-  <title id="t800114">YoruSig footer</title>
-  <desc id="d800114">YoruSig · Crafted with Washi &amp; Yoru design tokens · Made under the night sky · 夜</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" width="1200" height="96" role="img" aria-labelledby="t668625 d668625">
+  <title id="t668625">YoruSig footer</title>
+  <desc id="d668625">YoruSig · Crafted with Washi &amp; Yoru design tokens · Made under the night sky · 夜</desc>
   <style>
-@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAIIAA8AAAAAA9AAAAG1AAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqCGIIJATYCJAMGCwYABCAFBgcgFyQYBhu0AsgGnrC/989k8pTb9gP0ClS5+hJ2gLZCbHmcdIEnFHJCaeKTAfGLTwcR/U3nDub0Gp7hCYbvIYAjN3mRxk1bdyaKBfAeABRWfWVOEwKzxHQHWgWh9KWilAaIAgA5qmnnxp3I32l8p/E63i8Cu0jyAwIg78wrID8KGECBzCgCZMaSH7BYBDqN955h92oEAIv3OAAMAJaQwcBEAMCCPFu17KDEXYnB0jtnWOcc68mz7rpbskE2Peims7t2edCtyzq3JOvdzgTlElMn2wSD7nWBbl1BqcTE6p7Cdtb+2403ltxwsqjcC5YmSsgNOlwlutuGe/lIvew+v0uXv3XxUsGXaM3QWHqUmBHXdm7V3jU7NRw8emKc29S/8LpMzyZsr/IjpW0l7qBsvzKPK15BpobGTm9VJF2wkJVzFzVYO7bJnp023PRzZNoDLV3p/JUSkTMFvsX3sJmDSS7YCQACaO7iJ9JmLe2Xrva3aDr9CPC0z/BEgA/1VzWnr9+mB7QhQgQDCLCL/r8E/UhfqukBBH+g6Eem0xcBDIMxmIdRUn+EinBKeuTr/zj9qB8pSz69AchX3bosAA==) format("woff2");}
+@font-face{font-family:"Shippori Mincho";font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAIIAA8AAAAAA9AAAAG2AAMcKAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAqCGIIJATYCJAMGCwYABCAFBgcgFyQYBhu0AsgGntC/789k8pS7+gBVgVp1X0IHqBViy+OkCzyhkBNKE08C4hefDkbUTUcyd7CO1/AMTzA8DwEcucmLNG7aujNRLID3AKCw6itzmhCYJaY70CoGSl8qSmmAKACQRzXt3LgT+TuN7zRex/tFYBdJfkAA5J15BeRHAQMokBlFgMxY8gMWi0Cn8d7T7F6NAGDxHgeAAcASMhiYCABYkGurlh2UvCs5WHrnDOucYz151l13SzbIpgfddHbXLg+6dVnnlmS925mgXHL6pE0w6F4X460VlEpOrvYpbGftv914Y8kNJ4vKvWBpsoTcoMNVorttuJeP1Mvu87vE/K2Llwq+RGuGxtKjxIy4tnOr9q7ZqeHg0RPj3Kb+hddlejZhe5UfaW0pcQdl+5V5XPEKMjU0dnqrIonBglb+x6IGa8c22bPThpt+jkx7oKUrnb9SInKmwLf4HjZzMMkFOwFAAM1d/MS6Wtv6Jdb+Fk3UjwBP+wxPBvjQ+OBJ+vptekAbIkQwAAjYRf9fgn6kL9X0AIJfUPQj0+mLAIbBGKBhFNcfoSIzJQn5+j9OP+pHypJPbwDyFbcsCw==) format("woff2");}
 
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }

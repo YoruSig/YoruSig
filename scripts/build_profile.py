@@ -918,8 +918,8 @@ def write(svg: Svg, out: pathlib.Path) -> None:
 def build_static() -> list[pathlib.Path]:
     prof, now = load("profile.json"), load("now.json")
     written = []
-    buttons = {"btn-workshop": ("See What I'm Building", "primary"), "btn-github": ("GitHub Profile", "secondary"),
-               "btn-site": ("Visit the Website", "ghost")}
+    buttons = {"btn-lab": ("Launch Live Lab", "primary"), "btn-opportunities": ("Work With Me", "secondary"),
+               "btn-site": ("Visit Portfolio", "ghost")}
     for mode, p in PALETTES.items():
         comps = {
             "hero": hero(p, prof), "overview": overview(p, prof), "flagship": flagship(p, prof),
@@ -983,9 +983,9 @@ def build_readme() -> pathlib.Path:
 
     about = " ".join(line for line in prof["about"] if line)
     buttons = "\n".join([
-        ui("btn-workshop", "See What I'm Building", f"{site}/#projects", height=46),
-        ui("btn-github", "GitHub Profile", gh, height=46),
-        ui("btn-site", "Visit the Website", site, height=46),
+        ui("btn-lab", "Launch Live Lab", f"{site}/#lab", height=46),
+        ui("btn-opportunities", "Work With Me", f"{site}/#opportunities", height=46),
+        ui("btn-site", "Visit Portfolio", site, height=46),
     ])
     seals = "\n".join(ui(f"seal-{t['id']}", f"{t['name']} theme", f"{site}/?theme={t['id']}", width="72")
                       for t in prof["themes"])
@@ -1015,8 +1015,10 @@ def build_readme() -> pathlib.Path:
         li([f"<strong>{x(i['label'])}</strong>: {x(i['value'])}" for i in now["items"]]),
         "<p><strong>Focus Areas.</strong></p>",
         li([f"<strong>{x(f['title'])}</strong>: {x(' '.join(f['lines']))}" for f in prof["focus"]]),
+        f"<p><strong>Interactive Showcase.</strong> Try the playable Yoru terminal, GAN regime simulator, and Shikigami memory graph in the "
+        f'<a href="{site}/#lab">Live Lab</a>, or explore <a href="{site}/#opportunities">Opportunities &amp; Edge</a>.</p>',
         f"<p><strong>Connect.</strong> {x(prof['connect']['lead'])} {x(prof['connect']['lead2'])} "
-        f'<a href="{site}">Website</a> · <a href="{gh}">GitHub</a></p>',
+        f'<a href="{site}">Website</a> · <a href="{site}/#opportunities">Work With Me</a> · <a href="{gh}">GitHub</a></p>',
         "</details>",
     ])
     blocks = [
@@ -1040,7 +1042,7 @@ def build_readme() -> pathlib.Path:
         dyn("haiku", f"{sec('haiku')}: a daily Kaizen haiku on self-improvement in Japanese, romaji and English, changes daily"),
         ui("focus", f"{sec('focus')}: " + "; ".join(f"{f['title']}: {' '.join(f['lines'])}" for f in prof["focus"])),
         ui("divider", "Seigaiha wave divider"),
-        ui("connect", f"{sec('connect')}: {prof['connect']['lead']} {prof['connect']['lead2']}", gh),
+        ui("connect", f"{sec('connect')}: {prof['connect']['lead']} {prof['connect']['lead2']}", f"{site}/#opportunities"),
         f'<p align="center">\n{buttons}\n</p>',
         ui("footer", f"{prof['handle']} · {prof['footer']}", site),
         text_version,

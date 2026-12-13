@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 60" width="186" height="60" role="img" aria-labelledby="t585700 d585700">
-  <title id="t585700">GitHub Profile button</title>
-  <desc id="d585700">Link button: GitHub Profile</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211 60" width="211" height="60" role="img" aria-labelledby="t131357 d131357">
+  <title id="t131357">Launch Live Lab button</title>
+  <desc id="d131357">Link button: Launch Live Lab</desc>
   <style>
 
 
@@ -10,6 +10,6 @@
     .vert { writing-mode: vertical-rl; text-orientation: upright; }
   </style>
   
-  <rect x="4" y="6" width="178" height="48" rx="6" fill="#13182B" stroke="#4A5B8C" stroke-width="1.5"/>
-  <text x="93" y="36" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#EDF2FF">GitHub Profile</text>
+  <rect x="4" y="6" width="203" height="48" rx="6" fill="#74428A" stroke="#74428A" stroke-width="1.5"/>
+  <text x="106" y="36" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#FFF6F7">Launch Live Lab</text>
 </svg>

@@ -9,22 +9,22 @@
 </a>
 
 <p align="center">
-<a href="https://yorusig.github.io/#projects">
+<a href="https://yorusig.github.io/#lab">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-workshop-dark.svg">
-  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See What I'm Building">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-lab-dark.svg">
+  <img src="assets/ui/btn-lab-light.svg" height="46" alt="Launch Live Lab">
 </picture>
 </a>
-<a href="https://github.com/YoruSig">
+<a href="https://yorusig.github.io/#opportunities">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-github-dark.svg">
-  <img src="assets/ui/btn-github-light.svg" height="46" alt="GitHub Profile">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-opportunities-dark.svg">
+  <img src="assets/ui/btn-opportunities-light.svg" height="46" alt="Work With Me">
 </picture>
 </a>
 <a href="https://yorusig.github.io">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-site-dark.svg">
-  <img src="assets/ui/btn-site-light.svg" height="46" alt="Visit the Website">
+  <img src="assets/ui/btn-site-light.svg" height="46" alt="Visit Portfolio">
 </picture>
 </a>
 </p>
@@ -146,7 +146,7 @@
   <img src="assets/ui/divider-light.svg" width="100%" alt="Seigaiha wave divider">
 </picture>
 
-<a href="https://github.com/YoruSig">
+<a href="https://yorusig.github.io/#opportunities">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/connect-dark.svg">
   <img src="assets/ui/connect-light.svg" width="100%" alt="縁 Open a Conversation: Interested in GANs, cognitive models, quant ML, or local AI? Let's talk on GitHub.">
@@ -154,22 +154,22 @@
 </a>
 
 <p align="center">
-<a href="https://yorusig.github.io/#projects">
+<a href="https://yorusig.github.io/#lab">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-workshop-dark.svg">
-  <img src="assets/ui/btn-workshop-light.svg" height="46" alt="See What I'm Building">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-lab-dark.svg">
+  <img src="assets/ui/btn-lab-light.svg" height="46" alt="Launch Live Lab">
 </picture>
 </a>
-<a href="https://github.com/YoruSig">
+<a href="https://yorusig.github.io/#opportunities">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-github-dark.svg">
-  <img src="assets/ui/btn-github-light.svg" height="46" alt="GitHub Profile">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-opportunities-dark.svg">
+  <img src="assets/ui/btn-opportunities-light.svg" height="46" alt="Work With Me">
 </picture>
 </a>
 <a href="https://yorusig.github.io">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ui/btn-site-dark.svg">
-  <img src="assets/ui/btn-site-light.svg" height="46" alt="Visit the Website">
+  <img src="assets/ui/btn-site-light.svg" height="46" alt="Visit Portfolio">
 </picture>
 </a>
 </p>
@@ -226,5 +226,6 @@
   <li><strong>Cognition</strong>: Computational models of memory, attention and bounded agent reasoning.</li>
   <li><strong>Systems</strong>: Local-first AI tools: Yoru and Shikigami built for your own hardware.</li>
 </ul>
-<p><strong>Connect.</strong> Interested in GANs, cognitive models, quant ML, or local AI? Let's talk on GitHub. <a href="https://yorusig.github.io">Website</a> · <a href="https://github.com/YoruSig">GitHub</a></p>
+<p><strong>Interactive Showcase.</strong> Try the playable Yoru terminal, GAN regime simulator, and Shikigami memory graph in the <a href="https://yorusig.github.io/#lab">Live Lab</a>, or explore <a href="https://yorusig.github.io/#opportunities">Opportunities &amp; Edge</a>.</p>
+<p><strong>Connect.</strong> Interested in GANs, cognitive models, quant ML, or local AI? Let's talk on GitHub. <a href="https://yorusig.github.io">Website</a> · <a href="https://yorusig.github.io/#opportunities">Work With Me</a> · <a href="https://github.com/YoruSig">GitHub</a></p>
 </details>
