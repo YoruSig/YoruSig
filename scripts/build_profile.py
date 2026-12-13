@@ -55,7 +55,33 @@ MINCHO_FALLBACK = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia
 
 BRUSH = ("M2 12.5C24 6.2 70 3.6 118 4.4c30 .5 56 2.4 72 4.6 4 .6 7 1.6 8 2.8-9 .9-30 1.5-52 2.4"
          "-34 1.4-72 2.6-104 4.2-15 .8-32 .4-40-5.9Z")
-PETAL = "c 6 -8, 16 -6, 18 2 c -8 6, -16 4, -18 -2 Z"
+PETAL = "c -6 -4, -6 -12, -2 -16 l 2 4 l 2 -4 c 4 4, 4 12, -2 16 Z"
+MOMIJI = ("M0 6 C-4 2 -11 3 -14 0 C-10 -2 -7 -3 -5 -2 C-9 -6 -12 -12 -11 -16 C-7 -12 -4 -9 -2 -6 "
+          "C-3 -12 -2 -18 0 -22 C2 -18 3 -12 2 -6 C4 -9 7 -12 11 -16 C12 -12 9 -6 5 -2 "
+          "C7 -3 10 -2 14 0 C11 3 4 2 0 6 Z")
+ENSO = ("M 72 -44 C 46 -78, -14 -86, -54 -56 C -92 -26, -96 36, -62 68 C -28 100, 36 96, 68 62 "
+        "C 88 40, 96 8, 86 -20 C 78 -6, 72 24, 54 46 C 28 76, -24 80, -50 52 C -76 24, -72 -24, "
+        "-40 -48 C -10 -70, 40 -66, 62 -36 C 67 -30, 76 -38, 72 -44 Z")
+
+
+def sakura_blossom(cx: float, cy: float, r: float, fill: str, core: str, opacity: float = 0.88) -> str:
+    """Render a 5-petal notched sakura flower centered at (cx, cy)."""
+    petals_svg = []
+    for deg in (0, 72, 144, 216, 288):
+        petals_svg.append(
+            f'<path d="M0 0 C{-r * 0.42:.1f} {-r * 0.34:.1f}, {-r * 0.38:.1f} {-r * 0.9:.1f}, {-r * 0.14:.1f} {-r:.1f} '
+            f'L0 {-r * 0.78:.1f} L{r * 0.14:.1f} {-r:.1f} '
+            f'C{r * 0.38:.1f} {-r * 0.9:.1f}, {r * 0.42:.1f} {-r * 0.34:.1f}, 0 0 Z" '
+            f'transform="rotate({deg})"/>'
+        )
+    return (
+        f'<g transform="translate({cx:.1f} {cy:.1f})" opacity="{opacity:.2f}">'
+        f'<g fill="{fill}">{"".join(petals_svg)}</g>'
+        f'<circle cx="0" cy="0" r="{r * 0.18:.1f}" fill="{core}"/>'
+        f'<circle cx="{-r * 0.22:.1f}" cy="{-r * 0.16:.1f}" r="{r * 0.06:.1f}" fill="{core}" opacity="0.8"/>'
+        f'<circle cx="{r * 0.22:.1f}" cy="{-r * 0.14:.1f}" r="{r * 0.06:.1f}" fill="{core}" opacity="0.8"/>'
+        f'</g>'
+    )
 
 
 def load(name: str) -> dict:
@@ -386,6 +412,11 @@ def hero(p: dict, prof: dict) -> Svg:
         f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0"/>'
         f'<stop offset="50%" stop-color="{p["accent2"]}" stop-opacity="0.10"/>'
         f'<stop offset="100%" stop-color="{p["accent2"]}" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="lakegrad" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0.18"/>'
+        f'<stop offset="55%" stop-color="{p["accent1"]}" stop-opacity="0.08"/>'
+        f'<stop offset="100%" stop-color="{p["canvas"]}" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="lakemirror"><rect x="10" y="246" width="340" height="122"/></clipPath>'
     )
     svg.add(f'  <g clip-path="url(#sheetclip)">'
             f'<path d="M0 98 H{W} V620 H0 Z" fill="url(#sg)" opacity="0.08" mask="url(#sgmask)"/></g>')
@@ -490,36 +521,91 @@ def hero(p: dict, prof: dict) -> Svg:
     svg.add(f'  <text x="64" y="564" class="mono" font-size="14" fill="{p["text2"]}">'
             f'{x(prof["site"].replace("https://", ""))}  ·  {x(prof["github"].replace("https://", ""))}</text>')
 
-    # Shinkai Cinema Poster Art Frame (Moonlight bloom + Fuji + Torii + Anamorphic flare + Bokeh + Petals)
+    # Painted Japanese Shinkai + Sumi-e Poster Frame
+    # (Overhanging Sakura branch + Moonlit Fuji & mist + Vermilion Torii + True Mirrored Lake Reflection + Momiji leaf)
     fx, fy, fw, fh = 756, 124, 384, 468
+    is_dark = p is PALETTES["dark"]
+    branch_ink = "#3D2B38" if is_dark else "#4E3440"
+    blossom_core = "#FFD1DC" if is_dark else "#FFF6F7"
+
+    # Subtle outer overhanging sakura twig sweeping from right edge below header pill
+    svg.add(
+        f'  <g clip-path="url(#sheetclip)" aria-hidden="true" opacity="{"0.68" if is_dark else "0.78"}">'
+        f'<path d="M1212 96 C1180 112, 1148 128, 1106 140 C1136 134, 1172 118, 1212 108 Z" fill="{branch_ink}" opacity="0.72"/>'
+        f'<path d="M1168 120 C1148 140, 1130 152, 1104 162" fill="none" stroke="{branch_ink}" stroke-width="2.2" stroke-linecap="round" opacity="0.62"/>'
+        f'{sakura_blossom(1176, 112, 11.5, p["petal"], blossom_core, 0.85)}'
+        f'{sakura_blossom(1148, 134, 9.5, p["petal"], blossom_core, 0.78)}'
+        f'{sakura_blossom(1174, 154, 8, p["accent1"], blossom_core, 0.72)}'
+        f'</g>'
+    )
+
     card(svg, fx, fy, fw, fh, fill=p["surface"], rx=16)
     svg.defs.append(f'<clipPath id="frame"><rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="16"/></clipPath>')
     svg.add(f'  <g clip-path="url(#frame)" aria-hidden="true">'
-            f'<circle cx="{fx + fw / 2:.0f}" cy="{fy + 148}" r="160" fill="url(#moonbloom)"/></g>')
-    svg.add(f'  <text x="{fx + 28}" y="{fy + 28}" class="min vert" font-weight="400" font-size="13.5" letter-spacing="4" '
+            f'<circle cx="{fx + fw / 2:.0f}" cy="{fy + 148}" r="168" fill="url(#moonbloom)"/></g>')
+    svg.add(f'  <text x="{fx + fw - 26}" y="{fy + 28}" class="min vert" font-weight="400" font-size="13.5" letter-spacing="4" '
             f'fill="{p["text2"]}">{svg.m(h["marginalia"], 400)}</text>')
     s, ex, ey = 0.92, fx + fw / 2 - 165, fy + 18
     svg.add(
-        f'  <g transform="translate({ex:.0f} {ey}) scale({s})" aria-hidden="true">'
-        f'<circle cx="180" cy="154" r="136" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8"/>'
-        f'<circle cx="180" cy="154" r="108" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.34" stroke-width="1"/>'
-        f'<path d="M206 70a70 70 0 1 0 54 114 58 58 0 0 1-54-114Z" fill="{p["text"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-width="2"/>'
-        f'<path class="flare-beam" d="M12 138 H348 V142 H12 Z" fill="url(#flare)"/>'
-        f'<path d="M22 246 L112 184 L154 196 L180 176 L206 196 L248 184 L338 246 Z" fill="{p["accent2"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-opacity="0.42" stroke-width="1.2"/>'
-        f'<g fill="{p["seal"]}" fill-opacity="0.92">'
+        f'  <g clip-path="url(#frame)" aria-hidden="true">'
+        f'<g transform="translate({ex:.0f} {ey}) scale({s})">'
+        # Celestial orbital circles + crescent moon + anamorphic flare
+        f'<circle cx="180" cy="146" r="134" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="6 8"/>'
+        f'<circle cx="180" cy="146" r="106" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.30" stroke-width="1"/>'
+        f'<path d="M206 66a68 68 0 1 0 52 110 56 56 0 0 1-52-110Z" fill="{p["text"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-width="2"/>'
+        f'<path class="flare-beam" d="M12 134 H348 V138 H12 Z" fill="url(#flare)"/>'
+        # Distant sumi-e ink-wash mountain ridge + Mount Fuji silhouette + mist ribbon
+        f'<path d="M8 246 Q 62 198, 118 214 T 242 204 T 352 246 Z" fill="{p["text2"]}" fill-opacity="{"0.14" if is_dark else "0.10"}"/>'
+        f'<path d="M22 246 L112 184 L154 196 L180 174 L206 196 L248 184 L338 246 Z" fill="{p["accent2"]}" fill-opacity="0.18" stroke="{p["accent2"]}" stroke-opacity="0.45" stroke-width="1.2"/>'
+        f'<path d="M168 186 L180 174 L192 186 Q180 183 168 186 Z" fill="{p["text"]}" fill-opacity="0.38"/>'
+        f'<path d="M14 238 Q 96 226, 180 236 T 346 234 L346 246 L14 246 Z" fill="{p["accent1"]}" fill-opacity="0.10"/>'
+        # Vermilion Torii gate on the shoreline
+        f'<g fill="{p["seal"]}" fill-opacity="0.94">'
         f'<path d="M126 198 Q180 190 234 198 L230 205 Q180 199 130 205 Z"/>'
-        f'<path d="M139 213 H221 V218 H139 Z M150 203 H156.5 V248 H150 Z M203.5 203 H210 V248 H203.5 Z M177 202 H183 V214 H177 Z"/></g>'
-        f'<path d="M28 254 Q 104 226, 180 254 T 332 254" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.65" stroke-width="1.8"/>'
-        f'<path d="M18 274 Q 98 246, 180 274 T 342 274" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.4"/>'
-        f'<line x1="146" y1="288" x2="214" y2="288" stroke="{p["accent1"]}" stroke-opacity="0.52" stroke-width="1.6" stroke-linecap="round"/>'
-        f'<line x1="160" y1="298" x2="200" y2="298" stroke="{p["accent1"]}" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>'
-        f'<line x1="170" y1="307" x2="190" y2="307" stroke="{p["accent1"]}" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round"/>'
-        f'<g class="bokeh" fill="{p["accent1"]}" fill-opacity="0.18" stroke="{p["accent2"]}" stroke-opacity="0.26" stroke-width="0.8">'
-        f'<circle cx="88" cy="112" r="11"/><circle cx="276" cy="128" r="14"/><circle cx="114" cy="222" r="8"/><circle cx="256" cy="216" r="10"/></g>'
-        f'<circle cx="248" cy="88" r="2.6" fill="{p["accent2"]}"/><circle cx="104" cy="134" r="2" fill="{p["accent1"]}"/>'
-        f'<circle cx="282" cy="194" r="2.2" fill="{p["accent2"]}"/><circle cx="138" cy="76" r="1.8" fill="{p["accent2"]}"/></g>'
+        f'<path d="M139 213 H221 V218 H139 Z M150 203 H156.5 V246 H150 Z M203.5 203 H210 V246 H203.5 Z M177 202 H183 V214 H177 Z"/></g>'
+        # Water shoreline & True Mirrored Lake Reflection (inverted Torii, Fuji & Moon + shimmering ripples)
+        f'<line x1="16" y1="246" x2="344" y2="246" stroke="{p["accent2"]}" stroke-opacity="0.58" stroke-width="1.4"/>'
+        f'<g clip-path="url(#lakemirror)">'
+        f'<path d="M10 246 H350 V368 H10 Z" fill="url(#lakegrad)"/>'
+        f'<g transform="translate(0 423) scale(1 -0.72)" opacity="{"0.54" if is_dark else "0.44"}">'
+        f'<path d="M206 66a68 68 0 1 0 52 110 56 56 0 0 1-52-110Z" fill="{p["accent2"]}" fill-opacity="0.24"/>'
+        f'<path d="M22 246 L112 184 L154 196 L180 174 L206 196 L248 184 L338 246 Z" fill="{p["accent2"]}" fill-opacity="0.24"/>'
+        f'<g fill="{p["seal"]}" fill-opacity="0.72">'
+        f'<path d="M126 198 Q180 190 234 198 L230 205 Q180 199 130 205 Z"/>'
+        f'<path d="M139 213 H221 V218 H139 Z M150 203 H156.5 V246 H150 Z M203.5 203 H210 V246 H203.5 Z M177 202 H183 V214 H177 Z"/></g>'
+        f'</g>'
+        # Animated horizontal shimmer ripples slicing across the water mirror
+        f'<g fill="none" stroke-linecap="round">'
+        f'<line class="water-ripple wr1" x1="88" y1="258" x2="272" y2="258" stroke="{p["accent2"]}" stroke-opacity="0.56" stroke-width="1.7"/>'
+        f'<line class="water-ripple wr2" x1="112" y1="270" x2="248" y2="270" stroke="{p["accent1"]}" stroke-opacity="0.54" stroke-width="1.6"/>'
+        f'<line class="water-ripple wr1" x1="126" y1="283" x2="234" y2="283" stroke="{p["seal"]}" stroke-opacity="0.48" stroke-width="1.8"/>'
+        f'<line class="water-ripple wr3" x1="142" y1="296" x2="218" y2="296" stroke="{p["accent2"]}" stroke-opacity="0.46" stroke-width="1.5"/>'
+        f'<line class="water-ripple wr2" x1="154" y1="309" x2="206" y2="309" stroke="{p["accent1"]}" stroke-opacity="0.42" stroke-width="1.4"/>'
+        f'<line class="water-ripple wr1" x1="164" y1="322" x2="196" y2="322" stroke="{p["accent2"]}" stroke-opacity="0.34" stroke-width="1.2"/>'
+        f'<ellipse cx="104" cy="294" rx="28" ry="6" stroke="{p["accent2"]}" stroke-opacity="0.30" stroke-width="1"/>'
+        f'<ellipse cx="104" cy="294" rx="14" ry="3" stroke="{p["accent1"]}" stroke-opacity="0.32" stroke-width="0.9"/>'
+        f'</g></g>'
+        # Overhanging painted Sakura branch entering upper-left of the poster frame
+        f'<g class="bough-sway">'
+        f'<path d="M-24 18 C34 36, 86 58, 152 68 C118 68, 66 52, -24 30 Z" fill="{branch_ink}" opacity="0.88"/>'
+        f'<path d="M44 46 C72 68, 96 86, 126 102" fill="none" stroke="{branch_ink}" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>'
+        f'<path d="M88 60 C114 48, 134 44, 158 38" fill="none" stroke="{branch_ink}" stroke-width="2" stroke-linecap="round" opacity="0.76"/>'
+        f'{sakura_blossom(54, 48, 13.5, p["petal"], blossom_core, 0.92)}'
+        f'{sakura_blossom(96, 62, 11.5, p["petal"], blossom_core, 0.90)}'
+        f'{sakura_blossom(138, 66, 9.5, p["accent1"], blossom_core, 0.86)}'
+        f'{sakura_blossom(122, 98, 9.0, p["petal"], blossom_core, 0.84)}'
+        f'{sakura_blossom(154, 40, 8.2, p["petal"], blossom_core, 0.82)}'
+        f'</g>'
+        # Drifting crimson momiji maple leaf & subtle moonlit bokeh + stars
+        f'<g transform="translate(274 206) rotate(28) scale(0.76)" fill="{p["seal"]}" fill-opacity="0.84">'
+        f'<path d="{MOMIJI}"/></g>'
+        f'<g class="bokeh" fill="{p["accent1"]}" fill-opacity="0.16" stroke="{p["accent2"]}" stroke-opacity="0.22" stroke-width="0.8">'
+        f'<circle cx="84" cy="126" r="10"/><circle cx="278" cy="124" r="13"/><circle cx="258" cy="222" r="9"/></g>'
+        f'<circle cx="248" cy="84" r="2.6" fill="{p["accent2"]}"/><circle cx="104" cy="142" r="2" fill="{p["accent1"]}"/>'
+        f'<circle cx="282" cy="184" r="2.2" fill="{p["accent2"]}"/><circle cx="164" cy="72" r="1.8" fill="{p["accent2"]}"/>'
+        f'</g></g>'
     )
-    petals(svg, [(fx + 90, fy + 60), (fx + 250, fy + 40), (fx + 170, fy + 120), (fx + 300, fy + 150), (fx + 60, fy + 190)], "frame")
+    petals(svg, [(fx + 96, fy + 64), (fx + 252, fy + 44), (fx + 174, fy + 114), (fx + 302, fy + 148), (fx + 66, fy + 196)], "frame")
     seal_box(svg, fx + fw - 92, fy + fh - 150, 64, "夜", "YORU")
     svg.add(f'  <rect x="{fx + 24}" y="{fy + fh - 66}" width="{fw - 48}" height="1" fill="{p["hairline"]}"/>')
     cap_jp, cap = h["caption_jp"], h["caption"]
@@ -532,13 +618,19 @@ def hero(p: dict, prof: dict) -> Svg:
     # Slow cinematic anamorphic light sweep across hero canvas
     svg.add(f'  <g clip-path="url(#sheetclip)" aria-hidden="true">'
             f'<path class="cinema-sweep" d="M-260 98 L-60 98 L-180 620 L-380 620 Z" fill="url(#sweepgrad)"/></g>')
-    svg.motion_classes.update({".flare-beam", ".bokeh", ".cinema-sweep"})
+    svg.motion_classes.update({".flare-beam", ".bokeh", ".cinema-sweep", ".water-ripple", ".bough-sway"})
     svg.css_motion.append(
         "      .flare-beam { transform-box: fill-box; transform-origin: center; animation: flare 8s ease-in-out infinite; }\n"
         "      .bokeh { animation: bokeh 10s ease-in-out infinite; }\n"
         "      .cinema-sweep { animation: sweep 11s ease-in-out infinite; }\n"
+        "      .bough-sway { transform-box: fill-box; transform-origin: left top; animation: bough 9s ease-in-out infinite; }\n"
+        "      .wr1 { animation: ripple-x 6.5s ease-in-out infinite; }\n"
+        "      .wr2 { animation: ripple-x 8s ease-in-out -2.4s infinite; }\n"
+        "      .wr3 { animation: ripple-x 7.2s ease-in-out -4.1s infinite; }\n"
         "      @keyframes flare { 0%, 100% { opacity: 0.48; transform: scaleX(0.86); } 50% { opacity: 0.96; transform: scaleX(1.06); } }\n"
         "      @keyframes bokeh { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }\n"
+        "      @keyframes bough { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.6deg); } }\n"
+        "      @keyframes ripple-x { 0%, 100% { transform: translateX(-4px); opacity: 0.42; } 50% { transform: translateX(4px); opacity: 0.85; } }\n"
         "      @keyframes sweep { 0%, 60% { transform: translateX(0px); opacity: 0; } 70% { opacity: 1; }"
         " 94% { opacity: 1; } 100% { transform: translateX(1650px); opacity: 0; } }"
     )
@@ -990,12 +1082,38 @@ def footer(p: dict, prof: dict) -> Svg:
 
 
 def divider(p: dict) -> Svg:
-    svg = Svg(W, 72, "Seigaiha wave divider", "Decorative ukiyo-e wave divider.", p)
-    svg.add(f'  <g fill="none" stroke="{p["accent2"]}" stroke-opacity="0.55" stroke-width="1.6">'
-            '<path d="M0 54 Q 75 18, 150 54 T 300 54 T 450 54 T 600 54 T 750 54 T 900 54 T 1050 54 T 1200 54"/>'
-            '<path d="M0 62 Q 75 26, 150 62 T 300 62 T 450 62 T 600 62 T 750 62 T 900 62 T 1050 62 T 1200 62" stroke-opacity="0.35"/>'
-            '<path d="M-75 46 Q 0 10, 75 46 T 225 46 T 375 46 T 525 46 T 675 46 T 825 46 T 975 46 T 1125 46 T 1275 46" stroke-opacity="0.3"/>'
-            f'</g><rect x="0" y="68" width="{W}" height="1" fill="{p["accent1"]}" opacity="0.4"/>')
+    svg = Svg(W, 84, "Sumi-e ink-wash water divider", "Painted sumi-e mountain ridge, mirrored water ripples, sakura petal, and maple leaf divider.", p)
+    is_dark = p is PALETTES["dark"]
+    svg.defs.append(
+        f'<linearGradient id="div-ridge" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="{"0.28" if is_dark else "0.22"}"/>'
+        f'<stop offset="100%" stop-color="{p["accent2"]}" stop-opacity="0"/></linearGradient>'
+        f'<linearGradient id="div-refl" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{p["accent1"]}" stop-opacity="{"0.22" if is_dark else "0.16"}"/>'
+        f'<stop offset="100%" stop-color="{p["accent1"]}" stop-opacity="0"/></linearGradient>'
+    )
+    svg.add(
+        f'  <g aria-hidden="true">'
+        # Distant sumi-e mountain wash
+        f'<path d="M0 50 Q 150 18, 310 38 T 620 22 T 910 36 T 1200 46 L1200 52 L0 52 Z" fill="url(#div-ridge)"/>'
+        f'<path d="M120 52 L280 28 L390 42 L530 16 L670 40 L840 24 L1060 52 Z" fill="{p["text2"]}" fill-opacity="{"0.12" if is_dark else "0.09"}"/>'
+        # Calligraphic wet-brush water horizon
+        f'<path d="M24 52 C260 49, 540 54, 860 50 C1020 49, 1110 52, 1176 52" fill="none" stroke="{p["accent2"]}" stroke-opacity="0.58" stroke-width="1.6" stroke-linecap="round"/>'
+        # Inverted mountain reflection wash & water ripples
+        f'<path d="M120 53 L280 71 L390 61 L530 78 L670 62 L840 73 L1060 53 Z" fill="url(#div-refl)"/>'
+        f'<g fill="none" stroke-linecap="round">'
+        f'<line x1="210" y1="60" x2="360" y2="60" stroke="{p["accent2"]}" stroke-opacity="0.44" stroke-width="1.4"/>'
+        f'<line x1="450" y1="65" x2="635" y2="65" stroke="{p["accent1"]}" stroke-opacity="0.52" stroke-width="1.5"/>'
+        f'<line x1="760" y1="61" x2="925" y2="61" stroke="{p["accent2"]}" stroke-opacity="0.40" stroke-width="1.3"/>'
+        f'<line x1="505" y1="73" x2="585" y2="73" stroke="{p["accent2"]}" stroke-opacity="0.34" stroke-width="1.2"/>'
+        f'<ellipse cx="320" cy="68" rx="34" ry="5" stroke="{p["accent1"]}" stroke-opacity="0.32" stroke-width="1"/>'
+        f'</g>'
+        # Drifting notched sakura petal & crimson momiji leaf accents
+        f'<path d="M 192 40 {PETAL}" fill="{p["petal"]}" fill-opacity="0.82"/>'
+        f'<g transform="translate(996 38) rotate(24) scale(0.72)" fill="{p["seal"]}" fill-opacity="0.84">'
+        f'<path d="{MOMIJI}"/></g>'
+        f'</g>'
+    )
     return svg
 
 
@@ -1126,7 +1244,28 @@ def haiku_card(p: dict, prof: dict, hk: dict, day: dt.date) -> Svg:
     sec = prof["sections"]["haiku"]
     svg = section_sheet(p, sec, 520, sec["title"],
                         f"Haiku by {hk['poet']}: {' / '.join(hk['jp'])} ({hk['romaji']}) — {' '.join(hk['en'])}")
+    is_dark = p is PALETTES["dark"]
+    branch_ink = "#3D2B38" if is_dark else "#4E3440"
+    blossom_core = "#FFD1DC" if is_dark else "#FFF6F7"
     card(svg, 48, 156, W - 96, 320)
+    svg.defs.append(f'<clipPath id="haikucard"><rect x="48" y="156" width="{W - 96}" height="320" rx="12"/></clipPath>')
+    # Ghost zen enso brush ring behind the 句 seal + delicate overhanging sakura twig on top-left
+    svg.add(
+        f'  <g clip-path="url(#haikucard)" aria-hidden="true">'
+        f'<g transform="translate(1078 242) scale(1.18)" fill="{p["accent1"]}" fill-opacity="{"0.11" if is_dark else "0.09"}">'
+        f'<path d="{ENSO}"/>'
+        f'<circle cx="94" cy="-34" r="3.4"/><circle cx="102" cy="-22" r="2.1"/><circle cx="88" cy="-48" r="1.8"/>'
+        f'</g>'
+        f'<path d="M40 170 C74 184, 108 196, 146 204 C118 206, 80 194, 40 180 Z" fill="{branch_ink}" opacity="0.72"/>'
+        f'<path d="M74 188 C94 206, 108 222, 126 238" fill="none" stroke="{branch_ink}" stroke-width="2" stroke-linecap="round" opacity="0.65"/>'
+        f'{sakura_blossom(88, 194, 10.5, p["petal"], blossom_core, 0.85)}'
+        f'{sakura_blossom(132, 204, 8.8, p["accent1"], blossom_core, 0.80)}'
+        f'{sakura_blossom(118, 232, 8.0, p["petal"], blossom_core, 0.78)}'
+        f'<path d="M 104 398 {PETAL}" fill="{p["petal"]}" fill-opacity="0.64"/>'
+        f'<line x1="76" y1="458" x2="348" y2="458" stroke="{p["accent2"]}" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round"/>'
+        f'<line x1="126" y1="464" x2="296" y2="464" stroke="{p["accent1"]}" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round"/>'
+        f'</g>'
+    )
     # Vertical Japanese, read right to left
     for i, line in enumerate(hk["jp"]):
         cx = 300 - i * 64
