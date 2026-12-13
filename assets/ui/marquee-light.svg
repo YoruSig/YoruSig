@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-labelledby="t449841 d449841">
+  <title id="t449841">Core research and engineering capabilities</title>
+  <desc id="d449841">Core capabilities: Synthetic Market Regimes (GANs) · Computational Cognitive Models · Rust GPU Systems · Zero-Cloud Local AI · Leakage-Free Validation · MCP Agent Tooling</desc>
+  <style>
+
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .min { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+    .vert { writing-mode: vertical-rl; text-orientation: upright; }
+    @media (prefers-reduced-motion: no-preference) {
+      .mq-track { animation: mq-glide 30s linear infinite; }
+      @keyframes mq-glide { from { transform: translateX(0); } to { transform: translateX(-1565.2px); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mq-track { animation: none !important; }
+    }
+  </style>
+  <defs><clipPath id="mqclip"><rect x="1" y="1" width="1198" height="52" rx="12"/></clipPath><linearGradient id="mqfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="5%" stop-color="#fff" stop-opacity="1"/><stop offset="95%" stop-color="#fff" stop-opacity="1"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mqmask"><rect x="0" y="0" width="1200" height="54" fill="url(#mqfade)"/></mask></defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="52.5" rx="12" fill="#FCEAEE" stroke="#EBCBD3" stroke-width="1.4"/>
+  <g clip-path="url(#mqclip)" mask="url(#mqmask)"><g class="mq-track">
+    <text x="24.0" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">SYNTHETIC MARKET REGIMES (GANS)</text>
+    <text x="330.5" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="359.5" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">COMPUTATIONAL COGNITIVE MODELS</text>
+    <text x="657.0" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="686.0" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">RUST GPU SYSTEMS</text>
+    <text x="858.1" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="887.1" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">ZERO-CLOUD LOCAL AI</text>
+    <text x="1086.2" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="1115.2" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">LEAKAGE-FREE VALIDATION</text>
+    <text x="1350.0" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="1379.0" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">MCP AGENT TOOLING</text>
+    <text x="1560.2" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="1589.2" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">SYNTHETIC MARKET REGIMES (GANS)</text>
+    <text x="1895.6" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="1924.6" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">COMPUTATIONAL COGNITIVE MODELS</text>
+    <text x="2222.1" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="2251.1" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">RUST GPU SYSTEMS</text>
+    <text x="2423.3" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="2452.3" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">ZERO-CLOUD LOCAL AI</text>
+    <text x="2651.4" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="2680.4" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">LEAKAGE-FREE VALIDATION</text>
+    <text x="2915.2" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+    <text x="2944.2" y="31" class="mono" font-size="12.5" font-weight="700" letter-spacing="1.3" fill="#5E4654">MCP AGENT TOOLING</text>
+    <text x="3125.4" y="31" text-anchor="middle" class="sans" font-size="10" fill="#A8325B" aria-hidden="true">◆</text>
+  </g></g>
+</svg>

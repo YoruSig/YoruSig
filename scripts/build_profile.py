@@ -21,6 +21,7 @@ import io
 import json
 import os
 import pathlib
+import urllib.parse
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -220,21 +221,38 @@ def add_watermark(svg: Svg, ch: str, x0: float, y0: float, size: float = 230.0) 
 def sheet(svg: Svg, grain: bool = True) -> None:
     """The cinema-framed washi 'page' every section sits on."""
     p = svg.p
+    is_dark = p is PALETTES["dark"]
     svg.defs.append(f'<clipPath id="sheetclip"><rect x="0" y="0" width="{svg.w}" height="{svg.h}" rx="18"/></clipPath>')
     svg.defs.append(
-        f'<radialGradient id="sheetglow" cx="88%" cy="14%" r="55%">'
-        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="{"0.11" if p is PALETTES["dark"] else "0.07"}"/>'
-        f'<stop offset="55%" stop-color="{p["accent1"]}" stop-opacity="{"0.05" if p is PALETTES["dark"] else "0.03"}"/>'
+        f'<radialGradient id="sheetglow" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="{"0.14" if is_dark else "0.08"}"/>'
+        f'<stop offset="55%" stop-color="{p["accent1"]}" stop-opacity="{"0.06" if is_dark else "0.035"}"/>'
         f'<stop offset="100%" stop-color="{p["canvas"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="sheetglow2" cx="50%" cy="50%" r="50%">'
+        f'<stop offset="0%" stop-color="{p["accent1"]}" stop-opacity="{"0.11" if is_dark else "0.06"}"/>'
+        f'<stop offset="100%" stop-color="{p["canvas"]}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="toprim" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{p["accent2"]}" stop-opacity="0"/>'
+        f'<stop offset="35%" stop-color="{p["accent2"]}" stop-opacity="{"0.55" if is_dark else "0.38"}"/>'
+        f'<stop offset="65%" stop-color="{p["accent1"]}" stop-opacity="{"0.55" if is_dark else "0.38"}"/>'
+        f'<stop offset="100%" stop-color="{p["accent1"]}" stop-opacity="0"/></linearGradient>'
     )
     svg.add(f'  <rect x="0" y="0" width="{svg.w}" height="{svg.h}" rx="18" fill="{p["canvas"]}" '
             f'stroke="{p["hairline"]}" stroke-width="1.5"/>')
-    # Ambient cinema moonlight bloom (drawn as <circle>, not <rect>, so WCAG rect background detection stays exact)
+    # Ambient cinema moonlight + sakura blooms & bokeh (drawn as <circle>/<path> so WCAG rect detection stays exact)
+    bokeh = (
+        f'<circle cx="{svg.w * 0.14:.0f}" cy="{svg.h * 0.28:.0f}" r="26" fill="{p["accent1"]}" fill-opacity="{"0.055" if is_dark else "0.04"}"/>'
+        f'<circle cx="{svg.w * 0.72:.0f}" cy="{svg.h * 0.78:.0f}" r="34" fill="{p["accent2"]}" fill-opacity="{"0.05" if is_dark else "0.035"}"/>'
+        f'<circle cx="{svg.w * 0.91:.0f}" cy="{svg.h * 0.56:.0f}" r="18" fill="{p["accent1"]}" fill-opacity="{"0.06" if is_dark else "0.045"}"/>'
+    )
     svg.add(f'  <g clip-path="url(#sheetclip)" aria-hidden="true">'
             f'<circle cx="{svg.w * 0.86:.0f}" cy="{min(svg.h * 0.25, 160):.0f}" r="{max(svg.w * 0.48, 420):.0f}" fill="url(#sheetglow)"/>'
+            f'<circle cx="{svg.w * 0.12:.0f}" cy="{svg.h * 0.88:.0f}" r="{max(svg.w * 0.36, 300):.0f}" fill="url(#sheetglow2)"/>'
+            f'{bokeh}'
+            f'<path d="M24 1 H{svg.w - 24}" stroke="url(#toprim)" stroke-width="2" fill="none"/>'
             f'<path d="M18 32 V18 H32 M{svg.w - 32} 18 H{svg.w - 18} V32 '
             f'M18 {svg.h - 32} V{svg.h - 18} H32 M{svg.w - 32} {svg.h - 18} H{svg.w - 18} V{svg.h - 32}" '
-            f'fill="none" stroke="{p["accent2"]}" stroke-opacity="0.35" stroke-width="1.4"/></g>')
+            f'fill="none" stroke="{p["accent2"]}" stroke-opacity="0.38" stroke-width="1.4"/></g>')
     if grain:
         svg.defs.append(
             '<filter id="grain" x="0" y="0" width="100%" height="100%">'
@@ -248,10 +266,13 @@ def sheet(svg: Svg, grain: bool = True) -> None:
 
 def card(svg: Svg, cx: float, cy: float, w: float, h: float, fill: str | None = None, rx: int = 12) -> None:
     p = svg.p
-    svg.add(f'  <rect x="{cx}" y="{cy + 4}" width="{w}" height="{h}" rx="{rx}" fill="{p["shadow"]}" '
-            f'fill-opacity="0.05"/>')
+    is_dark = p is PALETTES["dark"]
+    svg.add(f'  <rect x="{cx}" y="{cy + 5}" width="{w}" height="{h}" rx="{rx}" fill="{p["shadow"]}" '
+            f'fill-opacity="{"0.22" if is_dark else "0.06"}"/>')
     svg.add(f'  <rect x="{cx}" y="{cy}" width="{w}" height="{h}" rx="{rx}" fill="{fill or p["surface"]}" '
-            f'stroke="{p["hairline"]}" stroke-width="1.2"/>')
+            f'stroke="{p["hairline"]}" stroke-width="1.25"/>')
+    svg.add(f'  <path d="M{cx + rx} {cy + 0.8} H{cx + w - rx}" stroke="{p["strong"]}" '
+            f'stroke-opacity="{"0.35" if is_dark else "0.22"}" stroke-width="1" fill="none"/>')
 
 
 def chip(svg: Svg, cx: float, cy: float, label: str, size: int = 14) -> float:
@@ -384,14 +405,14 @@ def hero(p: dict, prof: dict) -> Svg:
             f'fill="{p["seal_ink"]}">{svg.m("夜")}</text>')
     svg.add(f'  <text x="90" y="65" class="sans" font-size="20" font-weight="700" fill="{p["text"]}">{x(prof["handle"])}</text>')
     svg.add(f'  <text x="90" y="83" class="sans" font-size="12" letter-spacing="2" fill="{p["text2"]}">ヨルシグ</text>')
-    nav = ["Overview", "Projects", "Stack", "Focus", "Connect"]
-    nx = 470
+    nav = ["Overview", "Projects", "Lab", "Stack", "Opportunities", "Connect"]
+    nx = 384
     for i, item in enumerate(nav):
-        color = p["accent1"] if i == 1 else p["text"]
-        svg.add(f'  <text x="{nx}" y="71" class="sans" font-size="15" font-weight="500" fill="{color}">{item}</text>')
-        if i == 1:
-            svg.add(f'  <rect x="{nx}" y="81" width="{text_width(item, 15):.0f}" height="2" fill="{p["accent1"]}"/>')
-        nx += text_width(item, 15) + 30
+        color = p["accent1"] if i == 2 else p["text"]
+        svg.add(f'  <text x="{nx:.0f}" y="71" class="sans" font-size="14.5" font-weight="500" fill="{color}">{item}</text>')
+        if i == 2:
+            svg.add(f'  <rect x="{nx:.0f}" y="81" width="{text_width(item, 14.5):.0f}" height="2" fill="{p["accent1"]}"/>')
+        nx += text_width(item, 14.5) + 28
     pill_w = text_width(p["name"], 14, bold=True) + 46
     px0 = W - 40 - pill_w
     svg.add(f'  <rect x="{px0:.0f}" y="44" width="{pill_w:.0f}" height="40" rx="5" fill="{p["surface"]}" '
@@ -624,6 +645,225 @@ def flagship(p: dict, prof: dict) -> Svg:
         tx = cx + 28
         for tag in f["tags"]:
             tx += chip(svg, tx, cy + ch - 52, tag) + 8
+    return svg
+
+
+def marquee(p: dict, prof: dict) -> Svg:
+    items = prof["marquee"]
+    desc = "Core capabilities: " + " · ".join(items)
+    svg = Svg(W, 54, "Core research and engineering capabilities", desc, p)
+    svg.defs.append(
+        '<clipPath id="mqclip"><rect x="1" y="1" width="1198" height="52" rx="12"/></clipPath>'
+        '<linearGradient id="mqfade" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0%" stop-color="#fff" stop-opacity="0"/>'
+        '<stop offset="5%" stop-color="#fff" stop-opacity="1"/>'
+        '<stop offset="95%" stop-color="#fff" stop-opacity="1"/>'
+        '<stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        '<mask id="mqmask"><rect x="0" y="0" width="1200" height="54" fill="url(#mqfade)"/></mask>'
+    )
+    svg.add(f'  <rect x="0.75" y="0.75" width="{W - 1.5}" height="52.5" rx="12" fill="{p["surface"]}" '
+            f'stroke="{p["hairline"]}" stroke-width="1.4"/>')
+    cursor = 0.0
+    offsets = []
+    for item in items:
+        label = item.upper()
+        lw = text_width(label, 12.5, "mono") + len(label) * 1.45
+        offsets.append((label, cursor, lw))
+        cursor += lw + 58
+    track_w = cursor
+    parts = ['  <g clip-path="url(#mqclip)" mask="url(#mqmask)"><g class="mq-track">']
+    for rep in (0, 1):
+        base = 24.0 + rep * track_w
+        for label, ox, lw in offsets:
+            tx = base + ox
+            parts.append(
+                f'    <text x="{tx:.1f}" y="31" class="mono" font-size="12.5" font-weight="700" '
+                f'letter-spacing="1.3" fill="{p["text2"]}">{x(label)}</text>'
+            )
+            dx = tx + lw + 29
+            parts.append(
+                f'    <text x="{dx:.1f}" y="31" text-anchor="middle" class="sans" font-size="10" '
+                f'fill="{p["accent1"]}" aria-hidden="true">◆</text>'
+            )
+    parts.append("  </g></g>")
+    svg.add("\n".join(parts))
+    svg.motion_classes.add(".mq-track")
+    svg.css_motion.append(
+        f"      .mq-track {{ animation: mq-glide 30s linear infinite; }}\n"
+        f"      @keyframes mq-glide {{ from {{ transform: translateX(0); }} to {{ transform: translateX(-{track_w:.1f}px); }} }}"
+    )
+    return svg
+
+
+def live_lab(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["lab"]
+    svg = section_sheet(
+        p, sec, 506, sec["title"],
+        "Animated preview of the interactive Live Lab at yorusig.github.io/#lab: "
+        "Yoru AI-native terminal, GAN synthetic market-regime simulator, and Shikigami local cognitive memory graph."
+    )
+    cw, gap, cy, ch = 356, 18, 156, 276
+
+    # Panel 01: Yoru Terminal Preview
+    x1 = 48
+    card(svg, x1, cy, cw, ch)
+    svg.add(f'  <circle cx="{x1 + 22}" cy="{cy + 21}" r="4.5" fill="{p["seal"]}"/>')
+    svg.add(f'  <circle cx="{x1 + 36}" cy="{cy + 21}" r="4.5" fill="{p["accent1"]}"/>')
+    svg.add(f'  <circle cx="{x1 + 50}" cy="{cy + 21}" r="4.5" fill="{p["accent2"]}"/>')
+    svg.add(f'  <text x="{x1 + 66}" y="{cy + 25}" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="{p["text"]}">01 · YORU TERMINAL</text>')
+    svg.add(f'  <rect x="{x1 + 16}" y="{cy + 40}" width="{cw - 32}" height="176" rx="8" fill="{p["canvas"]}" stroke="{p["hairline"]}" stroke-width="1"/>')
+    svg.add(f'  <text x="{x1 + 28}" y="{cy + 64}" class="mono" font-size="12" font-weight="700" fill="{p["accent2"]}">yoru@local ❯ yoru plot --regime</text>')
+    svg.add(f'  <text x="{x1 + 28}" y="{cy + 84}" class="mono" font-size="11" fill="{p["accent1"]}">[conceptual GAN stress curve]</text>')
+    svg.add(
+        f'  <path d="M{x1 + 30} {cy + 128} L{x1 + 68} {cy + 114} L{x1 + 106} {cy + 124} L{x1 + 148} {cy + 100} '
+        f'L{x1 + 190} {cy + 118} L{x1 + 236} {cy + 96} L{x1 + 284} {cy + 112} L{x1 + 324} {cy + 104}" '
+        f'fill="none" stroke="{p["accent2"]}" stroke-width="2" stroke-linecap="round"/>'
+        f'  <path d="M{x1 + 30} {cy + 138} L{x1 + 68} {cy + 126} L{x1 + 106} {cy + 136} L{x1 + 148} {cy + 116} '
+        f'L{x1 + 190} {cy + 132} L{x1 + 236} {cy + 112} L{x1 + 284} {cy + 126} L{x1 + 324} {cy + 120}" '
+        f'fill="none" stroke="{p["accent1"]}" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="4 3"/>'
+    )
+    svg.add(f'  <text x="{x1 + 28}" y="{cy + 158}" class="mono" font-size="11.5" fill="{p["text2"]}">vol: ▁▂▃▂▄▆█▇▅▃▂▁ (preview)</text>')
+    svg.add(f'  <text x="{x1 + 28}" y="{cy + 182}" class="mono" font-size="12" font-weight="700" fill="{p["accent2"]}">yoru@local ❯ shikigami recall</text>')
+    svg.add(f'  <text x="{x1 + 28}" y="{cy + 202}" class="mono" font-size="11.5" fill="{p["text"]}">0 ms cloud · local vector graph <tspan class="lab-caret">▍</tspan></text>')
+    svg.add(f'  <text x="{x1 + 18}" y="{cy + 240}" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">Playable AI-native shell</text>')
+    svg.add(f'  <text x="{x1 + 18}" y="{cy + 260}" class="sans" font-size="12.5" fill="{p["text2"]}">History · Tab complete · Live themes</text>')
+
+    # Panel 02: GAN Synthetic Market Regime Visualizer Preview
+    x2 = x1 + cw + gap
+    card(svg, x2, cy, cw, ch)
+    svg.add(f'  <text x="{x2 + 18}" y="{cy + 25}" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="{p["text"]}">02 · GAN REGIME SIM</text>')
+    svg.add(f'  <text x="{x2 + cw - 18}" y="{cy + 25}" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{p["accent1"]}">TAIL SHOCK</text>')
+    px, py, pw, ph = x2 + 16, cy + 40, cw - 32, 176
+    svg.add(f'  <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="8" fill="{p["canvas"]}" stroke="{p["hairline"]}" stroke-width="1"/>')
+    for gy in (py + 36, py + 82, py + 128):
+        svg.add(f'  <path d="M{px + 12} {gy} H{px + pw - 12}" stroke="{p["hairline"]}" stroke-opacity="0.7" stroke-width="1"/>')
+    # Quantile 10-90% envelope polygon
+    svg.add(
+        f'  <polygon points="{px + 16},{py + 82} {px + 64},{py + 62} {px + 118},{py + 52} {px + 168},{py + 66} '
+        f'{px + 218},{py + 46} {px + 268},{py + 42} {px + 308},{py + 34} '
+        f'{px + 308},{py + 126} {px + 268},{py + 132} {px + 218},{py + 142} {px + 168},{py + 150} '
+        f'{px + 118},{py + 124} {px + 64},{py + 106} {px + 16},{py + 82}" '
+        f'fill="{p["accent2"]}" fill-opacity="0.16"/>'
+    )
+    # Conceptual synthetic ensemble paths
+    ensemble = [
+        [(16, 82), (64, 70), (118, 60), (168, 92), (218, 76), (268, 58), (308, 48)],
+        [(16, 82), (64, 94), (118, 108), (168, 142), (218, 128), (268, 118), (308, 106)],
+        [(16, 82), (64, 66), (118, 78), (168, 114), (218, 96), (268, 82), (308, 72)],
+        [(16, 82), (64, 88), (118, 72), (168, 126), (218, 118), (268, 98), (308, 114)],
+        [(16, 82), (64, 76), (118, 98), (168, 134), (218, 106), (268, 90), (308, 86)],
+        [(16, 82), (64, 60), (118, 54), (168, 78), (218, 64), (268, 50), (308, 40)],
+    ]
+    for pts in ensemble:
+        d = " ".join(f"{'M' if i == 0 else 'L'}{px + ox} {py + oy}" for i, (ox, oy) in enumerate(pts))
+        svg.add(f'  <path d="{d}" fill="none" stroke="{p["accent1"]}" stroke-opacity="0.52" stroke-width="1.25"/>')
+    med_d = (f"M{px + 16} {py + 82} L{px + 64} {py + 78} L{px + 118} {py + 82} L{px + 168} {py + 108} "
+             f"L{px + 218} {py + 94} L{px + 268} {py + 84} L{px + 308} {py + 76}")
+    svg.add(f'  <path class="gan-median" d="{med_d}" fill="none" stroke="{p["accent2"]}" stroke-width="2.5" stroke-linecap="round"/>')
+    svg.add(f'  <text x="{px + 14}" y="{py + ph - 10}" class="mono" font-size="11" fill="{p["accent2"]}">24 synthetic paths · 10–90% quantile band</text>')
+    svg.add(f'  <text x="{x2 + 18}" y="{cy + 240}" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">Synthetic regime visualizer</text>')
+    svg.add(f'  <text x="{x2 + 18}" y="{cy + 260}" class="sans" font-size="12.5" fill="{p["text2"]}">Calm · Vol Cluster · Tail Shock · Revert</text>')
+
+    # Panel 03: Shikigami Cognitive Memory Graph Preview
+    x3 = x2 + cw + gap
+    card(svg, x3, cy, cw, ch)
+    svg.add(f'  <text x="{x3 + 18}" y="{cy + 25}" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="{p["text"]}">03 · SHIKIGAMI GRAPH</text>')
+    svg.add(f'  <text x="{x3 + cw - 18}" y="{cy + 25}" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{p["accent2"]}">LOCAL MCP</text>')
+    gx, gy0, gw, gh = x3 + 16, cy + 40, cw - 32, 176
+    svg.add(f'  <rect x="{gx}" y="{gy0}" width="{gw}" height="{gh}" rx="8" fill="{p["canvas"]}" stroke="{p["hairline"]}" stroke-width="1"/>')
+    nodes = {
+        "core": (gx + 162, gy0 + 84, "Core", p["accent1"], 9, 14),
+        "kfold": (gx + 54, gy0 + 34, "K-Fold", p["accent1"], 6.5, 13),
+        "gan": (gx + 44, gy0 + 86, "WGAN", p["accent1"], 6.5, 13),
+        "pty": (gx + 58, gy0 + 136, "Yoru PTY", p["accent1"], 6.5, 13),
+        "regime": (gx + 266, gy0 + 34, "Regime", p["accent2"], 6.5, -11),
+        "cog": (gx + 276, gy0 + 86, "Cognition", p["accent2"], 8, 15),
+        "mcp": (gx + 262, gy0 + 136, "MCP", p["text"], 6.5, 13),
+    }
+    edges = [
+        ("core", "kfold", False), ("core", "gan", False), ("core", "pty", False),
+        ("core", "regime", False), ("core", "cog", True), ("core", "mcp", False),
+        ("kfold", "regime", False), ("regime", "cog", True), ("cog", "mcp", True),
+    ]
+    for a_k, b_k, hi in edges:
+        ax, ay = nodes[a_k][0], nodes[a_k][1]
+        bx, by = nodes[b_k][0], nodes[b_k][1]
+        svg.add(f'  <line x1="{ax}" y1="{ay}" x2="{bx}" y2="{by}" stroke="{p["accent1"] if hi else p["hairline"]}" '
+                f'stroke-opacity="{"0.88" if hi else "0.8"}" stroke-width="{"2" if hi else "1.2"}"/>')
+    cx_cog, cy_cog = nodes["cog"][0], nodes["cog"][1]
+    svg.add(f'  <circle class="node-pulse" cx="{cx_cog}" cy="{cy_cog}" r="14" fill="{p["accent1"]}" fill-opacity="0.25"/>')
+    for k, (nx, ny, lbl, col, rad, dy) in nodes.items():
+        fill = col if k == "cog" else p["canvas"]
+        svg.add(f'  <circle cx="{nx}" cy="{ny}" r="{rad}" fill="{fill}" stroke="{col}" stroke-width="2"/>')
+        ly = ny + (dy - rad if dy < 0 else rad + dy)
+        svg.add(f'  <text x="{nx}" y="{ly}" text-anchor="middle" class="mono" font-size="10.5" '
+                f'font-weight="{"700" if k in ("core", "cog") else "600"}" fill="{p["text"] if k in ("core", "cog") else p["text2"]}">{lbl}</text>')
+    svg.add(f'  <text x="{x3 + 18}" y="{cy + 240}" class="sans" font-size="14" font-weight="700" fill="{p["text"]}">Cognitive memory loop</text>')
+    svg.add(f'  <text x="{x3 + 18}" y="{cy + 260}" class="sans" font-size="12.5" fill="{p["text2"]}">100% on-device · llama.cpp + Whisper</text>')
+
+    # Bottom interactive launch bar
+    svg.add(f'  <rect x="48" y="450" width="{W - 96}" height="34" rx="8" fill="{p["surface"]}" stroke="{p["accent2"]}" stroke-opacity="0.65" stroke-width="1.2"/>')
+    svg.add(f'  <text x="{W / 2:.0f}" y="472" text-anchor="middle" class="mono" font-size="13" font-weight="700" letter-spacing="0.8" '
+            f'fill="{p["accent2"]}">CONCEPTUAL PREVIEWS · CLICK ANYWHERE TO LAUNCH INTERACTIVE LIVE LAB AT YORUSIG.GITHUB.IO/#LAB →</text>')
+
+    svg.motion_classes.update({".lab-caret", ".gan-median", ".node-pulse"})
+    svg.css_motion.append(
+        "      .lab-caret { animation: lab-blink 1.1s steps(1) infinite; }\n"
+        "      @keyframes lab-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }\n"
+        "      .gan-median { stroke-dasharray: 420; animation: gan-draw 2.4s ease-out both; }\n"
+        "      @keyframes gan-draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }\n"
+        "      .node-pulse { animation: cog-pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }\n"
+        "      @keyframes cog-pulse { 0%, 100% { opacity: 0.22; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.22); } }"
+    )
+    return svg
+
+
+def opportunities_head(p: dict, prof: dict) -> Svg:
+    sec = prof["sections"]["opportunities"]
+    svg = section_sheet(
+        p, sec, 194, sec["title"],
+        "Opportunities & Edge: Quant Research & ML Roles, PhD Collaborations, Yoru & Shikigami Early Access, and Local-AI Systems Advisory."
+    )
+    svg.add(
+        f'  <text x="48" y="168" class="sans" font-size="17" fill="{p["text2"]}">Bridging PhD-level generative &amp; cognitive ML with bare-metal Rust '
+        f'and local AI. Tap any card below to open a pre-filled GitHub thread.</text>'
+    )
+    return svg
+
+
+def opportunity_card(p: dict, track: dict) -> Svg:
+    cw, ch = 590, 224
+    svg = Svg(cw, ch, track["title"], f"{track['audience']}: {track['title']} — {' '.join(track['lines'])} ({track['cta']})", p)
+    sheet(svg, grain=False)
+    svg.add(f'  <rect x="{cw - 72}" y="22" width="46" height="46" rx="8" fill="{p["surface"]}" stroke="{p["hairline"]}" stroke-width="1.2"/>')
+    svg.add(f'  <text x="{cw - 49}" y="53" text-anchor="middle" class="min" font-weight="700" font-size="23" fill="{p["accent1"]}">{svg.m(track["kanji"])}</text>')
+    svg.add(f'  <text x="32" y="42" class="mono" font-size="12" font-weight="700" letter-spacing="1.2" fill="{p["accent2"]}">{x(track["audience"])}</text>')
+    svg.add(f'  <text x="32" y="82" class="min" font-weight="700" font-size="25" fill="{p["text"]}">{svg.m(track["title"])}</text>')
+    for i, line in enumerate(track["lines"]):
+        svg.add(f'  <text x="32" y="{118 + i * 25}" class="sans" font-size="16" fill="{p["text2"]}">{x(line)}</text>')
+    cta_text = f"{track['cta']} →"
+    svg.add(f'  <text x="32" y="190" class="sans" font-size="16" font-weight="700" fill="{p["accent1"]}">{x(cta_text)}</text>')
+    svg.add(f'  <path d="M32 196 H{32 + text_width(cta_text, 16, bold=True):.0f}" stroke="{p["accent1"]}" stroke-width="1.5" fill="none"/>')
+    svg.add(f'  <text x="{cw - 30}" y="190" text-anchor="end" class="mono" font-size="11.5" fill="{p["text2"]}">PRE-FILLED ISSUE ↗</text>')
+    return svg
+
+
+def opportunities_edge(p: dict, prof: dict) -> Svg:
+    edges = prof["edge"]
+    svg = Svg(W, 224, "Why Work With Yoru", "; ".join(f"{e['title']}: {' '.join(e['lines'])}" for e in edges), p)
+    sheet(svg, grain=False)
+    svg.add(f'  <rect x="48" y="22" width="32" height="32" rx="6" fill="{p["surface"]}" stroke="{p["accent1"]}" stroke-width="1.3"/>')
+    svg.add(f'  <text x="64" y="45" text-anchor="middle" class="min" font-weight="700" font-size="18" fill="{p["accent1"]}">{svg.m("鋒")}</text>')
+    svg.add(f'  <text x="94" y="45" class="min" font-weight="700" font-size="22" fill="{p["text"]}">{svg.m("Why Work With Yoru")}</text>')
+    svg.add(f'  <text x="{W - 48}" y="43" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="{p["accent2"]}">QUICK BRIEF &amp; PRINT CV AT YORUSIG.GITHUB.IO/#OPPORTUNITIES ↗</text>')
+    cw, gap, cy, ch = 356, 18, 68, 132
+    for i, e in enumerate(edges):
+        cx = 48 + i * (cw + gap)
+        card(svg, cx, cy, cw, ch)
+        svg.add(f'  <path d="M{cx + 1.5} {cy + 10} V{cy + ch - 10}" stroke="{p["accent1"]}" stroke-width="3.5" stroke-linecap="round"/>')
+        svg.add(f'  <text x="{cx + 22}" y="{cy + 34}" class="sans" font-size="16.5" font-weight="700" fill="{p["text"]}">{x(e["title"])}</text>')
+        for j, line in enumerate(e["lines"]):
+            svg.add(f'  <text x="{cx + 22}" y="{cy + 62 + j * 22}" class="sans" font-size="14.5" fill="{p["text2"]}">{x(line)}</text>')
     return svg
 
 
@@ -922,11 +1162,15 @@ def build_static() -> list[pathlib.Path]:
                "btn-site": ("Visit Portfolio", "ghost")}
     for mode, p in PALETTES.items():
         comps = {
-            "hero": hero(p, prof), "overview": overview(p, prof), "flagship": flagship(p, prof),
-            "workshop": workshop(p, prof),
-            "stack": stack(p, prof), "now": now_card(p, prof, now), "focus": focus(p, prof),
-            "connect": connect(p, prof), "footer": footer(p, prof), "divider": divider(p),
+            "hero": hero(p, prof), "marquee": marquee(p, prof), "overview": overview(p, prof),
+            "flagship": flagship(p, prof), "lab": live_lab(p, prof), "workshop": workshop(p, prof),
+            "stack": stack(p, prof), "opp-head": opportunities_head(p, prof),
+            "opp-edge": opportunities_edge(p, prof), "now": now_card(p, prof, now),
+            "focus": focus(p, prof), "connect": connect(p, prof), "footer": footer(p, prof),
+            "divider": divider(p),
         }
+        for track in prof["opportunities"]:
+            comps[f"opp-{track['id']}"] = opportunity_card(p, track)
         for key, (label, style) in buttons.items():
             comps[key] = button(p, label, style)
         for t in prof["themes"]:
@@ -969,7 +1213,7 @@ def build_readme() -> pathlib.Path:
                 f'  <img src="{light}" {size} alt="{x(alt)}">\n</picture>')
 
     def link(block: str, href: str | None) -> str:
-        return f'<a href="{href}">\n{block}\n</a>' if href else block
+        return f'<a href="{x(href)}">\n{block}\n</a>' if href else block
 
     def ui(name: str, alt: str, href: str | None = None, **kw) -> str:
         return link(pic(f"assets/ui/{name}-light.svg", f"assets/ui/{name}-dark.svg", alt, **kw), href)
@@ -989,6 +1233,17 @@ def build_readme() -> pathlib.Path:
     ])
     seals = "\n".join(ui(f"seal-{t['id']}", f"{t['name']} theme", f"{site}/?theme={t['id']}", width="72")
                       for t in prof["themes"])
+
+    def opp_issue_url(track: dict) -> str:
+        q = urllib.parse.urlencode({"title": track["issue_title"], "body": track["issue_body"]})
+        return f"{gh}/YoruSig/issues/new?{q}"
+
+    opp_cards = [
+        ui(f"opp-{t['id']}", f"{t['title']} — {t['cta']}", opp_issue_url(t), width="49%")
+        for t in prof["opportunities"]
+    ]
+    opp_row1 = "\n".join(opp_cards[:2])
+    opp_row2 = "\n".join(opp_cards[2:4])
     def tags_html(tags: list[str]) -> str:
         return " ".join(f"<code>{x(t)}</code>" for t in tags)
 
@@ -1015,29 +1270,40 @@ def build_readme() -> pathlib.Path:
         li([f"<strong>{x(i['label'])}</strong>: {x(i['value'])}" for i in now["items"]]),
         "<p><strong>Focus Areas.</strong></p>",
         li([f"<strong>{x(f['title'])}</strong>: {x(' '.join(f['lines']))}" for f in prof["focus"]]),
-        f"<p><strong>Interactive Showcase.</strong> Try the playable Yoru terminal, GAN regime simulator, and Shikigami memory graph in the "
+        "<p><strong>Interactive Showcase.</strong> Try the playable Yoru terminal, GAN regime simulator, and Shikigami memory graph in the "
         f'<a href="{site}/#lab">Live Lab</a>, or explore <a href="{site}/#opportunities">Opportunities &amp; Edge</a>.</p>',
+        "<p><strong>Opportunities &amp; Edge.</strong></p>",
+        li([f'<strong>{x(t["title"])}</strong> ({x(t["audience"].title())}): {x(" ".join(t["lines"]))} '
+            f'<a href="{x(opp_issue_url(t))}">{x(t["cta"])}</a>' for t in prof["opportunities"]]),
+        li([f'<strong>{x(e["title"])}</strong>: {x(" ".join(e["lines"]))}' for e in prof["edge"]]),
         f"<p><strong>Connect.</strong> {x(prof['connect']['lead'])} {x(prof['connect']['lead2'])} "
         f'<a href="{site}">Website</a> · <a href="{site}/#opportunities">Work With Me</a> · <a href="{gh}">GitHub</a></p>',
         "</details>",
     ])
     blocks = [
         "<!-- Generated by scripts/build_profile.py --readme. Components live in assets/ui (--static);\n"
-        "     stats, haiku and snake are rebuilt daily by .github/workflows/profile-cards.yml on the `output` branch. -->",
+        "     haiku and snake are rebuilt daily by .github/workflows/profile-cards.yml on the `output` branch. -->",
         ui("hero", f"{prof['handle']}, {' and '.join(h['phrases'][:2])}. {' '.join(h['pitch'])} {h['availability']}.", site),
         f'<p align="center">\n{buttons}\n</p>',
         f'<p align="center">\n{seals}\n</p>\n<p align="center"><sub>Tap a seal to open '
         f'<a href="{site}">yorusig.github.io</a> in that colour theme.</sub></p>',
+        ui("marquee", "Core capabilities: " + " · ".join(prof["marquee"]), f"{site}/#lab"),
         ui("divider", "Seigaiha wave divider"),
         ui("overview", f"{sec('overview')}: {about}"),
         ui("flagship", f"{sec('flagship')}: " + " ".join(
             f"{f['name']} ({f['jp']}) — {f['tagline']} {f['status']}: " + "; ".join(a for a, _ in f["features"]) + "."
             for f in prof["flagship"]), f"{site}/#projects"),
+        ui("lab", f"{sec('lab')}: interactive browser previews of Yoru Terminal, GAN Regime Sim, and Shikigami Memory Graph",
+           f"{site}/#lab"),
         ui("workshop", f"{sec('workshop')}: " + "; ".join(f"{c['name']} ({c['status']})" for c in prof["workshop"]),
            f"{site}/#projects"),
         ui("stack", f"{sec('stack')}: " + "; ".join(f"{g['title']}: {', '.join(g['tags'])}" for g in prof["stack"])),
+        ui("opp-head", f"{sec('opportunities')}: Quant ML roles, PhD collaborations, Yoru & Shikigami early access, and Local-AI advisory",
+           f"{site}/#opportunities"),
+        f'<p align="center">\n{opp_row1}\n</p>',
+        f'<p align="center">\n{opp_row2}\n</p>',
+        ui("opp-edge", "Why Work With Yoru: " + "; ".join(e["title"] for e in prof["edge"]), f"{site}/#opportunities"),
         ui("now", f"{sec('now')}: " + "; ".join(f"{i['label']}: {i['value']}" for i in now["items"])),
-        dyn("stats", f"{sec('activity')}: contributions, streaks, repositories, stars and top languages, updated daily"),
         dyn("snake", "Contribution graph being eaten by a sakura snake"),
         dyn("haiku", f"{sec('haiku')}: a daily Kaizen haiku on self-improvement in Japanese, romaji and English, changes daily"),
         ui("focus", f"{sec('focus')}: " + "; ".join(f"{f['title']}: {' '.join(f['lines'])}" for f in prof["focus"])),

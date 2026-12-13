@@ -39,49 +39,69 @@
       "title": "What I'm Building",
       "vertical": "夢と製作"
     },
+    "lab": {
+      "kanji": "実",
+      "kicker": "ACT III · 第三幕 · Interactive Lab",
+      "title": "Experience the Craft Live",
+      "vertical": "実験と体験"
+    },
     "workshop": {
       "kanji": "創",
-      "kicker": "ACT III · 第三幕 · Research Workshop",
+      "kicker": "ACT IV · 第四幕 · Research Workshop",
       "title": "GANs, Cognition & Quant Lab",
       "vertical": "創意と実践"
     },
     "stack": {
       "kanji": "技",
-      "kicker": "ACT IV · 第四幕 · Capabilities",
+      "kicker": "ACT V · 第五幕 · Capabilities",
       "title": "Technical Stack",
       "vertical": "技術基盤"
     },
+    "opportunities": {
+      "kanji": "招",
+      "kicker": "ACT VI · 第六幕 · Work Together",
+      "title": "Opportunities & Edge",
+      "vertical": "協働と機会"
+    },
     "now": {
       "kanji": "今",
-      "kicker": "ACT V · 第五幕 · Now",
+      "kicker": "ACT VII · 第七幕 · Now",
       "title": "What I'm Doing Now",
       "vertical": "今この時"
     },
     "activity": {
       "kanji": "統",
-      "kicker": "ACT VI · 第六幕 · Activity",
+      "kicker": "ACT VII · 第七幕 · Activity",
       "title": "Signals from GitHub",
       "vertical": "記録と統計"
     },
     "haiku": {
       "kanji": "句",
-      "kicker": "ACT VII · 第七幕 · Daily Kaizen Haiku",
+      "kicker": "ACT VIII · 第八幕 · Daily Kaizen Haiku",
       "title": "Better Than Yesterday",
       "vertical": "日々精進"
     },
     "focus": {
       "kanji": "歴",
-      "kicker": "ACT VIII · 第八幕 · Focus Areas",
+      "kicker": "ACT IX · 第九幕 · Focus Areas",
       "title": "What I Work On",
       "vertical": "歩みと記録"
     },
     "connect": {
       "kanji": "縁",
-      "kicker": "ACT IX · 第九幕 · Connect",
+      "kicker": "ACT X · 第十幕 · Connect",
       "title": "Open a Conversation",
       "vertical": "ご縁と連絡"
     }
   },
+  "marquee": [
+    "Synthetic Market Regimes (GANs)",
+    "Computational Cognitive Models",
+    "Rust GPU Systems",
+    "Zero-Cloud Local AI",
+    "Leakage-Free Validation",
+    "MCP Agent Tooling"
+  ],
   "about": [
     "Yoru is a PhD student in Machine Learning and a",
     "quant ML researcher exploring two frontiers: GANs",
@@ -276,6 +296,86 @@
         "Local-first AI tools:",
         "Yoru and Shikigami built",
         "for your own hardware."
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "quant",
+      "kanji": "量",
+      "audience": "FOR QUANT FUNDS & TRADING DESKS",
+      "title": "Quant Research & ML Roles",
+      "lines": [
+        "Alpha discovery, time-series GANs for regime",
+        "stress-testing, and leakage-free Rust backtesting."
+      ],
+      "cta": "Discuss quant roles",
+      "issue_title": "[Opportunity] Quant Research / ML Role",
+      "issue_body": "Hi Yoru — reaching out regarding a Quant ML / Research opportunity (alpha research, time-series GANs, or Rust/Python backtesting).\n\n(Sent via https://github.com/YoruSig)"
+    },
+    {
+      "id": "research",
+      "kanji": "研",
+      "audience": "FOR AI LABS & ACADEMIC GROUPS",
+      "title": "PhD & Research Collaborations",
+      "lines": [
+        "Joint work on synthetic market regimes (GANs),",
+        "computational cognition, and agent memory."
+      ],
+      "cta": "Propose collaboration",
+      "issue_title": "[Collaboration] PhD / ML Research (GANs & Cognitive Models)",
+      "issue_body": "Hi Yoru — I'd love to discuss a research collaboration on synthetic market regimes (GANs), computational cognitive modeling, or agent memory.\n\n(Sent via https://github.com/YoruSig)"
+    },
+    {
+      "id": "early",
+      "kanji": "夜",
+      "audience": "FOR FOUNDERS & POWER USERS",
+      "title": "Yoru & Shikigami Early Access",
+      "lines": [
+        "Shaping an AI-native GPU Rust terminal and a",
+        "fully local Jarvis with voice, memory & MCP."
+      ],
+      "cta": "Request early access",
+      "issue_title": "[Early Access] Yoru Terminal & Shikigami",
+      "issue_body": "Hi Yoru — interested in following or testing Yoru (AI-native GPU terminal) and Shikigami (local-first assistant).\n\n(Sent via https://github.com/YoruSig)"
+    },
+    {
+      "id": "advisory",
+      "kanji": "構",
+      "audience": "FOR ENGINEERING & AI TEAMS",
+      "title": "Local-AI & Systems Advisory",
+      "lines": [
+        "Private GPU/CUDA/Rust inference stacks, clean",
+        "ML validation pipelines, and deterministic MCP."
+      ],
+      "cta": "Discuss systems work",
+      "issue_title": "[Hello] Local-AI & Systems Discussion",
+      "issue_body": "Hi Yoru — reaching out to connect about private GPU/Rust/MCP local AI systems.\n\n(Sent via https://github.com/YoruSig)"
+    }
+  ],
+  "edge": [
+    {
+      "title": "Research Rigor, Not Hype",
+      "lines": [
+        "Purged temporal splits, adversarial",
+        "regime stress-testing, and falsifiable",
+        "hypotheses before extra complexity."
+      ]
+    },
+    {
+      "title": "Production Metal, Not Just Notebooks",
+      "lines": [
+        "Moving cleanly from PyTorch & JAX",
+        "research into GPU-rendered Rust,",
+        "CUDA, and reproducible Linux tools."
+      ]
+    },
+    {
+      "title": "Sovereign Local AI",
+      "lines": [
+        "Models, episodic memory, voice,",
+        "and MCP tool execution engineered",
+        "to run privately on your hardware."
       ]
     }
   ],
